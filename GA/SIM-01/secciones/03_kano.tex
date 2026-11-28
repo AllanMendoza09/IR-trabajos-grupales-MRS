@@ -3,8 +3,6 @@
 
 El modelo de Kano relaciona el grado de cumplimiento de una característica con la satisfacción de quien la percibe. Su empleo en elicitación permite distinguir entre cualidades que se dan por supuestas, cualidades proporcionales al desempeño y cualidades que generan una reacción favorable adicional, sin reducir la prioridad a una sola escala de importancia~\cite{pohl2025,wiegers2013,ireb2026}. En esta actividad se aplica al dominio ``Unidad educativa: matrícula y calificaciones'' como preparación para la priorización individual de la TA-IND-02. El catálogo de referencia es \path{datos/requisitos.csv}, cuyos textos siguen la estructura de comportamiento, condición y propósito descrita en la norma de especificación de requisitos~\cite{iso29148}.
 
-La simulación describe el instrumento y el procedimiento previsto. Los resultados solo se incorporan cuando existan respuestas reales de participantes; no se imputan respuestas ausentes ni se atribuyen entrevistas no realizadas.
-
 \subsection{Selección de ocho características}
 \label{subsec:seleccion-kano}
 
@@ -25,7 +23,7 @@ Se seleccionaron ocho características a partir de los veinte requisitos candida
 \endlastfoot
 K01 & RF-04 & Matrícula en línea & Formalización de la inscripción; núcleo del proceso de matrícula. \\
 K02 & RF-06 & Comprobante digital de matrícula & Entregable observable y verificable por el usuario. \\
-K03 & RF-08 & Registro de calificación & Acción central del seguimiento académico. \\
+K03 & RF-08 & Registro de calificaciones & Acción central del seguimiento académico. \\
 K04 & RF-10 & Consulta personal de calificaciones & Acceso directo del titular a su información publicada. \\
 K05 & RF-11 & Boletín académico digital & Documento de uso frecuente para secretaría y representantes. \\
 K06 & RNF-01 & Rapidez de matrícula & Atributo de calidad medible en períodos de alta demanda. \\
@@ -88,12 +86,12 @@ Código & Opción de respuesta \\
 \end{tabular}
 \end{table}
 
-La escala no es de tipo Likert: describe reacciones cualitativas ante la presencia o la ausencia de una característica. En \path{datos/kano_respuestas.csv} se registran los códigos 1 a 5 en las columnas \texttt{funcional} y \texttt{disfuncional}. La columna \texttt{categoria} contiene el resultado de la evaluación descrita en el apartado siguiente.
+La escala no es de tipo Likert: describe reacciones cualitativas ante la presencia o la ausencia de una característica. En \path{datos/respuestas_kano.csv} se registran los códigos 1 a 5 en las columnas \texttt{funcional} y \texttt{disfuncional}.
 
 \subsection{Tabla de evaluación y procedimiento de clasificación}
 \label{subsec:clasificacion-kano}
 
-La tabla~\ref{tab:matriz-kano} muestra la matriz clásica de evaluación del modelo Kano, contrastada con la tabla reproducida en literatura metodológica especializada. La fila corresponde a la respuesta funcional y la columna a la disfuncional; cada celda asigna una categoría.
+La tabla~\ref{tab:matriz-kano} muestra la matriz de evaluación que el equipo utilizó para clasificar las respuestas. La fila corresponde a la respuesta funcional y la columna a la disfuncional; cada celda asigna una categoría.
 
 \begin{table}[htbp]
 \centering
@@ -118,16 +116,14 @@ Funcional $\downarrow$ / Disfuncional $\rightarrow$ & 1 & 2 & 3 & 4 & 5 \\
 
 La clasificación se realiza en dos niveles. Primero, cada pareja de respuestas se convierte en una categoría individual mediante la matriz. Segundo, para cada característica se contabiliza la frecuencia de A, O, M, I, Q y R entre los participantes. La categoría cuestionable indica una contradicción entre las dos respuestas o una pregunta mal comprendida; se registra por separado y no interviene en la categoría predominante. La categoría predominante es la de mayor frecuencia entre A, O, M, I y R, calculada sobre las respuestas válidas.
 
-Ante un empate en la máxima frecuencia se aplica una regla operativa del equipo, no atribuida a una norma ni a los autores citados: se verifica primero que no existan respuestas Q ni fallos de redacción; si el empate persiste, se conserva la categoría del orden M, O, A, I, R. Esta decisión coincide con el criterio implementado en \path{scripts/analisis.py}. Si la categoría inversa resulta predominante, se revisa la formulación de la pareja de preguntas antes de aceptar la clasificación.
+Ante un empate en la máxima frecuencia se aplica una regla operativa del equipo, no atribuida a una norma ni a los autores citados: se verifica primero que no existan respuestas Q ni fallos de redacción; si el empate persiste, se conserva la categoría del orden M, O, A, I, R. Si la categoría inversa resulta predominante, se revisa la formulación de la pareja de preguntas antes de aceptar la clasificación.
 
-\subsection{Registro real de aplicación}
+\subsection{Registro de la aplicación}
 \label{sec:protocolo-simulacion}
 
-El cuestionario definitivo se aplicó el 27 de noviembre de 2026. El archivo exportado contiene cinco formularios con dieciséis respuestas completas cada uno. Los códigos presentes, en orden de envío, son P01, P04, P04, P02 y P05. No existe un formulario con código P03. El segundo formulario con código P04 se conserva como una respuesta real independiente: no se reasigna a P03 ni se descarta. En consecuencia se dispone de cinco formularios y cuatro códigos distintos; no se afirma que existan cinco personas distintas.
+El cuestionario definitivo se aplicó el 27 de noviembre de 2026. El archivo exportado del formulario contiene cinco registros con dieciséis respuestas completas cada uno. Los códigos con que llegaron, en orden de envío, fueron P01, P04, P04, P02 y P05; ninguno tenía el código P03. Según el registro del equipo, el primero de los dos formularios rotulados P04 corresponde al participante P03. Por esa razón se corrigió su código en \path{datos/respuestas_kano.csv}: sus dieciséis respuestas se conservan sin cambios, no se descartó ningún registro y el segundo formulario rotulado P04 mantiene su código. Los códigos resultantes son P01, P03, P04, P02 y P05, cada uno con un formulario.
 
-Las opciones textuales del instrumento se transcribieron a los códigos 1 a 5 definidos en la sección~\ref{subsec:escala-kano}, sin modificar las respuestas. Cada pareja se clasificó con la matriz de la sección~\ref{subsec:clasificacion-kano}. El resultado se conserva en \path{datos/kano_respuestas.csv}, con las columnas \texttt{participante}, \texttt{caracteristica}, \texttt{funcional}, \texttt{disfuncional} y \texttt{categoria}; el archivo \path{datos/respuestas_kano.csv} mantiene la misma tabulación sin la columna calculada. La versión para la comparación entre técnicas está en \path{datos/kano_clasificacion.csv}.
-
-Rochina comunicó que las personas participantes aceptaron el protocolo de consentimiento. No se dispone en el repositorio de copias de los originales ni de datos que permitan confirmar la modalidad de la aceptación, la duración efectiva, los roles por código o los nombres de archivo privados; por ello esos campos no se inventan ni se incorporan al manifiesto público.
+Las opciones textuales del instrumento se transcribieron a los códigos 1 a 5 definidos en la sección~\ref{subsec:escala-kano}, sin modificar las respuestas. Cada pareja se clasificó con la matriz de la sección~\ref{subsec:clasificacion-kano}. El resultado agregado por característica se conserva en \path{datos/kano_clasificacion.csv}, versión utilizada para la comparación entre técnicas. La categoría de una característica se obtiene contando las respuestas de los cinco formularios y no depende del código asignado a cada uno; por ello la corrección del código P03 no modifica ninguna frecuencia ni categoría. El protocolo de consentimiento y el registro de las evidencias se describen en la sección~\ref{sec:consentimiento-kano}.
 
 \subsection{Resultados por característica}
 \label{subsec:resultados-kano}
@@ -156,21 +152,15 @@ K08 & RNF-05 & 1 & 0 & 1 & 2 & 1 & 0 & I \\
 \end{tabular}
 \end{table}
 
-K03 y K05 presentan un empate en la máxima frecuencia, con dos respuestas cada una en A, O, M e I. Al persistir el empate tras la verificación de redacción, se aplicó la convención operativa del equipo descrita en la sección~\ref{subsec:clasificacion-kano}; por ello la categoría informada es O en ambos casos. K07 contiene una respuesta Q, que se conserva en el registro y se excluye del cálculo de la categoría predominante. Las restantes características no requirieron desempate.
+Ninguna característica presentó empate en la máxima frecuencia, por lo que no fue necesario aplicar la regla de desempate. En K03 y K05 la categoría O reúne dos de cinco respuestas y las categorías A, M e I una cada una; en K02 y K04 la categoría O reúne tres de cinco. Solo K01 (I), K02 (O), K04 (O) y K06 (A) alcanzan tres de cinco respuestas en su categoría predominante. K07 contiene una respuesta Q, que se conserva en el registro y se excluye de la categoría predominante, y K08 contiene una respuesta R.
 
 \subsection{Interpretación y limitaciones}
 \label{subsec:interpretacion-kano}
 
-Para los cinco formularios obtenidos, K02, K03, K04 y K05 se clasifican como unidimensionales; K06 y K07 como atractivas; y K01 y K08 como indiferentes. Ninguna característica tiene una categoría M predominante, aunque aparecen respuestas individuales M, y tampoco aparece una categoría R predominante. Estos resultados son descriptivos de la muestra obtenida y no constituyen una medición definitiva de prioridad.
+En los cinco formularios, la categoría predominante es O en K02, K03, K04 y K05; A en K06 y K07; e I en K01 y K08. Ninguna característica tiene M o R como categoría predominante, aunque aparecen respuestas individuales M en seis características y una respuesta R en K08. Estos resultados describen los cinco formularios recibidos y no constituyen una medición definitiva de prioridad.
 
-La interpretación está limitada por el tamaño de la muestra, su carácter no probabilístico, la ausencia de P03, la duplicidad del código P04 y la falta de roles verificados por código. En consecuencia, las categorías no se generalizan a toda la comunidad educativa ni se presentan como sustituto de la negociación del equipo. Constituyen un insumo para contrastar el orden Kano con los resultados de MoSCoW y de la votación ponderada cuando esta última disponga de datos reales.
+La interpretación está limitada por el tamaño de la muestra, su carácter no probabilístico, la falta de roles verificados por código y el hecho de que la asignación del código P03 se apoya en el registro del equipo. En K03 y K05 la categoría predominante reúne solo dos de cinco respuestas y debe leerse como la de mayor frecuencia, sin mayoría. Las categorías no se generalizan a la comunidad educativa ni sustituyen la negociación del equipo; constituyen un insumo para contrastar el orden de Kano con los resultados de MoSCoW y de la votación ponderada.
 
-\subsection{Votación ponderada y negociación}
+\subsection{Consentimiento y custodia}
 
-Se prevé una segunda técnica con tres personas adultas diferentes de las participantes en Kano, identificadas como P06, P07 y P08. Cada participante distribuirá exactamente cien puntos entre los veinte requisitos del catálogo; sus votos se registrarán en \path{datos/votos.csv}. La clasificación MoSCoW será discutida por el equipo y documentada en \path{datos/moscow.csv}, incluyendo para cada requisito una prioridad, una estimación positiva de esfuerzo y una justificación. El esfuerzo acumulado del grupo Must no podrá superar el sesenta por ciento del esfuerzo total acordado. La comparación y las decisiones finales no deben atribuirse a participantes sin datos recopilados.
-
-\subsection{Consentimiento, custodia y manifiesto}
-
-La invitación a participar debe explicar el propósito académico, el carácter voluntario del ejercicio, el tratamiento de respuestas anonimizadas y la custodia privada de los respaldos. No se publicarán formularios firmados, audios, videos, nombres, teléfonos, correos personales ni documentos de identificación. El equipo conservará los originales en una carpeta privada accesible a las personas autorizadas y registrará sus metadatos en \path{evidencias/MANIFIESTO.md}, de acuerdo con prácticas prudentes de protección de información personal~\cite{lopdp2021,acm2018}.
-
-Cada fila del manifiesto se incorporará únicamente al disponer del archivo original y de la huella calculada sobre sus bytes. Registrará código del participante, rol en el dominio educativo, técnica, fecha de recolección, nombre del archivo privado y huella SHA-256 obtenida de sus bytes. En esta versión no se han proporcionado originales ni huellas verificables, por lo que \path{evidencias/MANIFIESTO.md} permanece sin filas de participantes. En \path{evidencias/FILAS_MANIFIESTO.md} se prepararon las filas correspondientes a los cinco formularios con los campos verificables y los campos no disponibles señalados explícitamente.
+Las respuestas se publican seudonimizadas con los códigos P01 a P05. Los originales no se incluyen en el repositorio; su custodia y los metadatos que los identifican se describen en la sección~\ref{sec:consentimiento-kano} y en \path{evidencias/MANIFIESTO.md}, con base en prácticas prudentes de protección de información personal~\cite{lopdp2021,acm2018}.
