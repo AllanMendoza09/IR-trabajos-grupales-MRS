@@ -1,60 +1,41 @@
 # FORM-SIM-01 — Simulación de priorización y negociación entre roles
 
-**Asignatura:** Ingeniería de Requerimientos, ISR-401. **Equipo MRS:** Mendoza Palma Allan Jeremy, Rochina Rochina Freddy David y Sánchez Centeno Roselyn Andreina. **Período:** SPA 2026–2027. **Dominio:** unidad educativa, matrícula y calificaciones. **Cierre:** sábado 28 de noviembre de 2026, 23:59 (hora de Ecuador).
+**Asignatura:** Ingeniería de Requerimientos (ISR-401). **Equipo MRS:** Mendoza Palma Allan Jeremy, Rochina Rochina Freddy David y Sánchez Centeno Roselyn Andreina. **Curso:** cuarto nivel, paralelo B. **Período:** SPA 2026–2027. **Dominio:** unidad educativa: matrícula y calificaciones. **Cierre:** sábado 28 de noviembre de 2026, 23:59 (Ecuador).
 
-Este directorio reúne el trabajo grupal de la actividad formativa FORM-SIM-01. La actividad no tiene calificación propia, pero su entrega válida es requisito para TA-IND-02. Se consolidan el catálogo de veinte requisitos escolares, MoSCoW, la clasificación Kano y la votación ponderada; la selección de la primera versión se presenta como propuesta sujeta a acuerdo del equipo.
+Esta actividad formativa aplica especificación y priorización a veinte requisitos escolares (12 funcionales y ocho de calidad), con clasificación MoSCoW, cuestionario Kano a cinco personas adultas y votación ponderada a tres personas adultas diferentes. La entrega válida de FORM-SIM-01 es requisito previo de TA-IND-02.
 
-## Archivos del proyecto y avances acumulativos
+## Archivos del proyecto
 
-- `main.tex`: documento IEEEtran de una sola columna, con portada informativa, citas y carga modular de secciones.
-- `main.pdf`: versión compilada del informe integrado; se regenera tras incorporar los últimos cambios de las secciones.
-- `referencias.bib`: seis referencias exigidas, compatibles con IEEEtran.bst y BibTeX.
-- `secciones/00_fundamento.tex`: fundamentos, fórmulas de MoSCoW y Spearman, y limitaciones de Kano.
-- `secciones/01_requisitos.tex`: catálogo de doce requisitos funcionales y ocho de calidad, redactados para matrícula y calificaciones.
-- `secciones/02_moscow.tex`: clasificación de los veinte requisitos, esfuerzos y verificación del límite Must.
-- `secciones/03_kano.tex`: ocho características, instrumento de dieciséis preguntas, clasificación y resultados observados.
-- `secciones/04_votacion.tex`: puntuaciones agregadas de P06, P07 y P08 con orden de votación.
-- `secciones/05_comparacion.tex`: comparación de MoSCoW, Kano y votación; coeficiente de Spearman con rangos medios.
-- `secciones/06_decision.tex`: propuesta de primera versión y justificación de requisitos aplazados.
-- `secciones/07_uso_ia.tex`: alcance real de la asistencia de IA durante esta preparación.
-- `secciones/08_consentimiento.tex`: condiciones de participación voluntaria, anonimización y custodia privada.
-- `datos/requisitos.csv`: catálogo vigente de veinte requisitos candidatos (doce RF y ocho RNF medibles); sus umbrales aún requieren validación institucional.
-- `datos/caracteristicas_kano.csv`: ocho características seleccionadas y relación con los requisitos.
-- `datos/instrumento_kano.csv`: preguntas funcionales y disfuncionales de cada característica.
-- `datos/moscow.csv`: clasificación aportada por Freddy: nueve Must, siete Should y cuatro Could, con 92 puntos relativos de esfuerzo.
-- `datos/respuestas_kano.csv`, `datos/kano_respuestas.csv` y `datos/kano_clasificacion.csv`: formularios seudonimizados y categorías agregadas de Kano aportados por Roselyn.
-- `datos/votos.csv`: votaciones P06, P07 y P08: veinte registros por votante y cien puntos por participante.
-- `datos/decision.csv`: archivo de negociación para documentar una decisión ratificada; no confundir con la propuesta académica de `06_decision.tex`.
-- `datos/calcular_resultados.py`: cálculo reproducible de votos, rangos medios, Spearman, resumen y tablas.
-- `datos/calculos/`: resultados CSV y JSON calculados a partir de los archivos vigentes.
-- `tablas/`: tablas LaTeX generadas que utilizan las secciones de votación y comparación.
-- `datos/01_requisitos.csv`: catálogo alternativo existente en GitHub cuyas definiciones no coinciden con el catálogo vigente; no se utiliza en los cálculos.
-- `datos/ESQUEMA.md`: diccionario de datos y validaciones.
-- `scripts/analisis.py`: herramienta inicial de validación; el análisis integrado utiliza `datos/calcular_resultados.py` debido al encabezado real del archivo MoSCoW.
-- `scripts/autoprueba.py`: ensayos matemáticos usando datos sintéticos temporales, eliminados al terminar.
-- `scripts/verificar_compilacion.sh`: compilación con chequeos reproducibles.
-- `scripts/git_commit_1.sh`: comandos locales de inspección y registro del primer avance; no realiza `push`.
-- `.gitignore`: evita incluir archivos auxiliares de LaTeX, sin excluir `main.pdf`.
-- `evidencias/MANIFIESTO.md`: ocho consentimientos privados registrados como metadatos, con sus SHA-256 obtenidos sobre copias JPG de nombres cubiertos; no contiene imágenes ni datos de identidad.
+- `main.tex` y `main.pdf`: informe IEEEtran de una columna y PDF compilado.
+- `referencias.bib`: seis fuentes con citas en estilo IEEE, procesadas con BibTeX.
+- `secciones/00_fundamento.tex`: fundamento de los métodos y límites de aplicación.
+- `secciones/01_requisitos.tex`: catálogo de veinte requisitos para matrícula y calificaciones.
+- `secciones/02_moscow.tex`: priorización, justificación y esfuerzo por requisito.
+- `secciones/03_kano.tex`: instrumento y clasificación de ocho características.
+- `secciones/04_votacion.tex`: resultados y rangos de las tres votaciones.
+- `secciones/05_comparacion.tex`: comparación MoSCoW, Kano y votación, con Spearman.
+- `secciones/06_decision.tex`: propuesta fundamentada de alcance de la primera versión.
+- `secciones/07_uso_ia.tex`: declaración diferenciada del apoyo de IA por integrante.
+- `secciones/08_consentimiento.tex`: protocolo de consentimiento informado.
+- `datos/requisitos.csv`: catálogo de referencia utilizado en los análisis.
+- `datos/moscow.csv`: categorías, esfuerzos y justificaciones.
+- `datos/caracteristicas_kano.csv`, `datos/instrumento_kano.csv`: características y preguntas del cuestionario.
+- `datos/respuestas_kano.csv`, `datos/kano_respuestas.csv`, `datos/kano_clasificacion.csv`: pares de respuestas y clasificación Kano.
+- `datos/votos.csv`: sesenta asignaciones de P06 a P08.
+- `datos/decision.csv`: formato de registro de decisión consensuada; la propuesta del informe no sustituye su aprobación.
+- `datos/calcular_resultados.py`: procesamiento reproducible con Python estándar.
+- `datos/calculos/`: salidas de orden, comparación y resumen numérico.
+- `tablas/`: tablas LaTeX de votación y comparación generadas por el script.
+- `datos/ESQUEMA.md`: diccionario de datos y reglas de consistencia.
+- `scripts/verificar_compilacion.sh`: comprobación de compilación y referencias.
+- `.gitignore`: exclusión de archivos auxiliares, sin excluir `main.pdf`.
+- `evidencias/MANIFIESTO.md`: registro de ocho consentimientos privados y sus huellas SHA-256.
 
-Las secciones `01_requisitos.tex` a `03_kano.tex` ya se incorporaron al repositorio durante los aportes de Freddy y Roselyn. Las secciones `04_votacion.tex` a `06_decision.tex` forman el análisis incorporado por Allan. `\IfFileExists` permite integrarlas sin alterar el archivo principal. La reproducibilidad depende de conservar simultáneamente las fuentes, los datos y el PDF actualizado.
+## Reproducción de cálculos y compilación
 
-## Compilación del informe
+Entorno: Python 3 con biblioteca estándar, TeX Live o MiKTeX con `IEEEtran.cls`, `IEEEtran.bst`, `inputenc`, `fontenc`, `babel`, `booktabs`, `longtable`, `array`, `graphicx`, `amsmath`, `tikz` e `hyperref`. El documento utiliza pdfLaTeX y BibTeX, no Biber.
 
-Entornos compatibles: TeX Live 2023 o posterior, MiKTeX u Overleaf con `IEEEtran.cls`, `IEEEtran.bst`, `inputenc`, `fontenc`, `babel` (español y `es-tabla`), `booktabs`, `longtable`, `array`, `graphicx`, `amsmath`, `tikz` y `hyperref`. Seleccionar **pdfLaTeX**; utilizar **BibTeX**, no Biber. La bibliografía sigue IEEEtran.
-
-Ejecutar desde `GA/SIM-01/`:
-
-```bash
-pdflatex main.tex
-bibtex main
-pdflatex main.tex
-pdflatex main.tex
-```
-
-La configuración pedida para esta actividad usa **BibTeX + IEEEtran.bst**, aunque el encuadre general permite ejemplos con `biblatex`; ante una indicación específica del docente para el formato bibliográfico, se respetará dicha indicación.
-
-Para reproducir los cálculos integrados y verificar el PDF desde `GA/SIM-01/`:
+Desde `GA/SIM-01/`:
 
 ```bash
 python3 datos/calcular_resultados.py
@@ -64,54 +45,49 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-El script de análisis integrado usa solamente la biblioteca estándar de Python; lee `datos/moscow.csv`, `datos/kano_clasificacion.csv` y `datos/votos.csv` y genera las salidas de `datos/calculos/` y `tablas/`. `scripts/autoprueba.py` y `scripts/verificar_compilacion.sh` permanecen como utilidades del avance estructural. Antes de subir `main.pdf`, se debe verificar que contenga la versión más reciente de las secciones de los tres integrantes.
+El script lee `datos/requisitos.csv`, `datos/moscow.csv`, `datos/kano_clasificacion.csv` y `datos/votos.csv`, comprueba las 60 asignaciones, las categorías y esfuerzos, y genera los CSV/JSON de `datos/calculos/` y las tablas de `tablas/`. Los resultados se pueden contrastar ejecutándolo otra vez en una copia limpia con el mismo conjunto de datos. La compilación también puede verificarse mediante `bash scripts/verificar_compilacion.sh`.
+
+## Resultados de los métodos
+
+### MoSCoW
+
+Nueve Must, siete Should y cuatro Could. El esfuerzo total estimado es de 92 puntos relativos: 44 Must (47,83 %), 32 Should y 16 Could. El límite de esfuerzo Must, establecido en 60 %, se cumple. Ningún requisito fue clasificado como Won't.
+
+### Kano
+
+Se analizaron 40 pares de respuestas de cinco participantes P01 a P05, sobre ocho características. Las categorías predominantes son K01 y K08 indiferentes; K02, K03, K04 y K05 unidimensionales; K06 y K07 atractivas. Se mantuvieron en el conteo una respuesta contradictoria Q de K07 y una inversa R de K08. La persona correspondiente al primer bloque antes rotulado P04 fue identificada como P03 a partir de la aclaración del equipo y el consentimiento ENC-P03.jpg. Solo se corrigió el código; no se cambiaron los valores ni las categorías.
+
+### Votación y comparación
+
+P06, P07 y P08 asignaron veinte puntuaciones enteras no negativas por persona, con cien puntos cada uno, para un total de 300. Los rangos se obtienen en orden descendente mediante rangos medios para empates. La correlación de Spearman entre MoSCoW y votación es **0,6605**, sobre 20 requisitos. Kano clasifica ocho características y no produce automáticamente un orden de los veinte requisitos.
+
+### Propuesta de primera versión
+
+La propuesta de corte incorpora nueve requisitos Must, con 44 puntos de esfuerzo. Los siete Should y cuatro Could se aplazan en la propuesta. No hay descartes definitivos por categoría Won't. La propuesta estadística no constituye un acuerdo formal de alcance ni una aceptación institucional hasta su ratificación expresa por el equipo.
 
 ## Responsabilidades distribuidas
 
-| Integrante | Responsabilidad asignada | Estado documentado |
-|---|---|---|
-| Freddy David Rochina Rochina | Requisitos y evaluación MoSCoW | Veinte requisitos y priorización MoSCoW incorporados a GitHub, con categorías, esfuerzo y justificaciones; esfuerzo Must 44/92. |
-| Roselyn Andreina Sánchez Centeno | Cuestionario Kano | Instrumento y resultados de ocho características Kano incorporados a GitHub, con cinco formularios registrados y un problema de duplicación del identificador P04. |
-| Allan Jeremy Mendoza Palma | Estructura documental, fundamento, votación, comparación, decisiones, declaración de IA e integración | Estructura del informe, sesenta votos P06–P08, script de cálculo, Spearman, comparación, propuesta de alcance, README y manifiesto de ocho consentimientos. |
+| Integrante | Aporte documentado |
+|---|---|
+| Rochina Rochina Freddy David | Elaboración y revisión de veinte requisitos escolares; MoSCoW con estimaciones y justificaciones de una línea. |
+| Sánchez Centeno Roselyn Andreina | Instrumento Kano, procesamiento de respuestas P01–P05, clasificación y protocolo de consentimiento. |
+| Mendoza Palma Allan Jeremy | Estructura del informe, votaciones P06–P08, cálculo, comparación, propuesta de alcance, documentación, manifiesto e integración. |
 
-## Política de evidencias y datos personales
+La declaración diferenciada de apoyo con inteligencia artificial está en `secciones/07_uso_ia.tex`.
 
-Los identificadores P01–P05 se usan en Kano y P06–P08 en votación. Los formularios firmados, incluidos ENC-P01.jpg a ENC-P05.jpg y VOT-P06.jpg a VOT-P08.jpg, permanecen en almacenamiento privado; no se suben imágenes ni originales a GitHub. El manifiesto público recoge código, técnica, nombre del archivo privado, duración no aplicable y SHA-256 comunicado por el equipo. La fecha y el rol se registran como no informados cuando no hay respaldo. Los nombres tapados en los JPG no constituyen anonimización absoluta.
+## Política de evidencias y protección de datos
 
-## Reglas para el análisis y la posterior integración
+Los ocho archivos JPG de consentimientos se conservan en la carpeta institucional privada y **no** se publican en GitHub. `ENC-P01.jpg` a `ENC-P05.jpg` corresponden a Kano; `VOT-P06.jpg` a `VOT-P08.jpg` corresponden a votación. El manifiesto incluye los códigos, los nombres de las copias privadas y los SHA-256 comunicados por el equipo. La duración no aplica a imágenes. No se inventaron fechas ni roles específicos ausentes de los archivos comprobados.
 
-MoSCoW admite Must, Should, Could y Wont con justificación y esfuerzo positivo por requisito. Debe verificarse que el esfuerzo de Must sea como máximo el 60 % del esfuerzo total. La votación exige veinte valores enteros no negativos por cada una de las tres personas; la suma por persona debe ser exactamente 100. Kano exige ocho pares de respuestas por cada uno de cinco participantes, con cinco opciones de respuesta. Las coincidencias de rango se resuelven por **rangos medios** y Spearman se calcula como Pearson sobre esos rangos para admitir empates. Kano clasifica solamente ocho características, de modo que no constituye por sí solo un ranking de veinte requisitos.
+Las huellas se calcularon sobre copias JPG con información identificativa cubierta. Cambiar cualquier byte de una copia requiere recalcular su huella. Las respuestas seudonimizadas no equivalen a una muestra probabilística: sus resultados no se generalizan a toda la comunidad educativa.
 
-La lista final de inclusión y exclusión necesita deliberación y justificación de los integrantes, no un resultado automático atribuido a personas. Las cifras de los RNF son umbrales propuestos que requieren validación institucional, no mediciones de una unidad educativa real.
-
-## Clonar y trabajar en la carpeta
+## Clonación y comprobación
 
 ```bash
 git clone https://github.com/AllanMendoza09/IR-trabajos-grupales-MRS.git
 cd IR-trabajos-grupales-MRS/GA/SIM-01
-pdflatex main.tex
-bibtex main
-pdflatex main.tex
-pdflatex main.tex
+python3 datos/calcular_resultados.py
+bash scripts/verificar_compilacion.sh
 ```
 
-El historial de commits se conserva en GitHub y permite distinguir aportes progresivos del equipo. Los cambios se revisan con `git status` y `git diff` antes de cada commit; no se deben publicar originales de encuestas o consentimientos.
-
-## Segundo avance: catálogo y protocolo para el dominio escolar
-
-Se incorporaron `secciones/01_requisitos.tex` (20 requisitos para matrícula y calificaciones), `secciones/02_moscow.tex` (priorización por esfuerzo) y `secciones/03_kano.tex` (instrumento y resultados del cuestionario). La correspondencia de ocho características se vincula a `datos/caracteristicas_kano.csv`. Los resultados proceden de respuestas registradas, no de mediciones operativas de una unidad educativa.
-
-Este proyecto se limita exclusivamente al dominio **unidad educativa: matrícula y calificaciones**; no se ha incorporado información de otros sistemas.
-
-
-## Tercer avance: votación, comparación y propuesta de alcance
-
-Los participantes P06, P07 y P08 asignaron cien puntos cada uno entre los veinte requisitos. La suma conjunta fue de 300 puntos. El límite de esfuerzo MoSCoW se cumple: Must suma 44 puntos sobre un total de 92 (47,83 %, menor que 60 %). La correlación de Spearman entre los rangos medios de MoSCoW y votación es 0,6605 (n = 20 requisitos); indica una asociación positiva apreciable para los datos analizados, sin permitir generalizar a toda una comunidad educativa.
-
-La clasificación Kano asignó las siguientes categorías predominantes: K01 y K08 indiferente; K02, K03, K04 y K05 unidimensional; K06 y K07 atractiva. Kano solo evalúa ocho características. La fuente publicada contiene dos bloques identificados como P04 y ninguno como P03; la existencia de un archivo de consentimiento rotulado P03 no prueba por sí sola qué respuestas le corresponden. Se preservan las respuestas y se registra esta limitación.
-
-Se propone incluir los nueve Must en una primera versión y aplazar los siete Should y cuatro Could. Esta regla debe ratificarse por el equipo antes de reportarla como acuerdo definitivo. Los requisitos aplazados mantienen su identificador para análisis posteriores; no hay requisitos Won't en el archivo MoSCoW.
-
-## Evidencias y auditoría del manifiesto
-
-El manifiesto incluye ocho entradas seudonimizadas. Sus huellas SHA-256 fueron calculadas sobre las copias JPG privadas y comunicadas por el responsable de la actividad; no se cotejaron de forma independiente en este repositorio. Las copias no se publican. Cualquier cambio de bytes (edición, nueva exportación o recompresión) invalida la huella anterior y exige recalcularla.
+El historial Git conserva los aportes de los integrantes. La carpeta pública contiene los artefactos reproducibles del análisis; los respaldos firmados permanecen bajo custodia privada.

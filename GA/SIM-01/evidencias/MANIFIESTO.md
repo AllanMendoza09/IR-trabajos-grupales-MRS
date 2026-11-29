@@ -2,7 +2,7 @@
 
 Las evidencias originales de participación se conservan en almacenamiento institucional privado y no se publican en GitHub. Los archivos inventariados a continuación son copias de los consentimientos firmados con los nombres de los participantes y de las personas responsables cubiertos, según lo informado por el equipo. Las huellas SHA-256 se calcularon sobre esas copias y fueron comunicadas para su registro; no se realizó un cotejo independiente de los archivos JPG ni de las firmas.
 
-Las respuestas del cuestionario Kano se vinculan con los códigos P01 a P05 y las de votación ponderada con P06 a P08. En el conjunto de respuestas Kano publicado existe una duplicación del código P04 y ausencia de P03. Los nombres de los archivos de consentimiento no resuelven por sí solos esa discrepancia del registro de respuestas.
+Las respuestas del cuestionario Kano se vinculan con los códigos P01 a P05 y las de votación ponderada con P06 a P08. Durante la captura de respuestas, una persona seleccionó el código P04 en lugar de P03. Tras cotejar la correspondencia informada con el consentimiento privado ENC-P03.jpg, se corrigió exclusivamente el código del primer bloque duplicado a P03. Se conservan los 40 pares de respuestas y las frecuencias Kano, sin descartar formularios.
 
 | Código | Rol en el dominio | Técnica | Fecha del consentimiento | Archivo de evidencia en carpeta privada | Duración | SHA-256 |
 |---|---|---|---|---|---|---|
