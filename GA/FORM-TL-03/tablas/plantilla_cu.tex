@@ -1,0 +1,53 @@
+% Plantilla de especificación de casos de uso (FORM-TL-03).
+% Requiere booktabs, longtable y array, ya cargados en main.tex.
+% Uso: copiar la tabla en la sección de especificaciones y sustituir cada
+% campo por el contenido verificado del PFC. No completar con datos supuestos.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.70\textwidth}@{}}
+\caption{Plantilla de especificación de caso de uso}
+\label{tab:plantilla-cu}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endfirsthead
+
+\multicolumn{2}{@{}l}{\small\textit{Plantilla de especificación de caso de uso (continuación)}}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{2}{r@{}}{\small\textit{Continúa en la página siguiente}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+Identificador & Código único del caso de uso, con el formato acordado por el equipo (por ejemplo, \texttt{CU-XX}). \\
+\addlinespace
+Nombre & Frase breve que exprese la funcionalidad desde el punto de vista del actor principal. \\
+\addlinespace
+Actor principal & Actor que inicia el caso de uso y persigue el objetivo descrito. \\
+\addlinespace
+Actores secundarios & Otros actores o sistemas que participan sin iniciar el caso de uso. Indicar «Ninguno» cuando no corresponda. \\
+\addlinespace
+Objetivo & Resultado de valor que el actor principal espera obtener al finalizar el caso de uso. \\
+\addlinespace
+Requisito de origen & Identificador del requisito funcional, o de la historia de usuario, que da origen al caso de uso. \\
+\addlinespace
+Precondiciones & Estado o condiciones que deben cumplirse antes del disparador para que el caso de uso pueda iniciarse. \\
+\addlinespace
+Disparador & Evento o acción concreta que inicia el caso de uso. \\
+\addlinespace
+Flujo principal & Secuencia numerada de pasos que va desde el disparador hasta la postcondición de éxito. Cada paso debe indicar quién actúa y qué hace. \\
+\addlinespace
+Flujos alternativos & Para cada desviación del flujo principal: \textbf{paso de desviación}, \textbf{descripción} de la variante y \textbf{paso de retorno} al flujo principal. \\
+\addlinespace
+Flujos de excepción & Situaciones que impiden alcanzar el objetivo y la respuesta que ofrece el sistema ante cada una. \\
+\addlinespace
+Postcondiciones & Estado del sistema y de la información tras el éxito del caso de uso y, cuando corresponda, tras una excepción. \\
+\addlinespace
+Reglas de negocio & Restricciones verificables que condicionan el comportamiento descrito en el caso de uso. \\
+
+\end{longtable}

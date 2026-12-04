@@ -1,0 +1,124 @@
+\section{Historias de usuario}
+\label{sec:historias}
+
+\subsection{Nota metodológica sobre la trazabilidad}
+\label{sec:historias-trazabilidad}
+
+Las historias de usuario se derivan de los requisitos identificados para el Proyecto Fin de Curso (PFC) y se vinculan con los casos de uso documentados en este informe. Cada historia debe declarar el requisito de origen, el caso de uso relacionado y los criterios de aceptación que permiten verificarla. La trazabilidad se mantiene mediante identificadores estables: el requisito conserva su código, el caso de uso se registra como \texttt{CU-XX} y la historia como \texttt{HU-XX}.
+
+Esta sección presenta únicamente la estructura de redacción y las plantillas de trabajo. Las historias definitivas, sus roles, acciones, beneficios y criterios de aceptación se incorporarán cuando el equipo valide la información del PFC; por tanto, no se anticipan contenidos ni decisiones que aún no hayan sido acordadas.
+
+\subsection{Formato de redacción}
+\label{sec:historias-formato}
+
+Cada historia se redacta en una sola frase, con la estructura solicitada:
+
+\begin{quote}
+\textbf{Como} \texttt{<rol>}, \textbf{quiero} \texttt{<acci\'on>}, \textbf{para} \texttt{<beneficio>}.
+\end{quote}
+
+El rol identifica al actor que obtiene el beneficio; la acción describe una necesidad concreta y verificable; el beneficio explica el valor esperado. La redacción debe evitar detalles de implementación y no debe introducir requisitos que no estén respaldados por el análisis del PFC.
+
+\subsection{Plantilla de historia de usuario}
+\label{sec:historias-plantilla}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
+\caption{Plantilla de historia de usuario}
+\label{tab:plantilla-historia}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endfirsthead
+
+\multicolumn{2}{@{}l}{\small\textit{Plantilla de historia de usuario (continuación)}}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{2}{r@{}}{\small\textit{Continúa en la página siguiente}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+Identificador & Código único de la historia (por ejemplo, \texttt{HU-XX}). \\
+\addlinespace
+Título & Resumen breve que permita reconocer la historia en la matriz de trazabilidad. \\
+\addlinespace
+Historia & Como \texttt{<rol>}, quiero \texttt{<acci\'on>}, para \texttt{<beneficio>}. \\
+\addlinespace
+Requisito de origen & Identificador del requisito del PFC del que se deriva la historia. \\
+\addlinespace
+Caso de uso relacionado & Identificador del caso de uso que desarrolla la historia (por ejemplo, \texttt{CU-XX}). \\
+\addlinespace
+Criterios de aceptación & Escenarios verificables redactados con la plantilla de la subsección siguiente. \\
+\addlinespace
+Observaciones & Aclaraciones acordadas por el equipo, únicamente cuando aporten información comprobable. \\
+
+\end{longtable}
+
+\subsection{Plantilla de criterios de aceptación}
+\label{sec:historias-criterios}
+
+Cada historia se acompaña de uno o más escenarios de aceptación. Un escenario describe una situación concreta mediante la estructura \textbf{Dado}, \textbf{cuando} y \textbf{entonces}: el estado inicial, el evento que desencadena la acción y el resultado observable que permite aceptar o rechazar la historia.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\caption{Plantilla de criterios de aceptación}
+\label{tab:plantilla-criterios}\\
+\toprule
+\textbf{Escenario} & \textbf{Dado} & \textbf{Cuando} & \textbf{Entonces} \\
+\midrule
+\endfirsthead
+
+\multicolumn{4}{@{}l}{\small\textit{Plantilla de criterios de aceptación (continuación)}}\\
+\toprule
+\textbf{Escenario} & \textbf{Dado} & \textbf{Cuando} & \textbf{Entonces} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{4}{r@{}}{\small\textit{Continúa en la página siguiente}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+\texttt{CA-XX} & Estado o condición inicial verificable. & Acción o evento que ejecuta el actor. & Resultado observable que confirma el criterio. \\
+\addlinespace
+\texttt{CA-XX} & Condición inicial del escenario alternativo o de excepción. & Acción o evento que produce la desviación. & Respuesta observable del sistema ante la desviación. \\
+
+\end{longtable}
+
+\subsection{Matriz de trazabilidad}
+\label{sec:historias-matriz}
+
+La matriz relaciona cada requisito con el caso de uso y la historia que lo desarrollan, e incorpora el criterio de aceptación que permite comprobar su cumplimiento. Las filas se completarán con los identificadores validados por el equipo.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\caption{Matriz de trazabilidad entre requisitos, casos de uso e historias}
+\label{tab:trazabilidad-historias}\\
+\toprule
+\textbf{Requisito} & \textbf{Caso de uso} & \textbf{Historia} & \textbf{Criterio de aceptación} \\
+\midrule
+\endfirsthead
+
+\multicolumn{4}{@{}l}{\small\textit{Matriz de trazabilidad (continuación)}}\\
+\toprule
+\textbf{Requisito} & \textbf{Caso de uso} & \textbf{Historia} & \textbf{Criterio de aceptación} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{4}{r@{}}{\small\textit{Continúa en la página siguiente}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+\texttt{RF-XX} & \texttt{CU-XX} & \texttt{HU-XX} & \texttt{CA-XX} \\
+\addlinespace
+\texttt{RF-XX} & \texttt{CU-XX} & \texttt{HU-XX} & \texttt{CA-XX} \\
+
+\end{longtable}
