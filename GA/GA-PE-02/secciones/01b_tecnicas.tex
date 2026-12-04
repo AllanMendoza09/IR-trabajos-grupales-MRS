@@ -1,2 +1,123 @@
 \subsection{Técnicas de elicitación}
 \label{sec:tecnicas}
+
+La elicitación de requisitos comprende las actividades con las que el equipo de desarrollo obtiene, descubre y delimita las necesidades de las partes interesadas. No se reduce a preguntar qué desea el cliente: implica comprender el contexto de trabajo, el vocabulario del dominio, las restricciones y las expectativas que condicionan el sistema. La norma ISO/IEC/IEEE 29148:2018 sitúa la elicitación dentro del proceso de requisitos y exige identificar a las partes interesadas y el contexto antes de especificar \cite{iso29148_2018}. Pohl \cite{pohl2025} y la guía SWEBOK \cite{swebok2024} coinciden en que la elección de la técnica depende del tipo de conocimiento que se busca, de la disponibilidad de las fuentes y de la fase del proyecto.
+
+En esta sección se presenta el fundamento teórico de las técnicas previstas en la guía de la práctica. La última subsección distingue ese repertorio de las técnicas que se seleccionan para el trabajo de campo del PFC, con el fin de no confundir el marco conceptual con las decisiones metodológicas concretas.
+
+\subsubsection{Entrevista}
+\label{sec:tecnicas-entrevista}
+
+La entrevista es una conversación planificada entre el analista y una parte interesada, orientada a obtener información sobre el trabajo, los problemas, las decisiones y las expectativas de la persona entrevistada. Puede ser estructurada, cuando se aplica un guion fijo; semiestructurada, cuando se parte de una guía y se permite profundizar según las respuestas; o no estructurada, cuando la conversación se orienta por temas generales. La entrevista semiestructurada resulta especialmente útil en las primeras fases porque combina la cobertura de los temas previstos con la posibilidad de repreguntar y aclarar respuestas ambiguas \cite{pohl2025}.
+
+Su principal ventaja es el acceso al conocimiento experto y a la experiencia acumulada de las personas. Permite comprender por qué se realiza una tarea de una determinada manera, qué excepciones existen y qué criterios usa el entrevistado cuando toma decisiones. También facilita detectar desacuerdos, prioridades implícitas y vocabulario local que no aparece en los documentos. Entre sus limitaciones están el tiempo que consume, la dependencia de la disponibilidad del entrevistado, el riesgo de sesgo del entrevistador y la posibilidad de que la persona omita información que considera obvia \cite{swebok2024}.
+
+En el PFC, la entrevista es adecuada para comprender el proceso de venta y asesoría en locales de materiales eléctricos, donde gran parte del conocimiento es tácito: el vendedor reconoce un producto por su nombre coloquial, decide una equivalencia por experiencia y advierte sobre riesgos de compatibilidad que no siempre están documentados. También permite explorar la confianza en las recomendaciones generadas por inteligencia artificial y las condiciones en las que el vendedor aceptaría usarlas.
+
+\subsubsection{Taller}
+\label{sec:tecnicas-taller}
+
+El taller es una sesión de trabajo colaborativo en la que varias partes interesadas analizan un problema, construyen una propuesta o negocian un conjunto de requisitos. A diferencia de la entrevista individual, el taller aprovecha la interacción entre participantes para contrastar puntos de vista, resolver conflictos y obtener acuerdos en un tiempo acotado. Su utilidad es mayor cuando el problema afecta a varios roles y las decisiones requieren consenso, como ocurre con las reglas de negocio, los permisos por rol o la priorización de funciones \cite{pohl2025}.
+
+El taller exige una preparación cuidadosa: objetivos claros, agenda, materiales, facilitador y responsable de registrar los acuerdos. Entre sus riesgos están la participación desigual, la influencia de las personas con mayor jerarquía y la dispersión de la discusión. Por eso se recomienda explicitar las reglas de participación, separar la generación de ideas de la evaluación y cerrar con una síntesis verificable \cite{swebok2024}.
+
+Para el PFC, el taller permite acordar cómo deben presentarse las sugerencias del módulo de recomendación, qué información debe ver el vendedor antes de aceptarlas y qué decisiones quedan bajo su criterio. También sirve para validar alternativas de bajo costo antes de especificar una solución y para resolver tensiones entre la velocidad de atención y la precisión técnica.
+
+\subsubsection{Focus group}
+\label{sec:tecnicas-focus-group}
+
+El focus group es una discusión grupal moderada que reúne a personas con características o experiencias similares para explorar percepciones, opiniones y necesidades. El moderador plantea temas abiertos y estimula la interacción, de modo que las respuestas de unas personas pueden hacer surgir matices que no aparecerían en una entrevista individual. Es útil para explorar la aceptación de una propuesta, el lenguaje que usan los usuarios y las expectativas compartidas \cite{pohl2025}.
+
+Su limitación principal es que no permite reconstruir en detalle procesos individuales, y que la dinámica grupal puede producir conformidad, silenciamiento de opiniones minoritarias o dominancia de algunos participantes. Además, requiere coordinar la disponibilidad de varias personas y garantizar condiciones de confidencialidad. Por estas razones se recomienda combinarlo con otras técnicas y no usarlo como única fuente de requisitos \cite{swebok2024}.
+
+En el contexto del PFC, un focus group con vendedores y clientes podría aportar información sobre la confianza en las recomendaciones, la utilidad percibida de los complementos y los recaudos que esperan frente a una sugerencia incorrecta. Sin embargo, para esta práctica no se selecciona como técnica principal porque la disponibilidad de los participantes es limitada y el número de personas con experiencia directa en el local es reducido.
+
+\subsubsection{Observación}
+\label{sec:tecnicas-observacion}
+
+La observación consiste en examinar el trabajo real en su contexto, sin sustituir la tarea por un relato. Puede ser participante o no participante, directa o diferida, y puede adoptar la forma de shadowing cuando el observador acompaña al trabajador durante una parte de su jornada. Su valor está en que permite contrastar lo que las personas dicen con lo que hacen, identificar workarounds, medir tiempos y descubrir conocimiento tácito que no se verbaliza en una entrevista \cite{pohl2025}.
+
+La observación tiene límites éticos y prácticos: requiere consentimiento, puede alterar el comportamiento observado, consume tiempo y no sirve para estudiar eventos poco frecuentes. Tampoco reemplaza la explicación del participante, porque el observador puede interpretar mal una acción. Por eso se recomienda combinarla con entrevistas y con instrumentos de registro estructurados \cite{swebok2024}.
+
+En el PFC, la observación sería útil para registrar cómo se busca un producto en el mostrador, cuánto tarda la atención en horas de demanda, qué nombres usan los clientes y en qué momento el vendedor decide ofrecer un complemento o un equivalente. Para esta práctica no se incluye como técnica principal por el tiempo que exige y porque el equipo concentra la actividad en la planificación y en los instrumentos de entrevista y cuestionario.
+
+\subsubsection{Cuestionario}
+\label{sec:tecnicas-cuestionario}
+
+El cuestionario es un conjunto de preguntas escritas que se aplica a varias personas con una estructura común. Puede combinar preguntas abiertas, de opción múltiple, de frecuencia y escalas Likert. Su fortaleza es la estandarización: permite obtener información comparable de un grupo relativamente amplio en poco tiempo y a bajo costo, y facilita el análisis agregado de percepciones y frecuencias \cite{pohl2025}.
+
+Su limitación es que no permite aclarar una pregunta en el momento ni profundizar en una respuesta inesperada. La calidad de los datos depende del diseño del instrumento: preguntas ambiguas, opciones incompletas o escalas mal definidas producen resultados difíciles de interpretar. Además, la tasa de respuesta puede ser baja y no siempre representa a toda la población. Por eso se recomienda probar el cuestionario antes de aplicarlo y combinarlo con técnicas cualitativas \cite{swebok2024}.
+
+En el PFC, el cuestionario permite medir la frecuencia de las consultas técnicas, los regresos por complementos olvidados, la percepción de demora y la confianza en las recomendaciones. También permite recoger nombres locales de productos y prioridades de la primera versión. Está dirigido a siete usuarios potenciales: dos cajeros, cuatro clientes y el administrador del local, sin registrar datos personales.
+
+\subsubsection{Lectura basada en perspectivas}
+\label{sec:tecnicas-perspectivas}
+
+La lectura basada en perspectivas es una técnica de revisión en la que cada revisor adopta el punto de vista de un rol distinto y examina los requisitos desde ese rol. Por ejemplo, una persona revisa pensando como usuario final, otra como administrador, otra como responsable de privacidad y otra como desarrollador. El objetivo es detectar ambigüedades, omisiones, contradicciones y supuestos que una lectura única no advierte.
+
+Su utilidad en Ingeniería de Requerimientos está asociada a la validación y a la inspección de documentos, más que a la obtención inicial de información. Requiere revisores con criterio, una lista de aspectos a comprobar y tiempo para consolidar los hallazgos. Su límite es que no sustituye la evidencia de campo: una perspectiva puede señalar un riesgo, pero no confirma por sí sola lo que ocurre en el trabajo real \cite{swebok2024}.
+
+En el PFC, esta técnica puede aplicarse cuando exista un borrador de requisitos o de historias de usuario. Las perspectivas mínimas serían vendedor, administrador, cliente y responsable de protección de datos. Para esta práctica se deja como técnica de validación posterior, porque el trabajo se concentra en la planificación y en los instrumentos de elicitación.
+
+\subsubsection{Design Thinking}
+\label{sec:tecnicas-design-thinking}
+
+Design Thinking es un enfoque de diseño centrado en las personas que organiza el trabajo en etapas de empatía, definición del problema, generación de ideas, prototipado y prueba. No es una técnica exclusiva de Ingeniería de Requerimientos, pero aporta una forma útil de explorar necesidades mal formuladas, construir alternativas y validar soluciones con usuarios antes de invertir en desarrollo.
+
+Su aporte principal es la combinación de observación, entrevistas y prototipos de baja fidelidad para aprender del usuario. También ayuda a evitar que el equipo se enamore de una solución técnica antes de comprender el problema. Entre sus riesgos están la dispersión, la dificultad para cerrar decisiones y la tentación de convertir los prototipos en especificaciones prematuras. Por eso debe integrarse con prácticas formales de requisitos y con criterios de aceptación verificables.
+
+En el PFC, Design Thinking puede orientar el diseño de la experiencia de recomendación: cómo se muestra una sugerencia, qué información la acompaña y cómo se prueba con el vendedor antes de especificarla. Para esta práctica se considera un enfoque complementario, no una técnica seleccionada. Para ampliar su fundamento se recomienda consultar a Brown (2008), \textit{Design Thinking}, Harvard Business Review, y la guía de IDEO (2015), \textit{The Field Guide to Human-Centered Design}; estas fuentes no se incorporan al archivo de referencias porque el equipo no las ha verificado en \texttt{referencias.bib}.
+
+\subsubsection{Técnicas de apoyo}
+\label{sec:tecnicas-apoyo}
+
+Además de las técnicas anteriores, el análisis de requisitos se apoya en actividades que ayudan a organizar, contrastar y priorizar la información. El brainstorming es una de las más utilizadas: un grupo genera ideas durante un tiempo acotado, sin criticarlas en la primera fase, y luego las agrupa y evalúa. Su utilidad depende de reglas claras, de un facilitador y de un límite de tiempo; de lo contrario, se convierte en una discusión sin producto \cite{pohl2025}.
+
+El análisis documental permite revisar manuales, facturas, reportes de inventario, políticas internas y normativa aplicable. Aporta vocabulario, restricciones y datos que no siempre aparecen en una entrevista. Los mapas mentales y los glosarios del dominio ayudan a ordenar términos técnicos y nombres locales, mientras que los prototipos de baja fidelidad permiten mostrar alternativas y recoger reacciones antes de construir el sistema.
+
+En el PFC, el brainstorming se utiliza como técnica de apoyo para generar escenarios de recomendación, identificar riesgos y priorizar funciones. La sesión prevista se realiza únicamente con los integrantes del equipo MRS, como espacio interno de ideación; sus resultados se contrastan con la información que aporten los usuarios en la entrevista y el cuestionario, de modo que no se atribuyen a los participantes aportes que no hayan realizado. El glosario del dominio es especialmente importante porque los clientes suelen pedir los materiales con nombres coloquiales distintos de la denominación técnica. Estas actividades no reemplazan la entrevista ni el cuestionario: los complementan y ayudan a interpretar sus resultados.
+
+\subsection{Selección de técnicas para la práctica}
+\label{sec:tecnicas-seleccion}
+
+El repertorio anterior no implica que todas las técnicas deban aplicarse en la misma práctica. La selección se justifica por tres criterios: el tipo de sistema, la disponibilidad de las partes interesadas y la fase del proyecto. El PFC es un sistema socio-técnico con un componente de recomendación basada en inteligencia artificial, cuyo valor depende de la calidad de la asesoría y de la confianza del vendedor. Por eso se necesita una combinación de información cualitativa, para comprender el trabajo y el criterio técnico, y cuantitativa, para medir frecuencias y percepciones.
+
+La entrevista semiestructurada se selecciona porque el número de personas con conocimiento directo del mostrador es reducido y su disponibilidad es limitada. Permite aprovechar una sesión para explorar el proceso, las excepciones y las expectativas, y admite repreguntas cuando el entrevistado usa un término local o describe una decisión que no queda clara. El cuestionario se selecciona porque permite llegar a varios usuarios potenciales con un instrumento común y obtener datos comparables sobre frecuencia, percepción y prioridades. El brainstorming se selecciona como técnica de apoyo porque, en poco tiempo, permite generar alternativas de recomendación y detectar riesgos que no aparecen en las preguntas cerradas.
+
+La combinación también responde a la fase del proyecto. En la elicitación inicial se necesita comprender el contexto y las necesidades; en la preparación de la práctica se requiere un instrumento aplicable y verificable. La tabla siguiente resume la relación entre técnica, propósito e instrumento.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}@{}}
+\caption{Relación entre las técnicas seleccionadas, su propósito y el instrumento asociado.}
+\label{tab:tecnicas-seleccion}\\
+\toprule
+\textbf{Técnica} & \textbf{Propósito} & \textbf{Instrumento o producto} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Técnica} & \textbf{Propósito} & \textbf{Instrumento o producto} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Entrevista semiestructurada & Comprender el proceso de venta, la asesoría técnica, las restricciones y las expectativas. & Guía de entrevista con preguntas abiertas organizadas en cinco bloques temáticos. \\
+\addlinespace
+Cuestionario & Medir frecuencias, percepciones y prioridades en siete usuarios potenciales. & Cuestionario digital con escala Likert y preguntas abiertas. \\
+\addlinespace
+Brainstorming & Generar alternativas de recomendación, riesgos y criterios de priorización. & Hoja de registro de ideas, acuerdos y decisiones. \\
+\end{longtable}
+
+Las demás técnicas del repertorio se consideran complementarias y pueden utilizarse en fases posteriores. La observación en el mostrador sería valiosa para contrastar lo declarado con la operación real; el taller y el focus group, para negociar reglas y validar alternativas con varios roles; la lectura basada en perspectivas, para revisar el borrador de requisitos; y Design Thinking, para explorar la experiencia de uso antes de prototipar. Su aplicación queda supeditada a la disponibilidad de las partes interesadas y al tiempo del equipo.
+
+\subsection{Fuentes recomendadas para ampliar}
+\label{sec:tecnicas-fuentes}
+
+Las citas de esta sección se limitan a las referencias verificadas en \texttt{referencias.bib}. Para profundizar en las técnicas que no cuentan con una referencia específica en ese archivo, se recomienda consultar las siguientes obras y normas:
+
+\begin{itemize}
+\item Zowghi, D. y Coulin, C. (2005). Requirements elicitation: A survey of techniques, approaches, and tools. En A. Aurum y C. Wohlin (eds.), \textit{Engineering and Managing Software Requirements} (pp.~19--46). Springer.
+\item Brown, T. (2008). Design thinking. \textit{Harvard Business Review}, 86(6), 84--92.
+\item IDEO (2015). \textit{The Field Guide to Human-Centered Design}. IDEO.
+\item ISO (2019). ISO 9241-210:2019, \textit{Ergonomics of human-system interaction --- Part 210: Human-centred design for interactive systems}.
+\end{itemize}
+
+Estas fuentes se indican como apoyo para la fundamentación y no se presentan como citas del informe. Antes de incorporarlas al documento final, deben verificarse sus datos bibliográficos y agregarse a \texttt{referencias.bib} con el formato del equipo.
