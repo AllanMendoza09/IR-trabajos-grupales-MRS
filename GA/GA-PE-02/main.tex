@@ -1,0 +1,65 @@
+\documentclass[12pt,onecolumn]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+    {\Large\bfseries Universidad Técnica Estatal de Quevedo\par}
+    \vspace{0.4cm}
+    {\large Facultad de Ciencias de la Computación\par}
+    {\large Carrera de Ingeniería de Software\par}
+    \vfill
+    {\Large\bfseries GA-PE-02 -- Práctica experimental\par}
+    \vspace{0.5cm}
+    {\LARGE\bfseries Elicitación y análisis de requisitos del PFC\par}
+    \vspace{0.5cm}
+    {\large Plataforma de ventas con módulo de recomendación basado en IA para establecimientos de suministros eléctricos en Quevedo\par}
+    \vfill
+    \textbf{Asignatura:} Ingeniería de Requisitos (ISR-401)\\
+    \textbf{Nivel y paralelo:} 4.º nivel, B\\
+    \textbf{Equipo:} MRS\\[0.4cm]
+    \textbf{Integrantes}\\[0.2cm]
+    Mendoza Palma Allan Jeremy\\
+    Rochina Rochina Freddy David\\
+    Sánchez Centeno Roselyn Andreina\\[0.4cm]
+    \textbf{Docente:} Gleiston Cicerón Guerrero Ulloa, PhD
+    \vfill
+    \textbf{Período:} SPA 2026--2027\\
+    \textbf{Fecha de entrega:} 5 de diciembre de 2026
+\end{center}
+\clearpage
+
+\tableofcontents
+\clearpage
+
+\IfFileExists{secciones/01_fundamento.tex}{\input{secciones/01_fundamento}}{}
+\IfFileExists{secciones/02_planificacion.tex}{\input{secciones/02_planificacion}}{}
+\IfFileExists{secciones/03_ejecucion.tex}{\input{secciones/03_ejecucion}}{}
+\IfFileExists{secciones/03b_partes_interesadas.tex}{\input{secciones/03b_partes_interesadas}}{}
+\IfFileExists{secciones/04_analisis.tex}{\input{secciones/04_analisis}}{}
+\IfFileExists{secciones/05_istar.tex}{\input{secciones/05_istar}}{}
+\IfFileExists{secciones/06_cu_historias.tex}{\input{secciones/06_cu_historias}}{}
+\IfFileExists{secciones/07_conclusiones.tex}{\input{secciones/07_conclusiones}}{}
+
+\appendices
+\IfFileExists{anexos/A_actas.tex}{\input{anexos/A_actas}}{}
+\IfFileExists{anexos/B_cuestionario.tex}{\input{anexos/B_cuestionario}}{}
+\IfFileExists{anexos/C_requisitos_crudos.tex}{\input{anexos/C_requisitos_crudos}}{}
+\setcounter{section}{4}
+\IfFileExists{anexos/E_uso_ia.tex}{\input{anexos/E_uso_ia}}{}
+
+\nocite{*}
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+\end{document}
