@@ -1,0 +1,133 @@
+\subsection{CU-04. Registrar venta en mostrador}
+\label{sec:cu-04}
+
+\begingroup
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
+\caption{Especificación del caso de uso CU-04: registrar venta en mostrador.}
+\label{tab:cu-04}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endfirsthead
+
+\multicolumn{2}{@{}l}{\small\textit{Especificación de CU-04 (continuación)}}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{2}{r@{}}{\small\textit{Continúa en la página siguiente}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+Identificador & \texttt{CU-04}. \\
+\addlinespace
+Nombre & Registrar venta en mostrador. \\
+\addlinespace
+Actor principal & Cajera-vendedora con experiencia (A-02) o vendedor nuevo (A-03). Ambos heredan la participación de mostrador de A-01. \\
+\addlinespace
+Actores secundarios & Sistema contable y de facturación actual (A-08) e impresora de comprobantes (A-09). El servicio de inferencia de IA (A-07) participa solo cuando se activa la extensión CU-02. \\
+\addlinespace
+Objetivo & Registrar la venta de los productos solicitados con el precio que corresponde a la categoría del cliente, actualizar las existencias y emitir el comprobante que acredita la operación. \\
+\addlinespace
+Requisito de origen & \texttt{AL-3}, \texttt{EXT-02}, \texttt{EXT-04} y \texttt{RE-01}. La inclusión de CU-10 se sustenta en \texttt{AL-3} y \texttt{EXT-02}; la extensión PE-02 se sustenta en \texttt{AL-4}, \texttt{RE-02} y \texttt{EXT-01}. \\
+\addlinespace
+Precondiciones & La cajera-vendedora mantiene una sesión autenticada con permiso para registrar ventas (\texttt{AL-8}). El catálogo contiene al menos un producto activo con sus atributos técnicos (\texttt{AL-1}). El registro de existencias se encuentra disponible para consulta (\texttt{AL-6}). La categoría de precio del cliente puede determinarse antes de confirmar la venta (\texttt{AL-3}). \\
+\addlinespace
+Disparador & La cajera-vendedora inicia el registro de una venta cuando el cliente confirma los productos que desea adquirir. \\
+\addlinespace
+Flujo principal & 
+\textbf{1.} La cajera-vendedora inicia el registro de la venta e indica la categoría de precio que corresponde al cliente \textit{(AL-3)}.\par
+\textbf{2.} La cajera-vendedora incorpora los productos solicitados y la cantidad de cada uno \textit{(AL-3)}.\par
+\textbf{3.} La PVIA recupera del catálogo los datos del producto y las existencias disponibles \textit{(AL-1, AL-6)}.\par
+\textbf{4.} La PVIA ejecuta el caso de uso incluido CU-10, obtiene los precios vigentes del sistema contable y determina el precio unitario según la categoría del cliente \textit{(AL-3, EXT-02)}.\par
+\textbf{5.} La PVIA calcula el subtotal y el total de la venta \textit{(AL-3)}.\par
+\textbf{6.} La cajera-vendedora revisa el detalle y corrige cantidades o productos cuando sea necesario \textit{(AL-3)}.\par
+\textbf{7.} La cajera-vendedora confirma el registro de la venta \textit{(AL-3)}.\par
+\textbf{8.} La PVIA registra la venta con un identificador único y descuenta las existencias comprometidas \textit{(AL-3, AL-6)}.\par
+\textbf{9.} La PVIA comunica los datos de la venta al sistema contable y de facturación \textit{(EXT-02, RE-01)}.\par
+\textbf{10.} La PVIA genera el comprobante y lo envía a la impresora de comprobantes \textit{(EXT-04)}.\par
+\textbf{11.} La cajera-vendedora entrega el comprobante al cliente y cierra la atención \textit{(EXT-04)}. \\
+\addlinespace
+Flujos alternativos & 
+\textbf{A1. Complementos sugeridos durante la selección (extensión PE-02).}
+\textit{Paso de desviación:} 2.
+\textit{Condición:} la cajera-vendedora solicita apoyo para complementar la selección de productos.
+\textit{Acciones:} la PVIA ejecuta el caso de uso de extensión CU-02 y entrega sugerencias de complementos compatibles con los artículos incorporados. La cajera-vendedora acepta una o varias sugerencias y las incorpora como nuevos artículos, o las descarta. La PVIA no incorpora ninguna sugerencia sin aceptación expresa.
+\textit{Retorno:} el flujo continúa en el paso 3 para verificar los productos resultantes.
+
+\medskip
+\textbf{A2. Cambio de categoría de precio antes de confirmar.}
+\textit{Paso de desviación:} 1 o 6.
+\textit{Condición:} la cajera-vendedora advierte que la categoría asignada al cliente no corresponde a la operación.
+\textit{Acciones:} la cajera-vendedora selecciona la categoría correcta. La PVIA vuelve a ejecutar CU-10 y actualiza los precios unitarios y el total.
+\textit{Retorno:} el flujo continúa en el paso 2 si el cambio ocurre antes de incorporar los productos, o en el paso 5 si ya se calcularon los importes.
+
+\medskip
+\textbf{A3. Corrección de cantidad o eliminación de un producto.}
+\textit{Paso de desviación:} 6.
+\textit{Condición:} la cajera-vendedora detecta una cantidad incorrecta o un producto que el cliente ya no desea.
+\textit{Acciones:} la cajera-vendedora modifica la cantidad o elimina el artículo. La PVIA vuelve a verificar las existencias y a calcular el total.
+\textit{Retorno:} el flujo continúa en el paso 3 con el detalle actualizado.
+
+\medskip
+\textbf{A4. Comprobante pendiente de entrega.}
+\textit{Paso de desviación:} 11.
+\textit{Condición:} el cliente no puede llevar el comprobante en ese momento.
+\textit{Acciones:} la cajera-vendedora conserva el comprobante y acuerda con el cliente el momento de su entrega.
+\textit{Retorno:} la venta queda cerrada y el comprobante pendiente de entrega. \\
+\addlinespace
+Flujos de excepción & 
+\textbf{E1. Existencia insuficiente.}
+\textit{Paso donde se produce:} 3.
+\textit{Condición:} la cantidad solicitada supera la existencia disponible del producto.
+\textit{Resultado:} la PVIA impide continuar con esa cantidad, informa la existencia disponible y no compromete el producto. La cajera-vendedora ajusta la cantidad, propone otro producto o cancela la venta. Si ajusta, el flujo retorna al paso 3; si cancela, no se registra la venta ni se modifica el inventario.
+
+\medskip
+\textbf{E2. Precio no disponible para la categoría.}
+\textit{Paso donde se produce:} 4.
+\textit{Condición:} el catálogo no tiene un precio vigente para la categoría seleccionada.
+\textit{Resultado:} la PVIA no calcula el importe ni permite confirmar la venta. La cajera-vendedora corrige la categoría o cancela la operación. Si corrige, el flujo retorna al paso 4; si cancela, la venta no se registra.
+
+\medskip
+\textbf{E3. Sistema contable no disponible.}
+\textit{Paso donde se produce:} 9.
+\textit{Condición:} el sistema contable y de facturación no responde cuando la PVIA intenta comunicar la venta.
+\textit{Resultado:} la PVIA no consolida la venta ni emite el comprobante, conserva el registro en estado pendiente y comunica la indisponibilidad. La cajera-vendedora reintenta la comunicación o cancela la venta. Si reintenta, el flujo vuelve al paso 9; si cancela, la PVIA revierte el descuento de existencias y no se emite comprobante.
+
+\medskip
+\textbf{E4. Impresora de comprobantes no disponible.}
+\textit{Paso donde se produce:} 10.
+\textit{Condición:} la impresora no responde o no tiene insumos.
+\textit{Resultado:} la PVIA mantiene la venta registrada y deja el comprobante disponible para un nuevo intento de impresión. La cajera-vendedora informa al cliente y restablece la impresión antes de cerrar la atención.
+
+\medskip
+\textbf{E5. Cancelación de la venta antes de la confirmación.}
+\textit{Paso donde se produce:} 7.
+\textit{Condición:} el cliente decide no continuar con la compra.
+\textit{Resultado:} la cajera-vendedora cancela el registro y la PVIA descarta el detalle. No se registra la venta, no se descuentan existencias y no se genera comprobante. \\
+\addlinespace
+Postcondiciones & 
+\textbf{Éxito:} la venta queda registrada con identificador único, artículos, cantidades, categoría de precio, precios unitarios, subtotal y total. Las existencias se descuentan según las cantidades vendidas. Los datos se comunican al sistema contable y de facturación. El comprobante se genera y se entrega al cliente; si el cliente acuerda recibirlo después (A4), queda pendiente de entrega.
+
+\medskip
+\textbf{Excepción:} la venta no se consolida o permanece en estado pendiente, según la excepción. No se descuentan existencias de forma definitiva o se revierte el descuento. No se emite comprobante y la cajera-vendedora recibe la información necesaria para reintentar o cancelar. \\
+\addlinespace
+Reglas de negocio & 
+\textbf{RN-01.} El precio de cada artículo se determina por la categoría del cliente: cliente final, integrador o cliente especial \textit{(AL-3)}. Un cambio de categoría obliga a recalcular los importes antes de confirmar.
+
+\textbf{RN-02.} Las existencias no pueden quedar en valores negativos; una cantidad superior a la disponible impide el registro de la venta \textit{(AL-6)}.
+
+\textbf{RN-03.} Las sugerencias de complementos son opcionales y requieren aceptación de la cajera-vendedora. El sistema no sustituye productos de forma automática \textit{(RE-02, FA-2)}.
+
+\textbf{RN-04.} Solo el personal autenticado con permiso de venta puede registrar operaciones \textit{(AL-8)}.
+
+\textbf{RN-05.} El comprobante se deriva de una venta registrada y no se emite si la operación no se consolidó. La emisión fiscal directa ante el SRI no se asume como responsabilidad de la PVIA mientras la modalidad permanezca en zona gris.
+
+\textbf{RN-06.} Cada venta posee un identificador único y un registro trazable; una confirmación repetida no debe generar una segunda venta.
+\end{longtable}
+\endgroup

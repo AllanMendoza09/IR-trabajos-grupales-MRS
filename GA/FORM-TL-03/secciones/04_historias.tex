@@ -1,124 +1,263 @@
 \section{Historias de usuario}
 \label{sec:historias}
 
-\subsection{Nota metodológica sobre la trazabilidad}
-\label{sec:historias-trazabilidad}
+Las dos historias de esta sección se derivan de los casos de uso CU-04 y CU-03, mantienen el mismo actor, el mismo objetivo funcional y los resultados que describen sus especificaciones. La historia HU-04 representa la venta de mostrador y la HU-03 la consulta de equivalencias ante un artículo agotado. En ambos casos se conservan los identificadores del modelo y se evita incorporar funciones que no estén respaldadas por el alcance del PFC.
 
-Las historias de usuario se derivan de los requisitos identificados para el Proyecto Fin de Curso (PFC) y se vinculan con los casos de uso documentados en este informe. Cada historia debe declarar el requisito de origen, el caso de uso relacionado y los criterios de aceptación que permiten verificarla. La trazabilidad se mantiene mediante identificadores estables: el requisito conserva su código, el caso de uso se registra como \texttt{CU-XX} y la historia como \texttt{HU-XX}.
-
-Esta sección presenta únicamente la estructura de redacción y las plantillas de trabajo. Las historias definitivas, sus roles, acciones, beneficios y criterios de aceptación se incorporarán cuando el equipo valide la información del PFC; por tanto, no se anticipan contenidos ni decisiones que aún no hayan sido acordadas.
-
-\subsection{Formato de redacción}
-\label{sec:historias-formato}
-
-Cada historia se redacta en una sola frase, con la estructura solicitada:
-
-\begin{quote}
-\textbf{Como} \texttt{<rol>}, \textbf{quiero} \texttt{<acci\'on>}, \textbf{para} \texttt{<beneficio>}.
-\end{quote}
-
-El rol identifica al actor que obtiene el beneficio; la acción describe una necesidad concreta y verificable; el beneficio explica el valor esperado. La redacción debe evitar detalles de implementación y no debe introducir requisitos que no estén respaldados por el análisis del PFC.
-
-\subsection{Plantilla de historia de usuario}
-\label{sec:historias-plantilla}
+\subsection{HU-04. Registrar la venta de mostrador con el precio que corresponde al cliente}
+\label{sec:hu-04}
 
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
-\caption{Plantilla de historia de usuario}
-\label{tab:plantilla-historia}\\
+\caption{Historia de usuario HU-04.}
+\label{tab:hu-04}\\
 \toprule
 \textbf{Campo} & \textbf{Contenido} \\
 \midrule
 \endfirsthead
 
-\multicolumn{2}{@{}l}{\small\textit{Plantilla de historia de usuario (continuación)}}\\
+\multicolumn{2}{@{}l}{\small\textit{Historia de usuario HU-04 (continuación)}}\\
 \toprule
 \textbf{Campo} & \textbf{Contenido} \\
 \midrule
 \endhead
 
-\midrule
-\multicolumn{2}{r@{}}{\small\textit{Continúa en la página siguiente}}\\
-\endfoot
-
 \bottomrule
 \endlastfoot
 
-Identificador & Código único de la historia (por ejemplo, \texttt{HU-XX}). \\
+Identificador & \texttt{HU-04}. \\
 \addlinespace
-Título & Resumen breve que permita reconocer la historia en la matriz de trazabilidad. \\
+Título & Registrar la venta de mostrador con el precio que corresponde al cliente. \\
 \addlinespace
-Historia & Como \texttt{<rol>}, quiero \texttt{<acci\'on>}, para \texttt{<beneficio>}. \\
+Historia & Como cajera-vendedora de mostrador, quiero registrar la venta de los productos solicitados con el precio que corresponde a la categoría del cliente, para entregar el comprobante y mantener actualizadas las existencias. \\
 \addlinespace
-Requisito de origen & Identificador del requisito del PFC del que se deriva la historia. \\
+Rol & Cajera-vendedora con experiencia (A-02). El vendedor nuevo (A-03) presenta la misma necesidad por la generalización de A-01. \\
 \addlinespace
-Caso de uso relacionado & Identificador del caso de uso que desarrolla la historia (por ejemplo, \texttt{CU-XX}). \\
+Acción & Registrar la venta de mostrador con los productos, las cantidades y los precios que corresponden a la categoría del cliente, y emitir el comprobante de la operación. \\
 \addlinespace
-Criterios de aceptación & Escenarios verificables redactados con la plantilla de la subsección siguiente. \\
+Beneficio & Cerrar la venta con el importe correcto, dejar las existencias al día y entregar al cliente el documento que acredita la operación. \\
 \addlinespace
-Observaciones & Aclaraciones acordadas por el equipo, únicamente cuando aporten información comprobable. \\
-
+Requisito de origen & \texttt{AL-3}, \texttt{EXT-02}, \texttt{EXT-04} y \texttt{RE-01}. La extensión PE-02 se apoya en \texttt{AL-4}, \texttt{RE-02} y \texttt{EXT-01}. \\
+\addlinespace
+Caso de uso relacionado & \texttt{CU-04}, registrar venta en mostrador. \\
 \end{longtable}
 
-\subsection{Plantilla de criterios de aceptación}
-\label{sec:historias-criterios}
+\subsubsection{Criterios de aceptación de HU-04}
+\label{sec:hu-04-criterios}
 
-Cada historia se acompaña de uno o más escenarios de aceptación. Un escenario describe una situación concreta mediante la estructura \textbf{Dado}, \textbf{cuando} y \textbf{entonces}: el estado inicial, el evento que desencadena la acción y el resultado observable que permite aceptar o rechazar la historia.
-
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
-\caption{Plantilla de criterios de aceptación}
-\label{tab:plantilla-criterios}\\
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.265\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\caption{Criterios de aceptación de HU-04.}
+\label{tab:hu-04-criterios}\\
 \toprule
 \textbf{Escenario} & \textbf{Dado} & \textbf{Cuando} & \textbf{Entonces} \\
 \midrule
 \endfirsthead
 
-\multicolumn{4}{@{}l}{\small\textit{Plantilla de criterios de aceptación (continuación)}}\\
+\multicolumn{4}{@{}l}{\small\textit{Criterios de aceptación de HU-04 (continuación)}}\\
 \toprule
 \textbf{Escenario} & \textbf{Dado} & \textbf{Cuando} & \textbf{Entonces} \\
 \midrule
 \endhead
 
+\bottomrule
+\endlastfoot
+
+\texttt{CA-04.1} & La cajera-vendedora tiene una sesión con permiso de venta y el catálogo registra precios para la categoría del cliente. & La cajera-vendedora incorpora los productos, indica las cantidades y confirma la venta. & La PVIA registra la venta con identificador único, descuenta las existencias y genera el comprobante. \\
+\addlinespace
+\texttt{CA-04.2} & La categoría de precio asignada no corresponde al cliente. & La cajera-vendedora corrige la categoría antes de confirmar. & La PVIA recalcula los precios unitarios, el subtotal y el total. \\
+\addlinespace
+\texttt{CA-04.3} & La cantidad solicitada supera la existencia disponible. & La cajera-vendedora intenta continuar con esa cantidad. & La PVIA impide el registro, informa la existencia disponible y no compromete el producto. \\
+\addlinespace
+\texttt{CA-04.4} & La cajera-vendedora solicita apoyo para complementar la selección. & La PVIA presenta sugerencias de complementos. & Ninguna sugerencia se incorpora a la venta sin aceptación expresa de la cajera-vendedora. \\
+\addlinespace
+\texttt{CA-04.5} & El sistema contable y de facturación no responde. & La PVIA intenta comunicar la venta. & La venta queda pendiente, no se emite el comprobante y la cajera-vendedora puede reintentar o cancelar. \\
+\addlinespace
+\texttt{CA-04.6} & La impresora de comprobantes no responde o no tiene insumos. & La PVIA genera el comprobante. & La venta permanece registrada y el comprobante queda disponible para un nuevo intento de impresión. \\
+\end{longtable}
+\endgroup
+
+\subsubsection{Revisión INVEST de HU-04}
+\label{sec:hu-04-invest}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.76\textwidth}@{}}
+\caption{Revisión INVEST de HU-04.}
+\label{tab:hu-04-invest}\\
+\toprule
+\textbf{Criterio} & \textbf{Valoración} \\
 \midrule
-\multicolumn{4}{r@{}}{\small\textit{Continúa en la página siguiente}}\\
-\endfoot
+\endfirsthead
+
+\multicolumn{2}{@{}l}{\small\textit{Revisión INVEST de HU-04 (continuación)}}\\
+\toprule
+\textbf{Criterio} & \textbf{Valoración} \\
+\midrule
+\endhead
 
 \bottomrule
 \endlastfoot
 
-\texttt{CA-XX} & Estado o condición inicial verificable. & Acción o evento que ejecuta el actor. & Resultado observable que confirma el criterio. \\
+Independiente & Se puede desarrollar y probar sin CU-02, que es una extensión opcional. La inclusión de CU-10 forma parte del alcance de la historia y no la convierte en dependiente de otra historia. \\
 \addlinespace
-\texttt{CA-XX} & Condición inicial del escenario alternativo o de excepción. & Acción o evento que produce la desviación. & Respuesta observable del sistema ante la desviación. \\
+Negociable & La historia expresa la necesidad de vender, actualizar existencias y emitir el comprobante. El formato del comprobante y la modalidad de intercambio con el sistema contable se acuerdan con el negocio. \\
+\addlinespace
+Valiosa & Representa el proceso comercial central del local: sin la venta no se actualiza el inventario ni se emite el comprobante. \\
+\addlinespace
+Estimable & El flujo principal, las alternativas y las excepciones están delimitados. La principal incertidumbre es la modalidad de integración con EXT-02, que debe aclararse antes de comprometer el esfuerzo. \\
+\addlinespace
+Pequeña & Cumple de forma parcial. Es la historia de mayor tamaño del avance; conviene dividirla en dos incrementos: registro y comprobante, por un lado, y comunicación con el sistema contable, por otro. \\
+\addlinespace
+Comprobable & Los criterios observan la venta registrada, el descuento de existencias, el recálculo por categoría, el bloqueo por existencia insuficiente, el comprobante y el estado pendiente ante la falla del sistema contable. \\
+\end{longtable}
 
+\subsection{HU-03. Consultar equivalencias técnicas y ofrecer el pedido de un artículo agotado}
+\label{sec:hu-03}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
+\caption{Historia de usuario HU-03.}
+\label{tab:hu-03}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endfirsthead
+
+\multicolumn{2}{@{}l}{\small\textit{Historia de usuario HU-03 (continuación)}}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+Identificador & \texttt{HU-03}. \\
+\addlinespace
+Título & Consultar equivalencias técnicas y ofrecer el pedido de un artículo agotado. \\
+\addlinespace
+Historia & Como cajera-vendedora de mostrador, quiero consultar alternativas técnicas para un artículo agotado y ofrecer su pedido en 24 a 48 horas, para atender la necesidad del cliente sin sustituir el producto por mi cuenta. \\
+\addlinespace
+Rol & Cajera-vendedora con experiencia (A-02). El vendedor nuevo (A-03) presenta la misma necesidad por la generalización de A-01. La consulta se activa desde CU-01. \\
+\addlinespace
+Acción & Consultar alternativas técnicas equivalentes y, si el cliente lo decide, registrar la solicitud de pedido del artículo agotado. \\
+\addlinespace
+Beneficio & Ofrecer una respuesta útil ante un agotado, mantener la decisión de sustitución en manos del vendedor y no perder la oportunidad de pedido. \\
+\addlinespace
+Requisito de origen & \texttt{AL-5}, \texttt{RE-02}, \texttt{RE-03} y \texttt{EXT-01}. \\
+\addlinespace
+Caso de uso relacionado & \texttt{CU-03}, consultar equivalencias técnicas y opción de pedido. \\
+\end{longtable}
+
+\subsubsection{Criterios de aceptación de HU-03}
+\label{sec:hu-03-criterios}
+
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.265\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\caption{Criterios de aceptación de HU-03.}
+\label{tab:hu-03-criterios}\\
+\toprule
+\textbf{Escenario} & \textbf{Dado} & \textbf{Cuando} & \textbf{Entonces} \\
+\midrule
+\endfirsthead
+
+\multicolumn{4}{@{}l}{\small\textit{Criterios de aceptación de HU-03 (continuación)}}\\
+\toprule
+\textbf{Escenario} & \textbf{Dado} & \textbf{Cuando} & \textbf{Entonces} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+\texttt{CA-03.1} & CU-01 identificó un artículo sin existencia. & La cajera-vendedora solicita opciones y la PVIA consulta al servicio de inferencia de IA. & La PVIA recibe alternativas con justificación técnica y las entrega a la cajera-vendedora. \\
+\addlinespace
+\texttt{CA-03.2} & La PVIA prepara la consulta para el servicio de inferencia de IA. & La PVIA remite los datos del artículo. & La consulta contiene atributos técnicos del catálogo y ningún dato personal del cliente. \\
+\addlinespace
+\texttt{CA-03.3} & El cliente acepta una de las alternativas presentadas. & La cajera-vendedora confirma la alternativa aceptada. & No se registra pedido, el inventario no se modifica y el flujo vuelve a CU-01 con la alternativa identificada. \\
+\addlinespace
+\texttt{CA-03.4} & Ninguna alternativa satisface al cliente o el cliente las rechaza. & La cajera-vendedora ofrece la opción de pedido del artículo original. & La PVIA informa el plazo de 24 a 48 horas y la cajera-vendedora puede registrar la solicitud. \\
+\addlinespace
+\texttt{CA-03.5} & El cliente acepta el pedido. & La cajera-vendedora registra la solicitud con el artículo y la cantidad. & La PVIA confirma el registro y comunica el plazo de 24 a 48 horas. \\
+\addlinespace
+\texttt{CA-03.6} & El servicio de inferencia de IA no responde. & La cajera-vendedora solicita equivalencias. & La PVIA informa la indisponibilidad, permite ofrecer la opción de pedido y no bloquea CU-01. \\
+\addlinespace
+\texttt{CA-03.7} & La consulta terminó sin que el cliente acepte una alternativa o un pedido. & La cajera-vendedora cierra la atención. & El control regresa a CU-01 y el inventario no se modifica. \\
+\end{longtable}
+\endgroup
+
+\subsubsection{Revisión INVEST de HU-03}
+\label{sec:hu-03-invest}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.76\textwidth}@{}}
+\caption{Revisión INVEST de HU-03.}
+\label{tab:hu-03-invest}\\
+\toprule
+\textbf{Criterio} & \textbf{Valoración} \\
+\midrule
+\endfirsthead
+
+\multicolumn{2}{@{}l}{\small\textit{Revisión INVEST de HU-03 (continuación)}}\\
+\toprule
+\textbf{Criterio} & \textbf{Valoración} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+Independiente & La consulta se activa desde CU-01, pero su comportamiento y sus criterios se pueden probar con el caso base ya disponible. No depende de CU-04 ni de CU-02. \\
+\addlinespace
+Negociable & La forma de presentar las alternativas y el detalle del registro del pedido son negociables. La historia fija la necesidad, no la solución técnica ni el proveedor del servicio. \\
+\addlinespace
+Valiosa & Resuelve el momento en que el cliente pide un artículo agotado, sin obligarlo a aceptar un reemplazo y sin perder la opción de pedido. \\
+\addlinespace
+Estimable & El flujo y las excepciones están delimitados. La incertidumbre principal es el comportamiento del servicio externo EXT-01, que debe verificarse con una prueba controlada. \\
+\addlinespace
+Pequeña & Sí. Es una consulta acotada a un artículo agotado y a la decisión del cliente; puede entregarse en un incremento. \\
+\addlinespace
+Comprobable & Los criterios verifican la activación, la anonimización, la ausencia de sustitución automática, el registro del pedido, el plazo, la falla del servicio y el retorno a CU-01. \\
 \end{longtable}
 
 \subsection{Matriz de trazabilidad}
 \label{sec:historias-matriz}
 
-La matriz relaciona cada requisito con el caso de uso y la historia que lo desarrollan, e incorpora el criterio de aceptación que permite comprobar su cumplimiento. Las filas se completarán con los identificadores validados por el equipo.
-
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
-\caption{Matriz de trazabilidad entre requisitos, casos de uso e historias}
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}@{}}
+\caption{Trazabilidad entre requisitos, casos de uso, historias y criterios de aceptación.}
 \label{tab:trazabilidad-historias}\\
 \toprule
-\textbf{Requisito} & \textbf{Caso de uso} & \textbf{Historia} & \textbf{Criterio de aceptación} \\
+\textbf{Requisito} & \textbf{Caso de uso} & \textbf{Historia} & \textbf{Criterios de aceptación} \\
 \midrule
 \endfirsthead
 
 \multicolumn{4}{@{}l}{\small\textit{Matriz de trazabilidad (continuación)}}\\
 \toprule
-\textbf{Requisito} & \textbf{Caso de uso} & \textbf{Historia} & \textbf{Criterio de aceptación} \\
+\textbf{Requisito} & \textbf{Caso de uso} & \textbf{Historia} & \textbf{Criterios de aceptación} \\
 \midrule
 \endhead
-
-\midrule
-\multicolumn{4}{r@{}}{\small\textit{Continúa en la página siguiente}}\\
-\endfoot
 
 \bottomrule
 \endlastfoot
 
-\texttt{RF-XX} & \texttt{CU-XX} & \texttt{HU-XX} & \texttt{CA-XX} \\
+\texttt{AL-3} & \texttt{CU-04} & \texttt{HU-04} & \texttt{CA-04.1}, \texttt{CA-04.2} \\
 \addlinespace
-\texttt{RF-XX} & \texttt{CU-XX} & \texttt{HU-XX} & \texttt{CA-XX} \\
-
+\texttt{AL-6} & \texttt{CU-04} & \texttt{HU-04} & \texttt{CA-04.3} \\
+\addlinespace
+\texttt{AL-4}, \texttt{RE-02} & \texttt{CU-04} (extensión \texttt{CU-02}) & \texttt{HU-04} & \texttt{CA-04.4} \\
+\addlinespace
+\texttt{EXT-02}, \texttt{RE-01} & \texttt{CU-04} & \texttt{HU-04} & \texttt{CA-04.5} \\
+\addlinespace
+\texttt{EXT-04} & \texttt{CU-04} & \texttt{HU-04} & \texttt{CA-04.6} \\
+\addlinespace
+\texttt{AL-5}, \texttt{RE-02} & \texttt{CU-03} & \texttt{HU-03} & \texttt{CA-03.1}, \texttt{CA-03.3}, \texttt{CA-03.4} \\
+\addlinespace
+\texttt{RE-03}, \texttt{EXT-01} & \texttt{CU-03} & \texttt{HU-03} & \texttt{CA-03.2}, \texttt{CA-03.6} \\
+\addlinespace
+\texttt{AL-5} & \texttt{CU-03} & \texttt{HU-03} & \texttt{CA-03.5}, \texttt{CA-03.7} \\
 \end{longtable}
+\endgroup
+
+\subsection{Nota sobre el uso de inteligencia artificial}
+\label{sec:historias-ia}
+
+Utilicé inteligencia artificial como apoyo para generar borradores, ordenar las ideas, mejorar la redacción y revisar la coherencia entre las historias, los casos de uso y los requisitos. La selección de los casos, la verificación de los requisitos del PFC y la validación final del contenido fueron realizadas por mí, y asumo la responsabilidad del texto presentado.
