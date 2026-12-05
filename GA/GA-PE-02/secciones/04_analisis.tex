@@ -1,94 +1,246 @@
-\section{Análisis, clasificación y priorización de requisitos}
-\label{sec:analisis}
+\section{An\'alisis, clasificaci\'on y priorizaci\'on de requisitos}
+\label{sec:analisis-requisitos}
 
-Esta sección reúne las tablas del Paso 3 para los requisitos únicos del PFC. Las tablas conservan la estructura definida para el análisis y se cargan con los datos consolidados del equipo.
+En esta secci\'on se presenta el an\'alisis de los requisitos crudos consolidados de la Plataforma de Ventas con M\'odulo de Recomendaci\'on basado en Inteligencia Artificial para Establecimientos de Suministros El\'ectricos en Quevedo (PVIA). A partir de 41 requisitos crudos (\texttt{RC-001} a \texttt{RC-041}) provenientes de entrevistas semiestructuradas, cuestionario digital y lluvia de ideas interna, se depuraron duplicados y se consolidaron 27 requisitos \'unicos (\texttt{RU-01} a \texttt{RU-27}), los cuales comprenden 16 requisitos funcionales (\texttt{FR}), 6 requisitos no funcionales (\texttt{NFR}), 2 restricciones (\texttt{R}) y 3 requisitos de dominio (\texttt{D}). Las propuestas de clasificaci\'on, priorizaci\'on y resoluci\'on presentadas en este apartado quedan sujetas a revisi\'on y validaci\'on del equipo.
 
-\subsection{Clasificación de requisitos}
-\label{subsec:clasificacion}
+\subsection{Clasificaci\'on de requisitos}
+\label{subsec:clasificacion-requisitos}
 
-La Tabla~\ref{tab:clasificacion} registra cada requisito único con su tipo (FR, NFR, R o D), la subcategoría de ISO/IEC 25010 cuando es un NFR y la fuente de la que proviene.
+El proceso de clasificaci\'on depur\'o enunciados repetidos o complementarios de las fuentes levantadas y asign\'o cada requisito \'unico a una de cuatro categor\'ias: requisito funcional (\texttt{FR}), cuando describe una capacidad o comportamiento del sistema; requisito no funcional (\texttt{NFR}), cuando expresa un atributo de calidad con su subcategor\'ia de \texttt{ISO/IEC 25010}; restricci\'on (\texttt{R}), cuando impone una limitaci\'on t\'ecnica u operativa dada; y requisito de dominio (\texttt{D}), cuando refleja una regla, pr\'actica o condici\'on propia del negocio de suministros el\'ectricos en Quevedo. Cada requisito \'unico conserva la trazabilidad hacia sus identificadores \texttt{RC} de origen y los roles de partes interesadas (\texttt{SH}) asociados.
 
-\begin{table*}[!t]
-\centering
-\caption{Clasificación de los requisitos únicos.}
-\label{tab:clasificacion}
-\footnotesize
-\begin{tabularx}{\textwidth}{@{}l X l l l@{}}
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}@{}}
+\caption{Clasificaci\'on y trazabilidad de requisitos \'unicos de la PVIA.}
+\label{tab:clasificacion-requisitos} \\
 \toprule
-\textbf{ID} & \textbf{Enunciado} & \textbf{Tipo (FR/NFR/R/D)} & \textbf{Subcategoría ISO/IEC 25010} & \textbf{Fuente} \\
+ID & Enunciado & Tipo & Subcategor\'ia ISO/IEC 25010 & Fuente & Stakeholder \\
 \midrule
-\bottomrule
-\end{tabularx}
-\end{table*}
-
-\subsection{Priorización MoSCoW}
-\label{subsec:moscow}
-
-La Tabla~\ref{tab:moscow} asigna a cada requisito una categoría MoSCoW y la justificación de esa asignación.
-
-\begin{table*}[!t]
-\centering
-\caption{Priorización MoSCoW de los requisitos únicos.}
-\label{tab:moscow}
-\footnotesize
-\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\endfirsthead
+\multicolumn{6}{c}{{\tablename\ \thetable{} -- continuaci\'on}} \\
 \toprule
-\textbf{ID} & \textbf{Categoría} & \textbf{Justificación} \\
+ID & Enunciado & Tipo & Subcategor\'ia ISO/IEC 25010 & Fuente & Stakeholder \\
 \midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{{Contin\'ua en la siguiente p\'agina}} \\
+\endfoot
 \bottomrule
-\end{tabularx}
-\end{table*}
+\endlastfoot
+RU-01 & Permitir buscar productos tecleando su c\'odigo en el sistema. & FR & --- & RC-001 (ACTA-ELI-CAJ-01) & SH-01 \\
+RU-02 & Permitir explorar y filtrar productos por secci\'on o categor\'ia (bombas, automatizaci\'on, luminarias). & FR & --- & RC-002 (ACTA-ELI-CAJ-01) & SH-01 \\
+RU-03 & Proporcionar una interfaz de usuario comprensible e intuitiva para el personal de mostrador. & NFR & Usabilidad & RC-003 (ACTA-ELI-CAJ-01) & SH-01 \\
+RU-04 & Guiar la consulta ante t\'erminos coloquiales ambiguos (como autom\'atico) solicitando uso y ubicaci\'on para presentar las opciones correspondientes. & FR & --- & RC-004 (ACTA-ELI-CAJ-01) & SH-01; SH-04; SH-07 \\
+RU-05 & Registrar y solicitar los par\'ametros t\'ecnicos requeridos para asesorar sobre bombas (fuente de succi\'on, altura, distribuci\'on, consumo, volumen de agua y HP). & FR & --- & RC-005 (ACTA-ELI-CAJ-01) & SH-01; SH-04 \\
+RU-06 & Presentar opciones de recomendaci\'on considerando la necesidad t\'ecnica, el presupuesto del cliente y si la decisi\'on de compra es compartida. & FR & --- & RC-006 (ACTA-ELI-CAJ-01) & SH-01; SH-07 \\
+RU-07 & Evitar sugerir productos sustitutos autom\'aticamente cuando no se confirme la factibilidad de adaptaci\'on o instalaci\'on del sistema. & R & --- & RC-007 (ACTA-ELI-CAJ-01) & SH-01; SH-03 \\
+RU-08 & Permitir registrar el pedido de un producto exacto agotado con entrega estimada de 24 a 48 horas, incluyendo opci\'on de anticipo del 50\% si el cliente lo solicita. & FR & --- & RC-008 (ACTA-ELI-CAJ-01); RC-034 (CJ01, Q-CJ11) & SH-01; SH-06; SH-07; SH-12 \\
+RU-09 & Sugerir productos complementarios necesarios para el funcionamiento y durabilidad del art\'iculo principal, accesibles durante el proceso de venta. & FR & --- & RC-009 (ACTA-ELI-CAJ-01); RC-016 (ACTA-ELI-CAJ-02) & SH-01; SH-04; SH-07 \\
+RU-10 & Responder de forma inmediata a las b\'usquedas de productos durante la atenci\'on en mostrador. & NFR & Eficiencia del desempe\~no & RC-010 (ACTA-ELI-CAJ-01) & SH-01; SH-04 \\
+RU-11 & Operar con la impresora de oficina ya disponible en el local para emitir comprobantes y proformas. & R & --- & RC-011 (ACTA-ELI-CAJ-01) & SH-01; SH-03 \\
+RU-12 & Permitir la operaci\'on \'agil mediante teclado sin depender del rat\'on durante la consulta y venta en mostrador. & NFR & Usabilidad & RC-012 (ACTA-ELI-CAJ-02) & SH-01; SH-04 \\
+RU-13 & Mostrar en pantalla los atributos t\'ecnicos y cat\'alogos del producto (modelo, potencia en HP, dimensiones y especificaciones). & FR & --- & RC-013; RC-014 (ACTA-ELI-CAJ-02) & SH-04; SH-01 \\
+RU-14 & Consultar productos con caracter\'isticas t\'ecnicas equivalentes cuando un art\'iculo espec\'ifico no est\'e disponible. & FR & --- & RC-015 (ACTA-ELI-CAJ-02) & SH-04; SH-01 \\
+RU-15 & Gestionar el inventario y consultar existencias disponibles considerando rotaci\'on de consumibles, ciclos estacionales (verano/invierno) y unidades de despacho establecidas. & FR & --- & RC-017; RC-018; RC-019 (ACTA-ELI-ADM-01); RC-038 (BRAIN-03) & SH-02; SH-05; SH-12 \\
+RU-16 & Registrar el ingreso y salida de productos en el inventario asociando los datos correspondientes de la operaci\'on. & FR & --- & RC-020; RC-022 (ACTA-ELI-ADM-01) & SH-05; SH-02 \\
+RU-17 & Aplicar las tres categor\'ias de precios del establecimiento (cliente final, intermedio o integrador y cliente especial) respetando los precios sugeridos. & D & --- & RC-021 (ACTA-ELI-ADM-01); RC-035 (CJ01, Q-CJ12) & SH-03; SH-06; SH-07; SH-01 \\
+RU-18 & Soportar ventas a cr\'edito con orden autorizada y control de cupo seg\'un la capacidad de pago del cliente, as\'i como pagos en efectivo o transferencia. & FR & --- & RC-023 (ACTA-ELI-ADM-01); RC-037 (CL02, Q-CL12) & SH-08; SH-03; SH-07 \\
+RU-19 & Registrar y gestionar correcciones o anulaciones de facturas ante errores como raz\'on social incorrecta. & FR & --- & RC-024 (ACTA-ELI-ADM-01) & SH-08; SH-01; SH-02 \\
+RU-20 & Conservar el historial de compras por cliente (raz\'on social y compras diarias, semanales o mensuales) y generar reportes de ventas y rotaci\'on para apoyar decisiones y pagos a proveedores. & FR & --- & RC-025; RC-032 (ACTA-ELI-ADM-01); RC-036 (AD01, Q-AD10) & SH-02; SH-03; SH-08 \\
+RU-21 & Garantizar el respaldo peri\'odico de la informaci\'on ante fallos o p\'erdida del equipo local. & NFR & Fiabilidad & RC-026 (ACTA-ELI-ADM-01) & SH-03; SH-02 \\
+RU-22 & Mantener el m\'odulo de asistencia de inteligencia artificial como apoyo al criterio y experiencia del vendedor y t\'ecnico, sin reemplazar su decisi\'on ni asesor\'ia. & D & --- & RC-027 (ACTA-ELI-ADM-01) & SH-03; SH-01; SH-04; SH-09 \\
+RU-23 & Controlar el acceso al sistema seg\'un el rol y funci\'on de cada usuario, restringiendo el acceso directo a perfiles no habilitados como los t\'ecnicos de campo. & NFR & Seguridad & RC-028 (ACTA-ELI-ADM-01) & SH-02; SH-03; SH-05; SH-09 \\
+RU-24 & Mantener la coherencia y conciliaci\'on entre las existencias registradas en el sistema/servidor y el inventario f\'isico en percha, con soporte de personal conocedor del sector. & D & --- & RC-029; RC-031 (ACTA-ELI-ADM-01) & SH-05; SH-02; SH-03 \\
+RU-25 & Facilitar el registro de ventas y la emisi\'on de proformas con configurabilidad para adaptarse a la operativa del negocio y compatibilidad con el sistema contable actual. & FR & --- & RC-030 (ACTA-ELI-ADM-01); RC-039; RC-041 (BRAIN) & SH-03; SH-01; SH-10 \\
+RU-26 & Proteger los datos personales de los clientes conforme a la normativa aplicable. & NFR & Seguridad & RC-040 (BRAIN-12) & SH-03; SH-07; SH-08 \\
+RU-27 & Facilitar la aclaraci\'on del calibre de cable cuando el cliente no lo especifica durante la consulta t\'ecnica. & FR & --- & RC-033 (CJ01, Q-CJ10) & SH-01; SH-04; SH-07 \\
+\end{longtable}
+\endgroup
 
-\subsection{Clasificación Kano}
-\label{subsec:kano}
+\subsection{Priorizaci\'on MoSCoW}
+\label{subsec:priorizacion-moscow}
 
-La Tabla~\ref{tab:kano} presenta, para cada requisito, la pregunta funcional, la pregunta disfuncional y la categoría resultante de la clasificación doble.
+La priorizaci\'on MoSCoW ordena los 27 requisitos \'unicos en cuatro categor\'ias propuestas para validaci\'on del equipo: \emph{Must} (16 requisitos indispensables para la operaci\'on b\'asica, el cumplimiento de reglas de negocio/restricciones y la atenci\'on en mostrador), \emph{Should} (7 requisitos relevantes que mejoran la asesor\'ia, la agilidad o la gesti\'on, pero no bloquean la operaci\'on inicial), \emph{Could} (2 requisitos complementarios de apoyo adicional) y \emph{Won't} (2 requisitos excluidos del n\'ucleo inicial de la PVIA para evitar duplicidad con el sistema contable actual y la integraci\'on pendiente de facturaci\'on y cr\'edito).
 
-\begin{table*}[!t]
-\centering
-\caption{Clasificación Kano de los requisitos únicos.}
-\label{tab:kano}
-\footnotesize
-\begin{tabularx}{\textwidth}{@{}l X X l@{}}
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.74\linewidth}@{}}
+\caption{Priorizaci\'on MoSCoW propuesta para los requisitos de la PVIA.}
+\label{tab:priorizacion-moscow} \\
 \toprule
-\textbf{ID} & \textbf{Pregunta funcional} & \textbf{Pregunta disfuncional} & \textbf{Categoría} \\
+ID & Categor\'ia & Justificaci\'on \\
 \midrule
-\bottomrule
-\end{tabularx}
-\end{table*}
-
-\subsection{Análisis de conflictos}
-\label{subsec:conflictos}
-
-La Tabla~\ref{tab:conflictos} documenta cada conflicto entre requisitos, los stakeholders implicados, su tipo según Pohl (datos, comportamiento, control, metas o alcance) y la estrategia de resolución.
-
-\begin{table*}[!t]
-\centering
-\caption{Conflictos identificados entre requisitos.}
-\label{tab:conflictos}
-\footnotesize
-\begin{tabularx}{\textwidth}{@{}l l l X@{}}
+\endfirsthead
+\multicolumn{3}{c}{{\tablename\ \thetable{} -- continuaci\'on}} \\
 \toprule
-\textbf{Requisitos implicados} & \textbf{Stakeholders} & \textbf{Tipo según Pohl} & \textbf{Estrategia de resolución} \\
+ID & Categor\'ia & Justificaci\'on \\
 \midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{{Contin\'ua en la siguiente p\'agina}} \\
+\endfoot
 \bottomrule
-\end{tabularx}
-\end{table*}
+\endlastfoot
+RU-01 & Must & Permite ubicar productos r\'apidamente mediante c\'odigo digitado durante la atenci\'on en mostrador, reduciendo tiempos de consulta frente a la b\'usqueda manual en cat\'alogos. \\
+RU-02 & Must & Organiza la consulta por secciones del establecimiento (bombas, automatizaci\'on, luminarias), alineada con la distribuci\'on f\'isica en perchas de la tienda. \\
+RU-03 & Should & Mejora la comprensibilidad de la interfaz para el personal de mostrador, apoyando la adopci\'on del sistema sin frenar la entrega de funciones centrales. \\
+RU-04 & Must & Resuelve la ambig\"uedad de t\'erminos coloquiales locales (como autom\'atico) mediante preguntas guiadas para mostrar las opciones adecuadas en el momento de la consulta. \\
+RU-05 & Should & Estructura la captura de par\'ametros t\'ecnicos para asesor\'ia en bombas (succi\'on, altura, distribuci\'on, consumo, volumen y HP), \'util para estandarizar recomendaciones. \\
+RU-06 & Could & Incorpora criterios de presupuesto y decisi\'on compartida en las opciones sugeridas, enriqueciendo la asesor\'ia una vez cubierto el flujo base de consulta y venta. \\
+RU-07 & Must & Evita sustituciones autom\'aticas sin confirmar factibilidad t\'ecnica o de instalaci\'on, protegiendo al establecimiento y al cliente de da\~nos en equipos o reclamos. \\
+RU-08 & Must & Permite registrar el pedido de productos agotados en 24 a 48 horas con anticipo opcional del 50\%, preservando ventas cuando no hay existencia inmediata. \\
+RU-09 & Should & Sugiere productos complementarios asociados al funcionamiento y durabilidad durante la venta, ayudando a disminuir olvidos de accesorios. \\
+RU-10 & Must & Asegura respuesta inmediata en la b\'usqueda durante la atenci\'on en mostrador, cr\'itica especialmente en franjas de alta afluencia para no demorar la fila. \\
+RU-11 & Must & Condiciona la emisi\'on de comprobantes y proformas al uso de la impresora de oficina ya disponible en el local, evitando compras de hardware no previstas. \\
+RU-12 & Should & Favorece la operaci\'on por teclado sin depender del rat\'on, aportando agilidad operativa al personal de mostrador durante consultas y registros. \\
+RU-13 & Must & Expone en pantalla atributos t\'ecnicos y datos de cat\'alogo (modelo, HP, dimensiones y especificaciones) para que el vendedor responda consultas t\'ecnicas con respaldo. \\
+RU-14 & Should & Permite consultar art\'iculos con caracter\'isticas t\'ecnicas equivalentes ante faltantes puntuales, brindando informaci\'on t\'ecnica de apoyo sin sustituir la decisi\'on del vendedor. \\
+RU-15 & Must & Habilita la consulta de existencias disponibles y la gesti\'on de inventario considerando rotaci\'on, ciclos estacionales y unidades de despacho para evitar quiebres de stock. \\
+RU-16 & Must & Registra entradas y salidas de inventario vinculadas a los datos de la operaci\'on, base para mantener trazabilidad de existencias y movimientos. \\
+RU-17 & Must & Aplica las tres listas de precios del negocio (cliente final, integrador y especial) con respeto a precios sugeridos, indispensable para la regla comercial del local. \\
+RU-18 & Won't & La gesti\'on de cr\'edito con orden/cupo y medios de pago propios de facturaci\'on/cobro se excluye del n\'ucleo inicial de la PVIA para no duplicar procesos del sistema contable actual ni ampliar el alcance en el plazo acad\'emico. \\
+RU-19 & Won't & La correcci\'on o anulaci\'on directa de facturas fiscales queda fuera del alcance inicial de la PVIA mientras se mantiene la convivencia con el sistema contable vigente y mientras no se confirme su integraci\'on con la facturaci\'on actual. \\
+RU-20 & Should & Conserva historial de compras por cliente y reportes de ventas y rotaci\'on para apoyar decisiones de reposici\'on y programaci\'on de pagos a proveedores. \\
+RU-21 & Must & Asegura respaldos peri\'odicos de la informaci\'on para proteger los datos operativos del negocio ante fallos o p\'erdida del equipo local. \\
+RU-22 & Must & Delimita la asistencia de inteligencia artificial como apoyo al vendedor y t\'ecnico sin reemplazar su criterio, respondiendo a la condici\'on de negocio y confianza del propietario y el personal. \\
+RU-23 & Must & Restringe el acceso seg\'un rol funcional (excluyendo acceso directo de t\'ecnicos de campo), resguardando la operaci\'on y los datos del establecimiento. \\
+RU-24 & Should & Apoya la conciliaci\'on entre registros del sistema/servidor y existencia f\'isica en percha con soporte de personal conocedor del sector, reduciendo desfases de inventario. \\
+RU-25 & Must & Permite el registro de ventas y generaci\'on de proformas con configurabilidad y compatibilidad con el sistema contable actual, n\'ucleo operativo de la plataforma. \\
+RU-26 & Must & Resguarda los datos personales de los clientes de acuerdo con la normativa aplicable, condici\'on indispensable para el tratamiento legal de informaci\'on. \\
+RU-27 & Could & Apoya la aclaraci\'on del calibre de cable cuando el cliente no lo especifica, como mejora de asistencia t\'ecnica complementaria a la b\'usqueda y cat\'alogo base. \\
+\end{longtable}
+\endgroup
 
-\subsection{Acta de negociación}
-\label{subsec:acta}
+\subsection{Clasificaci\'on Kano}
+\label{subsec:clasificacion-kano}
 
-La Tabla~\ref{tab:acta} registra el acuerdo alcanzado para cada conflicto, los compromisos asumidos y el requisito que resulta de la negociación.
+En esta etapa no existen respuestas reales de usuarios a preguntas funcionales y disfuncionales del m\'etodo Kano; por tanto, las categor\'ias asignadas a los 27 requisitos analizados constituyen \textbf{hip\'otesis del equipo, no obtenidas de respuestas de usuarios} (12 hip\'otesis b\'asicas/umbral, 7 unidimensionales/esperadas, 6 atractivas/encantadoras y 2 indiferentes). Cuando se aplique el instrumento con participantes reales, cada par de respuestas funcional (F) y disfuncional (D) se evaluar\'a mediante la matriz de clasificaci\'on doble del m\'etodo: ante un requisito funcional presente o ausente, las respuestas de agrado, expectativa/requisito b\'asico, neutralidad, tolerancia o desagrado determinan si el requisito resulta b\'asico (M), unidimensional (O), atractivo (A), indiferente (I), cuestionable (Q) o inverso (R).
 
-\begin{table*}[!t]
+\begin{table}[!htbp]
 \centering
-\caption{Acta de negociación.}
-\label{tab:acta}
-\footnotesize
-\begin{tabularx}{\textwidth}{@{}X X X@{}}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
 \toprule
-\textbf{Acuerdo} & \textbf{Compromisos} & \textbf{Requisito resultante} \\
+Funcional $\backslash$ Disfuncional & Me gusta & Esperado & Neutral & Lo tolero & Me disgusta \\
 \midrule
+Me gusta & Cuestionable & Atractivo & Atractivo & Atractivo & Unidimensional \\
+Esperado & Inverso & Indiferente & Indiferente & Indiferente & B\'asico \\
+Neutral & Inverso & Indiferente & Indiferente & Indiferente & B\'asico \\
+Lo tolero & Inverso & Indiferente & Indiferente & Indiferente & B\'asico \\
+Me disgusta & Inverso & Inverso & Inverso & Inverso & Cuestionable \\
 \bottomrule
-\end{tabularx}
-\end{table*}
+\end{tabular}
+\caption{Matriz de clasificaci\'on doble del modelo Kano para evaluaci\'on futura con usuarios.}
+\label{tab:matriz-kano}
+\end{table}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}@{}}
+\caption{Preguntas funcionales, disfuncionales e hip\'otesis de clasificaci\'on Kano (sin respuestas reales de usuarios).}
+\label{tab:clasificacion-kano} \\
+\toprule
+ID & Pregunta funcional & Pregunta disfuncional & Categor\'ia (hip\'otesis del equipo) \\
+\midrule
+\endfirsthead
+\multicolumn{4}{c}{{\tablename\ \thetable{} -- continuaci\'on}} \\
+\toprule
+ID & Pregunta funcional & Pregunta disfuncional & Categor\'ia (hip\'otesis del equipo) \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{{Contin\'ua en la siguiente p\'agina}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+RU-01 & \textquestiondown C\'omo reaccionar\'ia si el sistema permite buscar productos tecleando su c\'odigo en el mostrador? & \textquestiondown C\'omo reaccionar\'ia si el sistema no permite buscar productos tecleando su c\'odigo en el mostrador? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: Unidimensional (esperada) \\
+RU-02 & \textquestiondown C\'omo reaccionar\'ia si el sistema permite consultar productos por secci\'on (bombas, automatizaci\'on, luminarias)? & \textquestiondown C\'omo reaccionar\'ia si el sistema no permite consultar productos por secci\'on? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: Unidimensional (esperada) \\
+RU-03 & \textquestiondown C\'omo reaccionar\'ia si la interfaz resulta clara y f\'acil de usar para el personal de mostrador? & \textquestiondown C\'omo reaccionar\'ia si la interfaz resulta confusa o dif\'icil de usar para el personal de mostrador? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: B\'asica / Umbral \\
+RU-04 & \textquestiondown C\'omo reaccionar\'ia si el sistema gu\'ia ante t\'erminos locales ambiguos solicitando uso y ubicaci\'on para mostrar opciones? & \textquestiondown C\'omo reaccionar\'ia si el sistema no ayuda a aclarar t\'erminos locales ambiguos al buscar? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: Atractiva / Encantadora \\
+RU-05 & \textquestiondown C\'omo reaccionar\'ia si el sistema solicita los par\'ametros t\'ecnicos clave para asesorar sobre bombas? & \textquestiondown C\'omo reaccionar\'ia si el sistema no incorpora los par\'ametros t\'ecnicos para asesorar sobre bombas? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: Atractiva / Encantadora \\
+RU-06 & \textquestiondown C\'omo reaccionar\'ia si las opciones de recomendaci\'on consideran necesidad, presupuesto y decisi\'on compartida? & \textquestiondown C\'omo reaccionar\'ia si las opciones de recomendaci\'on no consideran presupuesto ni decisi\'on compartida? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: Atractiva / Encantadora \\
+RU-07 & \textquestiondown C\'omo reaccionar\'ia si el sistema impide sustituciones autom\'aticas cuando no est\'a confirmada la factibilidad de instalaci\'on? & \textquestiondown C\'omo reaccionar\'ia si el sistema sugiere o aplica sustituciones sin confirmar factibilidad de instalaci\'on? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: B\'asica / Umbral \\
+RU-08 & \textquestiondown C\'omo reaccionar\'ia si permite registrar pedido de producto exacto en 24-48 horas con anticipo opcional del 50\%? & \textquestiondown C\'omo reaccionar\'ia si no permite registrar el pedido de producto exacto agotado en 24-48 horas? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: Unidimensional (esperada) \\
+RU-09 & \textquestiondown C\'omo reaccionar\'ia si sugiere complementos necesarios para el funcionamiento y durabilidad durante la venta? & \textquestiondown C\'omo reaccionar\'ia si no sugiere complementos necesarios durante el proceso de venta? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: Atractiva / Encantadora \\
+RU-10 & \textquestiondown C\'omo reaccionar\'ia si la b\'usqueda responde de forma inmediata durante la atenci\'on en mostrador? & \textquestiondown C\'omo reaccionar\'ia si la b\'usqueda es lenta durante la atenci\'on en mostrador? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: B\'asica / Umbral \\
+RU-11 & \textquestiondown C\'omo reaccionar\'ia si el sistema funciona con la impresora de oficina ya disponible en el local? & \textquestiondown C\'omo reaccionar\'ia si el sistema exige cambiar la impresora actual del local? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: B\'asica / Umbral \\
+RU-12 & \textquestiondown C\'omo reaccionar\'ia si permite operar con teclado sin depender del rat\'on en el mostrador? & \textquestiondown C\'omo reaccionar\'ia si exige usar el rat\'on constantemente en lugar del teclado? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: Unidimensional (esperada) \\
+RU-13 & \textquestiondown C\'omo reaccionar\'ia si muestra en pantalla modelo, HP, dimensiones y caracter\'isticas t\'ecnicas del equipo? & \textquestiondown C\'omo reaccionar\'ia si no muestra en pantalla los atributos t\'ecnicos y datos de cat\'alogo? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: Unidimensional (esperada) \\
+RU-14 & \textquestiondown C\'omo reaccionar\'ia si permite consultar productos con caracter\'isticas t\'ecnicas equivalentes ante un faltante? & \textquestiondown C\'omo reaccionar\'ia si no permite consultar productos con caracter\'isticas t\'ecnicas equivalentes? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: Atractiva / Encantadora \\
+RU-15 & \textquestiondown C\'omo reaccionar\'ia si permite consultar existencias y gestionar inventario seg\'un rotaci\'on, ciclos y unidades de despacho? & \textquestiondown C\'omo reaccionar\'ia si no permite consultar existencias ni gestionar el inventario con esos criterios? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: B\'asica / Umbral \\
+RU-16 & \textquestiondown C\'omo reaccionar\'ia si registra entradas y salidas de inventario vinculadas a los datos de la operaci\'on? & \textquestiondown C\'omo reaccionar\'ia si no registra entradas y salidas de inventario vinculadas a la operaci\'on? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: B\'asica / Umbral \\
+RU-17 & \textquestiondown C\'omo reaccionar\'ia si aplica las tres categor\'ias de precios respetando los precios sugeridos? & \textquestiondown C\'omo reaccionar\'ia si no aplica las categor\'ias de precios ni respeta los precios sugeridos? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: B\'asica / Umbral \\
+RU-18 & \textquestiondown C\'omo reaccionar\'ia si el sistema soporta ventas a cr\'edito con cupo y medios de pago definidos? & \textquestiondown C\'omo reaccionar\'ia si el sistema no gestiona ventas a cr\'edito con cupo ni medios de pago? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: Indiferente \\
+RU-19 & \textquestiondown C\'omo reaccionar\'ia si permite gestionar correcciones o anulaciones de facturas desde el sistema? & \textquestiondown C\'omo reaccionar\'ia si no permite gestionar correcciones o anulaciones de facturas desde el sistema? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: Indiferente \\
+RU-20 & \textquestiondown C\'omo reaccionar\'ia si conserva historial por cliente y genera reportes de ventas y rotaci\'on? & \textquestiondown C\'omo reaccionar\'ia si no conserva historial por cliente ni genera reportes de ventas y rotaci\'on? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: Unidimensional (esperada) \\
+RU-21 & \textquestiondown C\'omo reaccionar\'ia si garantiza respaldos peri\'odicos ante fallos o p\'erdida del equipo local? & \textquestiondown C\'omo reaccionar\'ia si no garantiza respaldos peri\'odicos ante fallos o p\'erdida del equipo local? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: B\'asica / Umbral \\
+RU-22 & \textquestiondown C\'omo reaccionar\'ia si la IA act\'ua como apoyo manteniendo la decisi\'on final en el vendedor y t\'ecnico? & \textquestiondown C\'omo reaccionar\'ia si la IA pretende reemplazar el criterio del vendedor o t\'ecnico? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: B\'asica / Umbral \\
+RU-23 & \textquestiondown C\'omo reaccionar\'ia si restringe el acceso seg\'un rol funcional excluyendo perfiles no habilitados? & \textquestiondown C\'omo reaccionar\'ia si no restringe el acceso seg\'un rol funcional? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: B\'asica / Umbral \\
+RU-24 & \textquestiondown C\'omo reaccionar\'ia si facilita conciliar el inventario del sistema/servidor con la existencia f\'isica? & \textquestiondown C\'omo reaccionar\'ia si persisten discrepancias sin apoyo para conciliar el inventario? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: Unidimensional (esperada) \\
+RU-25 & \textquestiondown C\'omo reaccionar\'ia si facilita registro de ventas y proformas con configurabilidad y compatibilidad contable? & \textquestiondown C\'omo reaccionar\'ia si dificulta el registro de ventas/proformas o no es compatible con el sistema actual? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: B\'asica / Umbral \\
+RU-26 & \textquestiondown C\'omo reaccionar\'ia si protege los datos personales de los clientes conforme a la normativa aplicable? & \textquestiondown C\'omo reaccionar\'ia si no protege adecuadamente los datos personales de los clientes? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: B\'asica / Umbral \\
+RU-27 & \textquestiondown C\'omo reaccionar\'ia si ayuda a aclarar el calibre del cable cuando el cliente no lo especifica? & \textquestiondown C\'omo reaccionar\'ia si no ofrece apoyo para aclarar el calibre del cable cuando no se especifica? & Hip\'otesis del equipo, no obtenida de respuestas de usuarios: Atractiva / Encantadora \\
+\end{longtable}
+\endgroup
+
+\subsection{An\'alisis de conflictos}
+\label{subsec:analisis-conflictos}
+
+A partir de los requisitos crudos y las evidencias levantadas se identifica un conflicto principal sobre el manejo de alternativas cuando un producto espec\'ifico no est\'a disponible: \texttt{RU-07} (basado en \texttt{RC-007}, \texttt{ACTA-ELI-CAJ-01}) y \texttt{RU-22} (basado en \texttt{RC-027}, \texttt{ACTA-ELI-ADM-01}) frente a \texttt{RU-14} (basado en \texttt{RC-015}, \texttt{ACTA-ELI-CAJ-02}). Mientras el rol de vendedor nuevo (\texttt{SH-04}) requiere consultar opciones con caracter\'isticas equivalentes ante faltantes para orientar al cliente, la cajera-vendedora experimentada (\texttt{SH-01}) y el propietario (\texttt{SH-03}) advierten sobre el riesgo de ofrecer sustituciones sin verificar la factibilidad t\'ecnica o de instalaci\'on y priorizan preservar el criterio del vendedor y el pedido del producto exacto en 24 a 48 horas (\texttt{RU-08}). Seg\'un la clasificaci\'on de Pohl, corresponde a un conflicto de \emph{comportamiento} (y vinculado a reglas de \emph{alcance}/decisi\'on en la sugerencia), dado que define c\'omo debe comportarse el sistema ante un producto no disponible.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}@{}}
+\caption{Conflicto identificado en los requisitos de la PVIA.}
+\label{tab:analisis-conflictos} \\
+\toprule
+Requisitos implicados & Stakeholders & Tipo seg\'un Pohl & Estrategia de resoluci\'on \\
+\midrule
+\endfirsthead
+\multicolumn{4}{c}{{\tablename\ \thetable{} -- continuaci\'on}} \\
+\toprule
+Requisitos implicados & Stakeholders & Tipo seg\'un Pohl & Estrategia de resoluci\'on \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{{Contin\'ua en la siguiente p\'agina}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+RU-07, RU-14, RU-22 (asociado a RU-08) & SH-01, SH-03, SH-04 (con incidencia en SH-07 y SH-09) & Comportamiento & Condicionar la consulta de equivalentes (\texttt{RU-14}) a un modo informativo y de apoyo con atributos t\'ecnicos visibles, sin sustituir autom\'aticamente ni recomendar sin verificar factibilidad (\texttt{RU-07}, \texttt{RU-22}), manteniendo siempre disponible el pedido del producto exacto en 24--48 horas (\texttt{RU-08}) y validando con el propietario y el personal de mostrador. \\
+\end{longtable}
+\endgroup
+
+\subsection{Acta de negociaci\'on}
+\label{subsec:acta-negociacion}
+
+Dado que no se cuenta con un registro de conversaci\'on real con los stakeholders externos ni con un acta de sesi\'on externa confirmada, se presenta la plantilla de registro del proceso de negociaci\'on para incorporar el acuerdo definitivo validado. De forma preliminar, y como propuesta sujeta a confirmaci\'on del equipo y de los actores del establecimiento, se plantea conciliar la consulta informativa de equivalencias con la prohibici\'on de sustituciones autom\'aticas no validadas y el pedido del art\'iculo exacto.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}@{}}
+\caption{Acta de negociaci\'on de requisitos de la PVIA (propuesta pendiente de validaci\'on).}
+\label{tab:acta-negociacion} \\
+\toprule
+Acuerdo & Compromisos & Requisito resultante \\
+\midrule
+\endfirsthead
+\multicolumn{3}{c}{{\tablename\ \thetable{} -- continuaci\'on}} \\
+\toprule
+Acuerdo & Compromisos & Requisito resultante \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{{Contin\'ua en la siguiente p\'agina}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Propuesta pendiente de confirmaci\'on: presentar equivalencias t\'ecnicas solo como informaci\'on de apoyo revisable por el vendedor, sin aplicar sustituciones autom\'aticas y ofreciendo siempre el pedido del producto exacto en 24 a 48 horas. & Propuesta pendiente de confirmaci\'on: el equipo documentar\'a la regla en la especificaci\'on y contrastar\'a el criterio con el propietario (\texttt{SH-03}) y el personal de mostrador (\texttt{SH-01}, \texttt{SH-04}), registrando si la sesi\'on corresponde a simulaci\'on interna o validaci\'on directa. & Propuesta pendiente de confirmaci\'on: cuando un producto est\'e agotado, el sistema mostrar\'a fichas t\'ecnicas de productos equivalentes como apoyo informativo y habilitar\'a el pedido del producto exacto en 24 a 48 horas, sin realizar sustituciones autom\'aticas ni exigir cambios de instalaci\'on sin confirmaci\'on del vendedor. \\
+\end{longtable}
+\endgroup
