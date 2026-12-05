@@ -1,2 +1,68 @@
 \section{Análisis actualizado de partes interesadas}
 \label{sec:partes-interesadas}
+\subsection{Identificación y evidencia}
+El mapa anterior corresponde a TA-PFC-E1 (Tablas 4 y 5, Figura 1, páginas 9--12). Conservamos los doce códigos SH documentados allí. Las tres transcripciones permiten contrastar su identificación; el cuestionario aporta evidencia directa de dos cajeros, un administrador y cuatro clientes. No se ha establecido si CJ01 y CJ02 son las mismas personas entrevistadas, si AD01 corresponde a la gerente o al propietario, ni el subtipo comercial de CL01 a CL04. Por tanto, la evidencia por rol complementa el mapa sin identificar a las personas ni afirmar que se entrevistó directamente a todos los interesados. En la columna de evidencia, CAJ-01, CAJ-02 y ADM-01 abrevian los códigos completos ACTA-ELI-CAJ-01, ACTA-ELI-CAJ-02 y ACTA-ELI-ADM-01.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.085\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.195\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}@{}}
+\caption{Partes interesadas y clasificación propuesta}\label{tab:stakeholders-actualizados}\\
+\toprule Código & Rol & Interés & Poder / interés & Evidencia & Estrategia y criterio \\
+\midrule\endfirsthead
+\toprule Código & Rol & Interés & Poder / interés & Evidencia & Estrategia y criterio \\
+\midrule\endhead
+\bottomrule\endfoot
+SH-01 & Cajera-vendedora experimentada & Consulta rápida, asesoría, complementos y prevención de sustituciones. & Bajo / alto & CAJ-01 (RC-001, 004, 007, 009, 010); CJ01 y CJ02 por rol. & Mantener informada; usa el sistema, no decide el alcance. \\
+SH-02 & Gerente o administradora & Coordinar pedidos, rotación y reposición. & Alto / alto & ADM-01 (coordinación de pedidos); AD01 Q-AD09 y Q-AD10 por rol. & Gestionar de cerca; coordina decisiones de abastecimiento. \\
+SH-03 & Propietario & Servicio técnico, continuidad del negocio, precios y flexibilidad. & Alto / alto & ADM-01 (RC-021, 027, 030); decisión sobre el software. & Gestionar de cerca; decide recursos y condiciones comerciales. \\
+SH-04 & Vendedor nuevo & Consultar catálogos, características y ayuda para asesorar. & Bajo / alto & CAJ-02 (RC-012 a RC-016); CJ01 y CJ02 por rol. & Mantener informado; probar búsqueda y ayuda técnica. \\
+SH-05 & Digitador de inventario & Registrar productos y cuadrar información. & Bajo / medio & ADM-01 (RC-020, 029); no se entrevistó directamente. & Mantener informado; opera los datos, no decide alcance. \\
+SH-06 & Cliente integrador & Material adecuado y precio diferenciado. & Bajo / medio & ADM-01 (RC-021); CL01--CL04 sin subtipos comprobados. & Consultar; influye en demanda, no dirige el proyecto. \\
+SH-07 & Cliente final & Orientación, disponibilidad y precio antes de comprar. & Bajo / bajo & CAJ-01 y CAJ-02 (clientes residenciales); CL01--CL04 por rol. & Monitorear y consultar; uso indirecto por mostrador. \\
+SH-08 & Cliente corporativo con crédito & Datos correctos de factura y condiciones de crédito. & Bajo / bajo & ADM-01 (RC-023, 024). & Monitorear; consultar a través de administración. \\
+SH-09 & Técnico de campo & Disponibilidad de materiales; no opera el sistema. & Bajo / bajo & ADM-01 (RC-028). & Monitorear; consultar indirectamente cuando sea necesario. \\
+SH-10 & Proveedor del sistema contable & Continuidad, actualizaciones y eventual interoperabilidad. & Medio / bajo & CAJ-01 (actualización del sistema actual); ADM-01; BRAIN-13. & Mantener satisfecho; tiene influencia técnica, no se contactó. \\
+SH-11 & Servicio de Rentas Internas (SRI) & Cumplimiento de comprobantes y restricciones fiscales. & Alto / bajo & CAJ-01 y ADM-01 (facturación y actualizaciones); no se consultó directamente. & Mantener satisfecho; influencia normativa; validar integración. \\
+SH-12 & Proveedores de materiales & Pedidos y reposición, condiciones comerciales. & Bajo / bajo & ADM-01; CJ01 Q-CJ11; AD01 Q-AD10 y Q-AD11. & Monitorear; canalizar coordinación mediante administración. \\
+\end{longtable}
+\endgroup
+
+\subsection{Matriz poder--interés propuesta}
+El poder representa la capacidad de decidir recursos, alcance o restricciones del proyecto; el interés, la afectación por el sistema o la necesidad de utilizarlo. Conservamos los niveles bajo, medio y alto del antecedente; para la figura de cuatro cuadrantes, los niveles medios se ubican junto a la división, en la mitad alta correspondiente. Esta ubicación facilita la lectura y no constituye una medición nueva. Las estrategias de la tabla son propuestas fundamentadas en los roles, pendientes de validación con el equipo.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small}]
+\draw[thick] (0,0) rectangle (11,6);
+\draw[thick] (5.5,0)--(5.5,6);
+\draw[thick] (0,3)--(11,3);
+\node[font=\small\bfseries] at (2.75,5.7) {Mantener satisfecho};
+\node[font=\small\bfseries] at (8.25,5.7) {Gestionar de cerca};
+\node[font=\small\bfseries] at (2.75,2.7) {Monitorear};
+\node[font=\small\bfseries] at (8.25,2.7) {Mantener informado};
+\node at (2.0,4.8) {SH-11};
+\node at (4.0,3.5) {SH-10};
+\node at (7.3,4.8) {SH-02};
+\node at (9.7,4.8) {SH-03};
+\node at (1.4,1.8) {SH-09};
+\node at (3.8,1.8) {SH-07};
+\node at (1.4,0.8) {SH-12};
+\node at (3.8,0.8) {SH-08};
+\node at (6.4,1.8) {SH-05};
+\node at (6.4,0.8) {SH-06};
+\node at (9.6,1.8) {SH-01};
+\node at (9.6,0.8) {SH-04};
+\node[rotate=90] at (-0.5,3) {Poder};
+\node[anchor=east] at (-0.08,4.5) {Alto};
+\node[anchor=east] at (-0.08,1.5) {Bajo};
+\node at (2.75,-0.3) {Bajo};
+\node at (8.25,-0.3) {Alto};
+\node at (5.5,-0.8) {Interés};
+\end{tikzpicture}
+\caption{Matriz poder--interés propuesta a partir del mapa de TA-PFC-E1 y la revisión de evidencias.}
+\label{fig:stakeholders-matriz-actualizada}
+\end{figure}
+
+\subsection{Comparación con el mapa anterior}
+Se mantienen los doce roles del mapa previo. Los cuestionarios incorporan testimonios directos de clientes y del rol administrativo, antes respaldados principalmente por entrevistas indirectas; no se ha identificado un actor adicional ni una nueva medición de poder o interés. La ayuda técnica mencionada por CJ02 en Q-CJ09 no permite distinguir si corresponde al técnico de campo SH-09 u otro perfil existente. Por ello no se crean códigos SH adicionales ni se alteran las clasificaciones anteriores.
+
+Las precisiones se concentran en los intereses: los cajeros ofrecen respuestas distintas sobre búsqueda coloquial y dudas técnicas (Q-CJ03 y Q-CJ06: 1 y 5); CJ01 solicita respetar precios sugeridos (Q-CJ12). AD01 precisa el uso de información verbal y la época del año para reponer (Q-AD09), y la finalidad del reporte de ventas para organizar pagos (Q-AD10). En los clientes, tres de cuatro mencionan otros establecimientos cuando no encuentran un producto (Q-CL10); sus respuestas sobre complementos y pagos aportan necesidades de atención, sin distinguir su categoría de cliente. No hay una medición que justifique moverlos de cuadrante. La diferencia de criterios sobre sustitutos entre CAJ-01 y CAJ-02 refuerza la necesidad de consultar al propietario y a ambos perfiles antes de acordar el comportamiento del módulo de recomendación. Para SH-08, SH-09, SH-10 y SH-11 se conserva la evidencia anterior y no se afirma que hayan participado en nuevas consultas. La clasificación propuesta debe ratificarse con los responsables antes de usarla para priorizar requisitos.

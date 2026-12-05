@@ -1,0 +1,30 @@
+rol,pregunta,categoria,frecuencia,n_respuestas,porcentaje,estado
+administrador,Q-AD09,Información de inventario,1,1,100.00,Provisional; pendiente de revisión
+administrador,Q-AD09,Reposición,1,1,100.00,Provisional; pendiente de revisión
+administrador,Q-AD10,Pago a proveedores,1,1,100.00,Provisional; pendiente de revisión
+administrador,Q-AD10,Reporte de ventas,1,1,100.00,Provisional; pendiente de revisión
+administrador,Q-AD11,Pago a proveedores,1,1,100.00,Provisional; pendiente de revisión
+administrador,Q-AD11,Sin dificultad declarada,1,1,100.00,Provisional; pendiente de revisión
+administrador,Q-AD12,Funcionamiento de recomendaciones,1,1,100.00,Provisional; pendiente de revisión
+administrador,Q-AD12,Riesgo para clientes,1,1,100.00,Provisional; pendiente de revisión
+cajeros,Q-CJ09,Apoyo técnico,1,2,50.00,Provisional; pendiente de revisión
+cajeros,Q-CJ09,Tiempo de consulta,2,2,100.00,Provisional; pendiente de revisión
+cajeros,Q-CJ10,Especificación del material,1,2,50.00,Provisional; pendiente de revisión
+cajeros,Q-CJ10,Sin dificultad declarada,1,2,50.00,Provisional; pendiente de revisión
+cajeros,Q-CJ11,Anticipo,1,2,50.00,Provisional; pendiente de revisión
+cajeros,Q-CJ11,Pedido a proveedor,1,2,50.00,Provisional; pendiente de revisión
+cajeros,Q-CJ11,Producto alternativo,1,2,50.00,Provisional; pendiente de revisión
+cajeros,Q-CJ12,Precios,1,2,50.00,Provisional; pendiente de revisión
+cajeros,Q-CJ12,Sin cambio propuesto,1,2,50.00,Provisional; pendiente de revisión
+clientes,Q-CL09,Cables,3,4,75.00,Provisional; pendiente de revisión
+clientes,Q-CL09,Cinta aislante,1,4,25.00,Provisional; pendiente de revisión
+clientes,Q-CL10,Consulta de opciones,1,4,25.00,Provisional; pendiente de revisión
+clientes,Q-CL10,Otro establecimiento,3,4,75.00,Provisional; pendiente de revisión
+clientes,Q-CL10,Producto alternativo,1,4,25.00,Provisional; pendiente de revisión
+clientes,Q-CL11,Cinta aislante,1,4,25.00,Provisional; pendiente de revisión
+clientes,Q-CL11,Empalmes,1,4,25.00,Provisional; pendiente de revisión
+clientes,Q-CL11,Interruptores,1,4,25.00,Provisional; pendiente de revisión
+clientes,Q-CL11,Olvido ocasional,1,4,25.00,Provisional; pendiente de revisión
+clientes,Q-CL11,Respuesta no concluyente,1,4,25.00,Provisional; pendiente de revisión
+clientes,Q-CL12,Efectivo,3,4,75.00,Provisional; pendiente de revisión
+clientes,Q-CL12,Transferencia,2,4,50.00,Provisional; pendiente de revisión

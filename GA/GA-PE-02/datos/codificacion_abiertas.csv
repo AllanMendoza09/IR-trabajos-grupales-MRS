@@ -1,0 +1,29 @@
+rol,codigo,pregunta,categorias,estado
+cajeros,CJ01,Q-CJ09,Tiempo de consulta,Propuesta pendiente de validación del equipo
+cajeros,CJ01,Q-CJ10,Especificación del material,Propuesta pendiente de validación del equipo
+cajeros,CJ01,Q-CJ11,Pedido a proveedor;Anticipo,Propuesta pendiente de validación del equipo
+cajeros,CJ01,Q-CJ12,Precios,Propuesta pendiente de validación del equipo
+cajeros,CJ02,Q-CJ09,Apoyo técnico;Tiempo de consulta,Propuesta pendiente de validación del equipo
+cajeros,CJ02,Q-CJ10,Sin dificultad declarada,Propuesta pendiente de validación del equipo
+cajeros,CJ02,Q-CJ11,Producto alternativo,Propuesta pendiente de validación del equipo
+cajeros,CJ02,Q-CJ12,Sin cambio propuesto,Propuesta pendiente de validación del equipo
+administrador,AD01,Q-AD09,Información de inventario;Reposición,Propuesta pendiente de validación del equipo
+administrador,AD01,Q-AD10,Reporte de ventas;Pago a proveedores,Propuesta pendiente de validación del equipo
+administrador,AD01,Q-AD11,Sin dificultad declarada;Pago a proveedores,Propuesta pendiente de validación del equipo
+administrador,AD01,Q-AD12,Funcionamiento de recomendaciones;Riesgo para clientes,Propuesta pendiente de validación del equipo
+clientes,CL01,Q-CL09,Cinta aislante,Propuesta pendiente de validación del equipo
+clientes,CL01,Q-CL10,Otro establecimiento,Propuesta pendiente de validación del equipo
+clientes,CL01,Q-CL11,Empalmes,Propuesta pendiente de validación del equipo
+clientes,CL01,Q-CL12,Efectivo,Propuesta pendiente de validación del equipo
+clientes,CL02,Q-CL09,Cables,Propuesta pendiente de validación del equipo
+clientes,CL02,Q-CL10,Otro establecimiento,Propuesta pendiente de validación del equipo
+clientes,CL02,Q-CL11,Cinta aislante;Olvido ocasional,Propuesta pendiente de validación del equipo
+clientes,CL02,Q-CL12,Efectivo;Transferencia,Propuesta pendiente de validación del equipo
+clientes,CL03,Q-CL09,Cables,Propuesta pendiente de validación del equipo
+clientes,CL03,Q-CL10,Producto alternativo;Otro establecimiento,Propuesta pendiente de validación del equipo
+clientes,CL03,Q-CL11,Respuesta no concluyente,Propuesta pendiente de validación del equipo
+clientes,CL03,Q-CL12,Transferencia,Propuesta pendiente de validación del equipo
+clientes,CL04,Q-CL09,Cables,Propuesta pendiente de validación del equipo
+clientes,CL04,Q-CL10,Consulta de opciones,Propuesta pendiente de validación del equipo
+clientes,CL04,Q-CL11,Interruptores,Propuesta pendiente de validación del equipo
+clientes,CL04,Q-CL12,Efectivo,Propuesta pendiente de validación del equipo

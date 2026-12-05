@@ -1,0 +1,28 @@
+rol,pregunta,enunciado,comparable,n_total,n_validas,n_omitidas,f1,f2,f3,f4,f5,pct1,pct2,pct3,pct4,pct5,media,moda
+cajeros,Q-CJ01,La información sobre la disponibilidad de los productos es fácil de obtener.,COM-01,2,2,0,0,0,0,2,0,0.00,0.00,0.00,100.00,0.00,4.00,4
+cajeros,Q-CJ02,La información sobre las características técnicas de los productos es suficiente para elegir el material adecuado.,COM-02,2,2,0,0,0,0,2,0,0.00,0.00,0.00,100.00,0.00,4.00,4
+cajeros,Q-CJ03,Encuentro rápidamente un producto cuando el cliente utiliza un nombre coloquial.,,2,2,0,1,0,0,0,1,50.00,0.00,0.00,0.00,50.00,3.00,Sin moda
+cajeros,Q-CJ04,Puedo consultar el precio de un producto sin interrumpir la atención.,,2,2,0,0,0,0,1,1,0.00,0.00,0.00,50.00,50.00,4.50,Sin moda
+cajeros,Q-CJ05,El proceso actual de facturación me permite atender las ventas con fluidez.,,2,2,0,0,0,0,1,1,0.00,0.00,0.00,50.00,50.00,4.50,Sin moda
+cajeros,Q-CJ06,Me resulta fácil encontrar información cuando tengo una duda técnica.,,2,2,0,1,0,0,0,1,50.00,0.00,0.00,0.00,50.00,3.00,Sin moda
+cajeros,Q-CJ07,Es fácil identificar los productos complementarios que necesita el cliente.,,2,2,0,1,0,0,1,0,50.00,0.00,0.00,50.00,0.00,2.50,Sin moda
+cajeros,Q-CJ08,Confiaría en una sugerencia de productos generada con inteligencia artificial (IA) si un vendedor la revisa.,COM-08,2,2,0,0,0,0,1,1,0.00,0.00,0.00,50.00,50.00,4.50,Sin moda
+administrador,Q-AD01,La información sobre la disponibilidad de los productos es fácil de obtener.,COM-01,1,1,0,0,0,0,0,1,0.00,0.00,0.00,0.00,100.00,5.00,5
+administrador,Q-AD02,La información sobre las características técnicas de los productos es suficiente para elegir el material adecuado.,COM-02,1,1,0,0,0,0,1,0,0.00,0.00,0.00,100.00,0.00,4.00,4
+administrador,Q-AD03,Las existencias registradas en el sistema coinciden con el inventario físico.,,1,1,0,0,0,0,0,1,0.00,0.00,0.00,0.00,100.00,5.00,5
+administrador,Q-AD04,Dispongo de información suficiente para decidir cuándo reponer mercadería.,,1,1,0,0,0,0,1,0,0.00,0.00,0.00,100.00,0.00,4.00,4
+administrador,Q-AD05,Los reportes actuales me permiten supervisar las ventas.,,1,1,0,0,0,0,0,1,0.00,0.00,0.00,0.00,100.00,5.00,5
+administrador,Q-AD06,Puedo consultar los precios correspondientes a las categorías de clientes.,,1,1,0,0,0,0,1,0,0.00,0.00,0.00,100.00,0.00,4.00,4
+administrador,Q-AD07,El procedimiento actual para gestionar los pedidos a proveedores es adecuado.,,1,1,0,0,0,0,1,0,0.00,0.00,0.00,100.00,0.00,4.00,4
+administrador,Q-AD08,Confiaría en una sugerencia de productos generada con inteligencia artificial (IA) si un vendedor la revisa.,COM-08,1,1,0,0,0,1,0,0,0.00,0.00,100.00,0.00,0.00,3.00,3
+clientes,Q-CL01,La información sobre la disponibilidad de los productos es fácil de obtener.,COM-01,4,4,0,0,0,2,2,0,0.00,0.00,50.00,50.00,0.00,3.50,3;4
+clientes,Q-CL02,La información sobre las características técnicas de los productos es suficiente para elegir el material adecuado.,COM-02,4,4,0,0,0,1,2,1,0.00,0.00,25.00,50.00,25.00,4.00,4
+clientes,Q-CL03,Me resulta fácil explicar al vendedor qué material eléctrico necesito.,,4,4,0,0,0,2,1,1,0.00,0.00,50.00,25.00,25.00,3.75,3
+clientes,Q-CL04,Puedo comparar las opciones de productos antes de comprar.,,4,4,0,0,0,2,2,0,0.00,0.00,50.00,50.00,0.00,3.50,3;4
+clientes,Q-CL05,Conozco el precio del producto antes de decidir mi compra.,,4,4,0,0,0,0,0,4,0.00,0.00,0.00,0.00,100.00,5.00,5
+clientes,Q-CL06,El tiempo que espero para ser atendido me parece adecuado.,,4,4,0,0,1,2,1,0,0.00,25.00,50.00,25.00,0.00,3.00,3
+clientes,Q-CL07,La asesoría que recibo durante la compra me ayuda a elegir el producto.,,4,4,0,0,0,2,2,0,0.00,0.00,50.00,50.00,0.00,3.50,3;4
+clientes,Q-CL08,Confiaría en una sugerencia de productos generada con inteligencia artificial (IA) si un vendedor la revisa.,COM-08,4,4,0,0,0,1,3,0,0.00,0.00,25.00,75.00,0.00,3.75,4
+conjunto descriptivo,COM-01,La información sobre la disponibilidad de los productos es fácil de obtener.,COM-01,7,7,0,0,0,2,4,1,0.00,0.00,28.57,57.14,14.29,3.86,4
+conjunto descriptivo,COM-02,La información sobre las características técnicas de los productos es suficiente para elegir el material adecuado.,COM-02,7,7,0,0,0,1,5,1,0.00,0.00,14.29,71.43,14.29,4.00,4
+conjunto descriptivo,COM-08,Confiaría en una sugerencia de productos generada con inteligencia artificial (IA) si un vendedor la revisa.,COM-08,7,7,0,0,0,2,4,1,0.00,0.00,28.57,57.14,14.29,3.86,4

@@ -1,0 +1,42 @@
+id,enunciado,fuente,tecnica,fecha
+RC-001,Buscar el producto en el sistema tecleando su código.,"ACTA-ELI-CAJ-01, búsqueda por código",Entrevista semiestructurada,19/11/2026
+RC-002,"Encontrar los productos por sección, como bombas, automatización y luminarias.","ACTA-ELI-CAJ-01, ubicación física",Entrevista semiestructurada,19/11/2026
+RC-003,Que la interfaz del sistema sea más amigable.,"ACTA-ELI-CAJ-01, interfaz actual",Entrevista semiestructurada,19/11/2026
+RC-004,"Cuando el cliente dice automático, preguntar para qué lo va a usar y dónde lo tiene, porque puede referirse a distintos productos.","ACTA-ELI-CAJ-01, nombres coloquiales",Entrevista semiestructurada,19/11/2026
+RC-005,"Para recomendar una bomba, conocer de dónde succiona, la altura, la distribución, el consumo, el volumen de agua y los HP que necesita.","ACTA-ELI-CAJ-01, datos para asesorar",Entrevista semiestructurada,19/11/2026
+RC-006,"Dar una opción según la necesidad del cliente y el dinero del que dispone, teniendo en cuenta si la decisión es compartida.","ACTA-ELI-CAJ-01, criterios de recomendación",Entrevista semiestructurada,19/11/2026
+RC-007,No arriesgarse a ofrecer una segunda opción si no se sabe si la persona que instala tiene capacidad para modificar el sistema.,"ACTA-ELI-CAJ-01, producto agotado",Entrevista semiestructurada,19/11/2026
+RC-008,"Si no se tiene el producto exacto, informar al cliente y ofrecer traerlo dentro de 24 a 48 horas como máximo.","ACTA-ELI-CAJ-01, pedido de producto exacto",Entrevista semiestructurada,19/11/2026
+RC-009,Recomendar los complementos que el cliente necesita para que el producto funcione bien y tenga mayor durabilidad.,"ACTA-ELI-CAJ-01, complementos",Entrevista semiestructurada,19/11/2026
+RC-010,Que el sistema responda de manera inmediata al buscar un producto.,"ACTA-ELI-CAJ-01, velocidad de búsqueda",Entrevista semiestructurada,19/11/2026
+RC-011,Usar una impresora normal para los comprobantes.,"ACTA-ELI-CAJ-01, impresión",Entrevista semiestructurada,19/11/2026
+RC-012,"Trabajar con el teclado sin tener que tocar el ratón, porque es más rápido.","ACTA-ELI-CAJ-02, operación del mostrador",Entrevista semiestructurada,19/11/2026
+RC-013,Consultar los catálogos de las marcas para decidir qué recomendar según el uso del equipo.,"ACTA-ELI-CAJ-02, catálogos",Entrevista semiestructurada,19/11/2026
+RC-014,"Mostrar los modelos, los HP, las dimensiones y las demás características del equipo en la pantalla.","ACTA-ELI-CAJ-02, información en pantalla",Entrevista semiestructurada,19/11/2026
+RC-015,"Si no hay un producto específico, mostrar otro que tenga las mismas características.","ACTA-ELI-CAJ-02, alternativas",Entrevista semiestructurada,19/11/2026
+RC-016,Poder ver sugerencias de complementos en cualquier momento de la venta.,"ACTA-ELI-CAJ-02, momento de la sugerencia",Entrevista semiestructurada,19/11/2026
+RC-017,"Mantener existencias de los consumibles, como conductores, motores, bombas residenciales, repuestos y accesorios.","ACTA-ELI-ADM-01, rotación y stock",Entrevista semiestructurada,19/11/2026
+RC-018,Tomar en cuenta los ciclos de verano e invierno y las fechas de salida de cada producto al decidir los pedidos.,"ACTA-ELI-ADM-01, ciclos de demanda",Entrevista semiestructurada,19/11/2026
+RC-019,"Respetar las unidades y los patrones de despacho ya establecidos para equipos, repuestos y suministros.","ACTA-ELI-ADM-01, unidades de despacho",Entrevista semiestructurada,19/11/2026
+RC-020,Ingresar y registrar en el sistema la información de los productos que recibe la empresa.,"ACTA-ELI-ADM-01, registro de inventario",Entrevista semiestructurada,19/11/2026
+RC-021,"Tener tres categorías de precios: cliente final, intermedio o integrador y cliente especial.","ACTA-ELI-ADM-01, precios por categoría",Entrevista semiestructurada,19/11/2026
+RC-022,"Que los productos ingresen y salgan con datos, y que las ventas se registren con los datos correspondientes.","ACTA-ELI-ADM-01, facturación y datos",Entrevista semiestructurada,19/11/2026
+RC-023,Dar crédito con una orden autorizada y asignar un cupo según la capacidad de pago del cliente.,"ACTA-ELI-ADM-01, ventas a crédito",Entrevista semiestructurada,19/11/2026
+RC-024,Poder corregir o anular una factura cuando se ha registrado una razón social equivocada u otro error.,"ACTA-ELI-ADM-01, corrección de facturas",Entrevista semiestructurada,19/11/2026
+RC-025,"Conservar la razón social y el registro de lo que cada cliente compró en un día, una semana o un mes.","ACTA-ELI-ADM-01, historial de clientes",Entrevista semiestructurada,19/11/2026
+RC-026,"Contar con un respaldo de la información, incluso si se pierde la computadora.","ACTA-ELI-ADM-01, respaldo",Entrevista semiestructurada,19/11/2026
+RC-027,"Que la inteligencia artificial no reemplace el servicio, el conocimiento ni la experiencia del técnico o del vendedor.","ACTA-ELI-ADM-01, límites de la IA",Entrevista semiestructurada,19/11/2026
+RC-028,"Restringir el acceso según el trabajo de cada persona; caja, facturación y ventas necesitan información, mientras los técnicos de campo no acceden al sistema.","ACTA-ELI-ADM-01, acceso por función",Entrevista semiestructurada,19/11/2026
+RC-029,Cuadrar la información del sistema y del servidor con lo que realmente se tiene en mercadería.,"ACTA-ELI-ADM-01, coherencia del inventario",Entrevista semiestructurada,19/11/2026
+RC-030,Que el programa sea flexible y se pueda ajustar a la forma de trabajar de cada empresa.,"ACTA-ELI-ADM-01, flexibilidad del software",Entrevista semiestructurada,19/11/2026
+RC-031,Contar con una persona con conocimientos del sector que pueda dar soporte y alimentar la información de productos al sistema.,"ACTA-ELI-ADM-01, conocimiento del catálogo",Entrevista semiestructurada,19/11/2026
+RC-032,"Consultar por cliente cuántas facturas se emitieron, por qué valor, cuántas veces compró en el mes y en qué meses no compró.","ACTA-ELI-ADM-01, reportes",Entrevista semiestructurada,19/11/2026
+RC-033,Aclarar el calibre del cable cuando el cliente no lo especifica.,"CJ01, Q-CJ10",Cuestionario digital,04/12/2026
+RC-034,"Si el cliente lo desea, realizar un pedido al proveedor con el 50% de anticipo del cliente.","CJ01, Q-CJ11",Cuestionario digital,04/12/2026
+RC-035,Que se respete los precios sugeridos y no cambiarlos.,"CJ01, Q-CJ12",Cuestionario digital,04/12/2026
+RC-036,Disponer del reporte de ventas para saber cuándo hay dinero disponible para pagar a proveedores que dejan mercadería a crédito.,"AD01, Q-AD10",Cuestionario digital,04/12/2026
+RC-037,Poder pagar en efectivo o por transferencia dependiendo del momento.,"CL02, Q-CL12",Cuestionario digital,04/12/2026
+RC-038,Permitir la consulta de las existencias disponibles.,BRAIN-03,Brainstorming interno,04/12/2026
+RC-039,Facilitar el registro de ventas y la generación de proformas.,BRAIN-09,Brainstorming interno,04/12/2026
+RC-040,Proteger los datos personales de los clientes.,BRAIN-12,Brainstorming interno,04/12/2026
+RC-041,Mantener la compatibilidad con el sistema contable actual del establecimiento.,BRAIN-13,Brainstorming interno,04/12/2026
