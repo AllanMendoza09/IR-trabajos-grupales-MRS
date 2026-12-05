@@ -1,56 +1,42 @@
 # FORM-TL-03 — Taller de casos de uso del PFC en herramienta CASE
 
-Equipo MRS — Ingeniería de Requerimientos (ISR-401), cuarto nivel, paralelo B, Universidad Técnica Estatal de Quevedo.
+**Equipo MRS | Ingeniería de Requerimientos (ISR-401) | Cuarto nivel, paralelo B | UTEQ**
 
-## Descripción y objetivo
+## Descripción del avance
 
-En este directorio organizamos los archivos del taller de casos de uso del Proyecto Fin de Curso (PFC): plataforma de ventas con módulo de recomendación basado en inteligencia artificial para establecimientos eléctricos de Quevedo. Utilizaremos StarUML para el modelado y LaTeX para la documentación académica. Esta versión establece únicamente la estructura inicial y la base reproducible del informe.
+En este avance incorporamos el fundamento teórico y el modelo de casos de uso de la Plataforma de Ventas con Módulo de Recomendación basado en Inteligencia Artificial (PVIA) para establecimientos eléctricos de Quevedo.
 
-## Estructura inicial
+El modelo elaborado en StarUML comprende diez casos de uso, dos relaciones de inclusión, dos de extensión y dos de generalización entre actores. Se documentan los actores, los requisitos de origen, las condiciones de extensión y la justificación de las relaciones. Además, se seleccionan los casos CU-01, CU-04 y CU-03 para su especificación detallada.
 
-```text
-FORM-TL-03/
-├── main.tex
-├── main.pdf
-├── referencias.bib
-├── README.md
-├── .gitignore
-├── secciones/.gitkeep
-├── modelo/.gitkeep
-├── figuras/.gitkeep
-├── tablas/.gitkeep
-└── evidencias/MANIFIESTO.md
-```
+## Archivos incorporados y actualizados
 
-El archivo `main.tex` incorpora mediante `\IfFileExists` las siguientes secciones cuando estén disponibles:
+| Archivo | Contenido |
+|---|---|
+| `secciones/00_fundamento.tex` | Fundamento teórico sobre casos de uso y modelado UML. |
+| `secciones/02_diagrama.tex` | Diagrama, catálogo de casos de uso y justificación de relaciones. |
+| `secciones/03_especificaciones.tex` | Selección de casos de uso e integración de sus especificaciones. |
+| `modelo/pfc_casos_uso.mdj` | Modelo UML editable en StarUML. |
+| `figuras/cu_general.png` | Diagrama general de casos de uso. |
+| `main.tex` | Integración de las secciones del informe. |
+| `main.pdf` | Informe académico compilado. |
+| `README.md` | Descripción del avance y procedimiento de compilación. |
 
-- `secciones/00_fundamento.tex`
-- `secciones/01_actores_limite.tex`
-- `secciones/02_diagrama.tex`
-- `secciones/03_especificaciones.tex`
-- `secciones/04_historias.tex`
-- `secciones/05_uso_ia.tex`
+## Herramientas y dependencias
 
-La fuente editable de StarUML se incorporará posteriormente en `modelo/pfc_casos_uso.mdj` y sus figuras exportadas en `figuras/`. La carpeta `tablas/` queda disponible para materiales tabulares. Los archivos `.gitkeep` conservan las carpetas vacías en Git. El manifiesto de evidencias no contiene registros iniciales.
+- StarUML para la edición del modelo UML.
+- TeX Live o MiKTeX con pdfLaTeX, BibTeX y la clase IEEEtran.
+- Paquetes LaTeX: `inputenc`, `fontenc`, `babel` (español), `lmodern`, `microtype`, `booktabs`, `longtable`, `array`, `graphicx`, `amsmath`, `tikz` (PGF), `placeins` e `hyperref`.
 
-## Dependencias
+## Compilación del informe
 
-TeX Live o MiKTeX con pdfLaTeX, BibTeX, IEEEtran, inputenc, fontenc, babel-spanish, lmodern, microtype, booktabs, longtable, array, graphicx, amsmath, TikZ (PGF) e hyperref. Para editar el futuro modelo UML se utilizará StarUML.
-
-## Compilación
-
-Desde la raíz del repositorio, ingresar al directorio de la actividad y ejecutar en el orden indicado:
+Desde la raíz del repositorio:
 
 ```bash
-cd FORM-TL-03
+cd GA/FORM-TL-03
 pdflatex main.tex
 bibtex main
 pdflatex main.tex
 pdflatex main.tex
 ```
 
-El resultado es `main.pdf`. La bibliografía inicial permite comprobar la integración de BibTeX antes de incorporar las citas de las secciones. Los archivos auxiliares de compilación se excluyen mediante `.gitignore`; se conservan el PDF, las fuentes y las futuras figuras y modelos.
-
-## Evidencias
-
-No publicamos datos personales de participantes ni consentimientos firmados. Las evidencias privadas que se obtengan se conservarán en la carpeta institucional con acceso restringido al docente. El manifiesto registra únicamente metadatos comprobados.
+El proceso genera `main.pdf` e integra las secciones disponibles, la figura UML y las referencias bibliográficas citadas. Los archivos auxiliares de compilación se excluyen mediante `.gitignore`.

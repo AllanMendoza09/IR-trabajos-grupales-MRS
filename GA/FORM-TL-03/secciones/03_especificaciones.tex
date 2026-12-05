@@ -1,0 +1,26 @@
+\section{Especificaciones de casos de uso}
+\label{sec:especificaciones}
+Se seleccionan tres casos del modelo por su relevancia para los objetivos del PFC, la variedad de escenarios que permiten analizar y su cobertura del alcance funcional. La selección mantiene los identificadores de la Tabla~\ref{tab:cu-modelo} y emplea la plantilla disponible en \texttt{tablas/plantilla\_cu.tex}.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.57\textwidth}@{}}
+\caption{Selección de casos para especificación detallada.}\label{tab:cu-seleccion}\\
+\toprule
+\textbf{ID} & \textbf{Caso de uso} & \textbf{Justificación}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Caso de uso} & \textbf{Justificación}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+CU-01 & Buscar producto & Es la entrada a la atención de mostrador. Permite analizar búsquedas por código, nombre técnico o coloquial, ambigüedad de términos y ausencia de coincidencias (AL-2, RE-05).\\
+CU-04 & Registrar venta en mostrador & Representa el proceso comercial central. Cubre categorías de precio, registro de artículos y convivencia con el sistema contable, además de la extensión de complementos (AL-3, AL-4, RE-01, EXT-02).\\
+CU-03 & Consultar equivalencias técnicas y opción de pedido & Permite detallar la asistencia ante agotados, la comunicación con el servicio de IA y la decisión humana, incluyendo ausencia de alternativas útiles o indisponibilidad del servicio (AL-5, RE-02, RE-03, EXT-01).\\
+\end{longtable}
+
+La especificación de CU-01 corresponde a Freddy Rochina; las de CU-04 y CU-03 corresponden a Roselyn Sánchez. Cada documento debe conservar los actores, condiciones y relaciones del modelo, sin asumir emisión fiscal directa ni sustitución automática. En CU-01 se documentará PE-01; en CU-04 se documentará PE-02 y la inclusión de CU-10. CU-03 describirá su condición de activación y el retorno al caso base. Los archivos individuales se incorporan únicamente cuando estén disponibles.
+
+\IfFileExists{tablas/cu_espec_1.tex}{\input{tablas/cu_espec_1}}{}
+\IfFileExists{tablas/cu_espec_2.tex}{\input{tablas/cu_espec_2}}{}
+\IfFileExists{tablas/cu_espec_3.tex}{\input{tablas/cu_espec_3}}{}

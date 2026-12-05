@@ -1,0 +1,90 @@
+\section{Diagrama de casos de uso de la PVIA}
+\label{sec:diagrama}
+El modelo organiza los nueve casos candidatos de la sección~\ref{sec:actores-limite-cu} y añade CU-10 para representar la consulta de precios por categoría como comportamiento común a la venta y la proforma. Los códigos de origen conservan la nomenclatura de TA-PFC-E1 recogida en dicha sección. La descomposición, las relaciones y los puntos de extensión constituyen decisiones de modelado para el taller; no se incorporan nuevas funciones de negocio ni se da por confirmada la modalidad de integración contable.
+
+\subsection{Actores del modelo}
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\caption{Actores y participación en el modelo.}\label{tab:actores-modelo}\\
+\toprule
+\textbf{ID} & \textbf{Actor} & \textbf{Tipo} & \textbf{Origen y participación}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Actor} & \textbf{Tipo} & \textbf{Origen y participación}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+A-01 & Personal de mostrador & Primario (abstracto) & Agrupa SH-01 y SH-04; participa en CU-01, CU-04 y CU-05, y en sus extensiones e inclusiones cuando corresponda.\\
+A-02 & Cajera-vendedora con experiencia & Primario & SH-01; especialización de A-01.\\
+A-03 & Vendedor nuevo & Primario & SH-04; especialización de A-01.\\
+A-04 & Digitador de inventario & Primario & SH-05; CU-06 y CU-07.\\
+A-05 & Gerente o administradora & Primario & SH-02; CU-08.\\
+A-06 & Propietario & Primario & SH-03; CU-08 y CU-09.\\
+A-07 & Servicio de inferencia de IA & Secundario & EXT-01; CU-02 y CU-03.\\
+A-08 & Sistema contable y de facturación actual & Secundario & EXT-02; CU-10 (datos de precio) y CU-04 (intercambio de venta).\\
+A-09 & Impresora de comprobantes y proformas & Secundario & EXT-04; CU-04 y CU-05 cuando se requiere materializar el documento.\\
+\end{longtable}
+A-01 es una abstracción de modelado, no un nuevo cargo. Los actores A-02 y A-03 heredan su participación de mostrador. Los clientes finales y el SRI no se representan como actores directos porque su interacción con la PVIA no está establecida en el alcance actual.
+
+\subsection{Catálogo de casos de uso}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\caption{Casos de uso y trazabilidad con el alcance del PFC.}\label{tab:cu-modelo}\\
+\toprule
+\textbf{ID} & \textbf{Nombre} & \textbf{Iniciador} & \textbf{Requisito o fuente de origen}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Nombre} & \textbf{Iniciador} & \textbf{Requisito o fuente de origen}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+CU-01 & Buscar producto & A-02/A-03 (A-01) & AL-2, OBN-03, RE-05.\\
+CU-02 & Consultar sugerencias de complementos & A-02/A-03 (desde CU-04) & AL-4, OBN-02, RE-02, EXT-01.\\
+CU-03 & Consultar equivalencias técnicas y opción de pedido & A-02/A-03 (desde CU-01) & AL-5, RE-02, EXT-01.\\
+CU-04 & Registrar venta en mostrador & A-02/A-03 (A-01) & AL-3, EXT-02, EXT-04, RE-01.\\
+CU-05 & Registrar proforma de venta & A-02/A-03 (A-01) & AL-3, EXT-02, EXT-04.\\
+CU-06 & Gestionar catálogo técnico y sinónimos locales & A-04 & AL-1, AL-8.\\
+CU-07 & Registrar ingreso de mercadería y controlar existencias & A-04 & AL-6, AL-8.\\
+CU-08 & Consultar reporte de rotación mensual & A-05/A-06 & AL-7, AL-8.\\
+CU-09 & Consultar reporte de ventas por cliente & A-06 & AL-7, AL-8.\\
+CU-10 & Consultar precios por categoría & CU-04/CU-05 (inclusión) & AL-3, EXT-02, RE-01.\\
+\end{longtable}
+CU-01 considera código, nombre técnico o coloquial. CU-10 utiliza las tres categorías de precio definidas en AL-3 (cliente final, integrador y cliente especial). Los casos CU-02 y CU-03 se activan dentro de los casos base, por lo que no se duplican las asociaciones del personal de mostrador. El control de acceso por rol (AL-8) es una condición transversal de los casos operativos; no se introduce una relación de inclusión con autenticación en cada caso.
+
+\subsection{Justificación de las relaciones}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}@{}}
+\caption{Relaciones UML y justificación semántica.}\label{tab:relaciones-cu}\\
+\toprule
+\textbf{Relación} & \textbf{Origen} & \textbf{Destino} & \textbf{Criterio de selección} & \textbf{Fuente}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Relación} & \textbf{Origen} & \textbf{Destino} & \textbf{Criterio de selección} & \textbf{Fuente}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textit{include} & CU-04 & CU-10 & La venta necesita determinar los precios de los artículos de acuerdo con la categoría aplicable; el comportamiento se reutiliza en lugar de duplicarse. & AL-3, EXT-02\\
+\textit{include} & CU-05 & CU-10 & La proforma necesita calcular sus importes según la categoría aplicable, aun cuando no constituya una venta confirmada. & AL-3, EXT-02\\
+\textit{extend} & CU-03 & CU-01 & PE-01 (resultado de búsqueda): cuando el artículo identificado está agotado y el vendedor solicita opciones, se consultan equivalencias y la posibilidad de pedido. La búsqueda puede terminar sin esa consulta. & AL-5, RE-02, EXT-01\\
+\textit{extend} & CU-02 & CU-04 & PE-02 (selección de artículos): si el vendedor solicita apoyo para complementar la selección, se presentan sugerencias que puede aceptar o descartar. La venta no depende de la asistencia. & AL-4, RE-02, EXT-01\\
+Generalización & A-02 & A-01 & La cajera-vendedora experimentada participa en los mismos casos de mostrador que el rol general. & SH-01, AL-2 a AL-5\\
+Generalización & A-03 & A-01 & El vendedor nuevo hereda las mismas interacciones; su experiencia no cambia el alcance funcional. & SH-04, AL-2 a AL-5\\
+\end{longtable}
+Los puntos PE-01 y PE-02 pertenecen a CU-01 y CU-04, respectivamente. La consulta de equivalencias es informativa; no autoriza un reemplazo automático. La participación de EXT-02 no supone una API determinada ni facturación electrónica directa ante el SRI. Las asociaciones con la impresora expresan participación en los escenarios de impresión, sin imponerla como paso obligatorio. El modelo mantiene la decisión del vendedor y el tratamiento de datos anonimizados en las consultas de IA (RE-02 y RE-03).
+
+\endgroup
+\subsection{Representación gráfica}
+La figura~\ref{fig:cu-general} reúne los casos de uso dentro del sujeto PVIA y los actores fuera de su frontera. Las flechas discontinuas corresponden a inclusión o extensión, mientras que los triángulos huecos apuntan al actor general. La imagen corresponde al diseño de referencia para reproducir el modelo en StarUML; la fuente editable y la exportación de dicha herramienta se incorporarán al verificar la construcción del modelo.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{figuras/cu_general.png}
+\caption{Diagrama general de casos de uso de la PVIA (diseño de referencia).}
+\label{fig:cu-general}
+\end{figure}
+\FloatBarrier

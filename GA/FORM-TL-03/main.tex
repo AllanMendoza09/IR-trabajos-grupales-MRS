@@ -10,6 +10,7 @@
 \usepackage{graphicx}
 \usepackage{amsmath}
 \usepackage{tikz}
+\usepackage{placeins}
 \usepackage[hidelinks]{hyperref}
 
 \title{Taller de casos de uso del PFC en herramienta CASE (FORM-TL-03)}
@@ -30,17 +31,21 @@ Fecha límite: 5 de diciembre de 2026, 23:59
 
 \noindent\textbf{Proyecto Fin de Curso:} Plataforma de ventas con módulo de recomendación basado en inteligencia artificial para el soporte de ventas en establecimientos eléctricos de Quevedo.
 
-\noindent\textbf{Herramienta CASE:} StarUML.
+\noindent\textbf{Herramienta CASE prevista:} StarUML.
 
 \IfFileExists{secciones/00_fundamento.tex}{\input{secciones/00_fundamento.tex}}{}
-\IfFileExists{secciones/01_actores_limite.tex}{\input{secciones/01_actores_limite.tex}}{}
+\IfFileExists{secciones/01_actores_limite.tex}{%
+  \AddToHookNext{env/longtable/begin}{\footnotesize}%
+  \AddToHookNext{env/table/begin}{\small}%
+  \input{secciones/01_actores_limite.tex}%
+  \FloatBarrier
+}{}
 \IfFileExists{secciones/02_diagrama.tex}{\input{secciones/02_diagrama.tex}}{}
 \IfFileExists{secciones/03_especificaciones.tex}{\input{secciones/03_especificaciones.tex}}{}
 \IfFileExists{secciones/04_historias.tex}{\input{secciones/04_historias.tex}}{}
 \IfFileExists{secciones/05_uso_ia.tex}{\input{secciones/05_uso_ia.tex}}{}
 
-% Bibliografía inicial para comprobar BibTeX antes de incorporar las citas.
-\IfFileExists{secciones/00_fundamento.tex}{}{\nocite{*}}
+% Las referencias aparecen según las citas incorporadas en las secciones.
 \bibliographystyle{IEEEtran}
 \bibliography{referencias}
 \end{document}
