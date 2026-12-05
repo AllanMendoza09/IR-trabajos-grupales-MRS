@@ -1,0 +1,142 @@
+\subsection{CU-03. Consultar equivalencias técnicas y opción de pedido}
+\label{sec:cu-03}
+
+\begingroup
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
+\caption{Especificación del caso de uso CU-03: consultar equivalencias técnicas y opción de pedido.}
+\label{tab:cu-03}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endfirsthead
+
+\multicolumn{2}{@{}l}{\small\textit{Especificación de CU-03 (continuación)}}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{2}{r@{}}{\small\textit{Continúa en la página siguiente}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+Identificador & \texttt{CU-03}. \\
+\addlinespace
+Nombre & Consultar equivalencias técnicas y opción de pedido. \\
+\addlinespace
+Actor principal & Cajera-vendedora con experiencia (A-02) o vendedor nuevo (A-03). Ambos participan por herencia de A-01 desde el caso base CU-01. \\
+\addlinespace
+Actores secundarios & Servicio de inferencia de IA (A-07). \\
+\addlinespace
+Objetivo & Presentar alternativas técnicas equivalentes para un artículo agotado y, si el cliente lo decide, registrar la solicitud de pedido en un plazo de 24 a 48 horas sin sustituir productos automáticamente. \\
+\addlinespace
+Requisito de origen & \texttt{AL-5}, \texttt{RE-02}, \texttt{RE-03} y \texttt{EXT-01} (\texttt{RU-07}, \texttt{RU-08}, \texttt{RU-14}, \texttt{RU-22}, \texttt{RU-26}). Su activación se vincula al punto \texttt{PE-01} de \texttt{CU-01}. \\
+\addlinespace
+Precondiciones & El caso base \texttt{CU-01} alcanzó el punto de extensión \texttt{PE-01} con un producto identificado sin existencia disponible (\texttt{AL-5}, \texttt{AL-6}). El personal de mostrador mantiene una sesión autenticada con permiso de mostrador (\texttt{AL-8}, \texttt{RU-23}). El catálogo contiene los atributos técnicos del producto agotado (\texttt{AL-1}). No se requieren datos personales del cliente para la consulta de equivalencias (\texttt{RE-03}, \texttt{RU-26}). \\
+\addlinespace
+Disparador & En el punto \texttt{PE-01} de \texttt{CU-01}, el personal de mostrador solicita opciones de equivalencia para un producto agotado. \\
+\addlinespace
+Flujo principal & 
+\textbf{1.} La PVIA verifica en el resultado de \texttt{CU-01} que el producto seleccionado carece de existencia disponible \textit{(AL-5, AL-6)}.\par
+\textbf{2.} El personal de mostrador solicita alternativas técnicas para el producto agotado \textit{(AL-5, RE-02, RU-14)}.\par
+\textbf{3.} La PVIA envía al servicio de inferencia de IA los atributos técnicos del producto sin incluir datos personales del cliente \textit{(RE-03, EXT-01, RU-26)}.\par
+\textbf{4.} El servicio de inferencia de IA devuelve alternativas técnicamente compatibles junto con su justificación técnica \textit{(EXT-01, AL-5, RU-14)}.\par
+\textbf{5.} La PVIA muestra al personal de mostrador las alternativas recibidas y su justificación técnica \textit{(AL-5, RE-02, RU-22)}.\par
+\textbf{6.} El personal de mostrador evalúa la pertinencia técnica de las alternativas frente a lo requerido por el cliente \textit{(AL-5, RE-02, RU-07, RU-22)}.\par
+\textbf{7.} El personal de mostrador expone las alternativas al cliente y consulta su decisión \textit{(RE-02, RU-22)}.\par
+\textbf{8.} El personal de mostrador indica que el cliente solicita el pedido del artículo original agotado \textit{(AL-5, RU-08)}.\par
+\textbf{9.} La PVIA informa el plazo estimado de entrega de 24 a 48 horas y la opción de anticipo del 50\% si aplica \textit{(AL-5, RU-08)}.\par
+\textbf{10.} El personal de mostrador registra la solicitud de pedido indicando el artículo y la cantidad requerida \textit{(AL-5, RU-08)}.\par
+\textbf{11.} La PVIA confirma el registro del pedido y devuelve el control a \texttt{CU-01} en \texttt{PE-01} \textit{(AL-5)}. \\
+\addlinespace
+Flujos alternativos & 
+\textbf{A1. El cliente acepta una alternativa técnica.}
+\textit{Paso de desviación:} 7.
+\textit{Condición:} el cliente acepta una de las alternativas presentadas.
+\textit{Acciones:} el personal de mostrador confirma la alternativa elegida; la PVIA no registra pedido de reposición especial ni altera el inventario.
+\textit{Retorno:} el flujo regresa a \texttt{CU-01} en \texttt{PE-01} con la alternativa identificada para continuar la atención.
+
+\medskip
+\textbf{A2. El servicio no retorna alternativas.}
+\textit{Paso de desviación:} 4.
+\textit{Condición:} el servicio de inferencia de IA no identifica productos equivalentes.
+\textit{Acciones:} la PVIA notifica la ausencia de alternativas compatibles y el personal de mostrador ofrece el pedido del artículo original.
+\textit{Retorno:} el flujo continúa en el paso 8.
+
+\medskip
+\textbf{A3. Alternativas descartadas por criterio técnico o del cliente.}
+\textit{Paso de desviación:} 6.
+\textit{Condición:} las alternativas no cumplen los requerimientos técnicos o de instalación, o el cliente las rechaza.
+\textit{Acciones:} el personal de mostrador descarta las alternativas y ofrece el pedido del artículo original.
+\textit{Retorno:} el flujo continúa en el paso 8.
+
+\medskip
+\textbf{A4. El cliente rechaza el pedido del artículo agotado.}
+\textit{Paso de desviación:} 8.
+\textit{Condición:} el cliente decide no solicitar el pedido del producto original.
+\textit{Acciones:} el personal de mostrador cierra la consulta de opciones sin registrar pedido.
+\textit{Retorno:} el flujo regresa a \texttt{CU-01} en \texttt{PE-01} sin pedido registrado. \\
+\addlinespace
+Flujos de excepción & 
+\textbf{E1. Servicio de inferencia de IA no disponible.}
+\textit{Paso donde se produce:} 3.
+\textit{Condición:} el servicio de inferencia de IA no responde o retorna error al solicitar equivalencias.
+\textit{Fallo y respuesta del sistema:} la consulta al servicio externo falla; la PVIA informa la indisponibilidad sin bloquear \texttt{CU-01} y habilita la opción de pedido.
+\textit{Estado resultante:} el flujo continúa en el paso 8 para ofrecer el pedido del artículo original; el inventario no se modifica.
+
+\medskip
+\textbf{E2. Atributos técnicos insuficientes para equivalencia.}
+\textit{Paso donde se produce:} 3.
+\textit{Condición:} el artículo agotado no cuenta con atributos técnicos mínimos registrados en el catálogo.
+\textit{Fallo y respuesta del sistema:} la PVIA detiene el envío de consulta por falta de datos técnicos e informa la limitación.
+\textit{Estado resultante:} el flujo continúa en el paso 8 para ofrecer el pedido del artículo original sin alterar existencias.
+
+\medskip
+\textbf{E3. Alternativas sin justificación técnica.}
+\textit{Paso donde se produce:} 4.
+\textit{Condición:} el servicio responde con alternativas carentes de justificación técnica.
+\textit{Fallo y respuesta del sistema:} la PVIA rechaza las alternativas sin justificación; si subsisten alternativas justificadas, pasa al paso 5, y si no queda ninguna, informa la situación.
+\textit{Estado resultante:} si no quedan alternativas válidas, el flujo continúa en el paso 8; el inventario permanece sin cambios.
+
+\medskip
+\textbf{E4. Datos incompletos o cantidad no válida en el pedido.}
+\textit{Paso donde se produce:} 10.
+\textit{Condición:} falta la cantidad del pedido o la cantidad indicada es menor o igual que cero.
+\textit{Fallo y respuesta del sistema:} la validación del pedido rechaza el registro e informa la inconsistencia.
+\textit{Estado resultante:} el personal de mostrador corrige la cantidad y retorna al paso 10, o cancela y regresa a \texttt{CU-01} sin registrar pedido.
+
+\medskip
+\textbf{E5. Desistimiento del cliente durante la consulta o el pedido.}
+\textit{Paso donde se produce:} 7 o 10.
+\textit{Condición:} el cliente decide no continuar con la consulta ni con el pedido.
+\textit{Fallo y respuesta del sistema:} el personal de mostrador cancela la opción y la PVIA descarta el borrador de pedido.
+\textit{Estado resultante:} no se registra pedido ni se modifica el inventario, y el flujo vuelve a \texttt{CU-01} en \texttt{PE-01}. \\
+\addlinespace
+Postcondiciones & 
+\textbf{Éxito:} el personal de mostrador cuenta con alternativas técnicamente justificadas o con la solicitud de pedido registrada (artículo y cantidad); no hay sustitución automática ni modificación del inventario; el control retorna a \texttt{CU-01} en \texttt{PE-01}.
+
+\medskip
+\textbf{Excepción:} no se registra pedido ni se modifica el inventario; se informa la causa de la indisponibilidad o falta de equivalencias y el control regresa a \texttt{CU-01} en \texttt{PE-01}. \\
+\addlinespace
+Reglas de negocio & 
+\textbf{RN-01.} La consulta se activa en \texttt{PE-01} de \texttt{CU-01} cuando el producto está agotado y se solicitan opciones \textit{(AL-5)}.
+
+\textbf{RN-02.} Las alternativas son de apoyo informativo; la PVIA no sustituye productos automáticamente y la decisión corresponde al personal de mostrador y al cliente \textit{(RE-02, RU-07, RU-22)}.
+
+\textbf{RN-03.} Las consultas al servicio de inferencia de IA usan datos técnicos del catálogo y excluyen datos personales del cliente \textit{(RE-03, EXT-01, RU-26)}.
+
+\textbf{RN-04.} El pedido de artículo agotado se ofrece con entrega estimada de 24 a 48 horas y anticipo opcional del 50\% \textit{(AL-5, RU-08)}.
+
+\textbf{RN-05.} La equivalencia se fundamenta en atributos técnicos del catálogo y no solo en similitud comercial \textit{(AL-1, AL-5, RU-14)}.
+
+\textbf{RN-06.} Solo el personal autenticado con permiso de mostrador puede consultar equivalencias \textit{(AL-8, RU-23)}.
+
+\textbf{RN-07.} La indisponibilidad del servicio de IA no bloquea \texttt{CU-01} ni impide registrar el pedido del artículo agotado \textit{(AL-5, EXT-01)}. \\
+\addlinespace
+Relaciones con otros casos de uso & \textbf{Extiende (\texttt{<<extend>>}):} \texttt{CU-03} extiende a \texttt{CU-01} (\textit{Buscar producto}) desde el punto de extensión \texttt{PE-01}.
+\end{longtable}
+\endgroup

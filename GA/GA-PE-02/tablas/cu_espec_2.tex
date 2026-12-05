@@ -1,0 +1,140 @@
+\subsection{CU-04. Registrar venta en mostrador}
+\label{sec:cu-04}
+
+\begingroup
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
+\caption{Especificación del caso de uso CU-04: registrar venta en mostrador.}
+\label{tab:cu-04}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endfirsthead
+
+\multicolumn{2}{@{}l}{\small\textit{Especificación de CU-04 (continuación)}}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{2}{r@{}}{\small\textit{Continúa en la página siguiente}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+Identificador & \texttt{CU-04}. \\
+\addlinespace
+Nombre & Registrar venta en mostrador. \\
+\addlinespace
+Actor principal & Cajera-vendedora con experiencia (A-02) o vendedor nuevo (A-03). Ambos heredan la participación de mostrador de A-01. \\
+\addlinespace
+Actores secundarios & Sistema contable y de facturación actual (A-08) e impresora de comprobantes y proformas (A-09). El servicio de inferencia de IA (A-07) interviene únicamente cuando se activa la extensión CU-02. \\
+\addlinespace
+Objetivo & Registrar la venta de los productos solicitados con el precio correspondiente a la categoría del cliente, actualizar las existencias y emitir el comprobante de la operación. \\
+\addlinespace
+Requisito de origen & \texttt{AL-3}, \texttt{EXT-02}, \texttt{EXT-04} y \texttt{RE-01} (\texttt{RU-11}, \texttt{RU-16}, \texttt{RU-17}, \texttt{RU-25}). La inclusión de CU-10 se apoya en \texttt{AL-3} y \texttt{EXT-02}; la extensión PE-02 se apoya en \texttt{AL-4}, \texttt{RE-02} y \texttt{EXT-01} (\texttt{RU-07}, \texttt{RU-09}, \texttt{RU-22}). \\
+\addlinespace
+Precondiciones & El personal de mostrador mantiene una sesión autenticada con permiso de venta (\texttt{AL-8}, \texttt{RU-23}). El catálogo dispone de productos activos con atributos técnicos (\texttt{AL-1}). El registro de existencias está habilitado para consulta y actualización (\texttt{AL-6}, \texttt{RU-15}, \texttt{RU-16}). La categoría de precio del cliente puede identificarse antes de confirmar la venta (\texttt{AL-3}, \texttt{RU-17}). \\
+\addlinespace
+Disparador & El personal de mostrador inicia el registro de una venta tras la confirmación de los artículos solicitados por el cliente. \\
+\addlinespace
+Flujo principal & 
+\textbf{1.} El personal de mostrador inicia el registro de la venta y selecciona la categoría de precio del cliente \textit{(AL-3, RU-17)}.\par
+\textbf{2.} El personal de mostrador agrega los productos solicitados y sus cantidades \textit{(AL-3)}.\par
+\textbf{3.} La PVIA consulta en el catálogo los datos de cada producto y su existencia disponible \textit{(AL-1, AL-6, RU-15)}.\par
+\textbf{4.} La PVIA ejecuta el caso incluido CU-10, obtiene los precios vigentes desde el sistema contable y asigna el precio unitario según la categoría del cliente \textit{(AL-3, EXT-02, RU-17)}.\par
+\textbf{5.} La PVIA calcula el subtotal por ítem y el total de la venta \textit{(AL-3)}.\par
+\textbf{6.} El personal de mostrador revisa el detalle de la venta y ajusta artículos o cantidades si es necesario \textit{(AL-3)}.\par
+\textbf{7.} El personal de mostrador confirma el registro de la venta \textit{(AL-3, RU-25)}.\par
+\textbf{8.} La PVIA registra la venta con un identificador único y descuenta las existencias vendidas \textit{(AL-3, AL-6, RU-16, RU-25)}.\par
+\textbf{9.} La PVIA transmite los datos de la venta al sistema contable y de facturación \textit{(EXT-02, RE-01, RU-25)}.\par
+\textbf{10.} La PVIA genera el comprobante y lo remite a la impresora de comprobantes y proformas \textit{(EXT-04, RU-11, RU-25)}.\par
+\textbf{11.} El personal de mostrador entrega el comprobante al cliente y cierra la atención \textit{(EXT-04)}. \\
+\addlinespace
+Flujos alternativos & 
+\textbf{A1. Sugerencia de complementos durante la selección (extensión PE-02).}
+\textit{Paso de desviación:} 2.
+\textit{Condición:} el personal de mostrador solicita asistencia para complementar los artículos seleccionados.
+\textit{Acciones:} la PVIA ejecuta la extensión CU-02 y presenta complementos compatibles; el personal de mostrador incorpora las sugerencias aceptadas o las descarta, sin que la PVIA agregue ítems por sí sola.
+\textit{Retorno:} el flujo continúa en el paso 3 para validar existencias y precios del conjunto resultante.
+
+\medskip
+\textbf{A2. Modificación de la categoría de precio antes de confirmar.}
+\textit{Paso de desviación:} 1 o 6.
+\textit{Condición:} la categoría de precio seleccionada no corresponde al perfil del cliente.
+\textit{Acciones:} el personal de mostrador elige la categoría adecuada y la PVIA reejecuta CU-10 para actualizar precios unitarios y totales.
+\textit{Retorno:} el flujo prosigue en el paso 2 si el cambio ocurre antes de agregar productos, o en el paso 5 si los importes ya fueron calculados.
+
+\medskip
+\textbf{A3. Ajuste de cantidad o retiro de un producto.}
+\textit{Paso de desviación:} 6.
+\textit{Condición:} el personal de mostrador corrige una cantidad o quita un artículo del detalle.
+\textit{Acciones:} el personal de mostrador modifica la cantidad o elimina el ítem y la PVIA recalcula existencias y totales.
+\textit{Retorno:} el flujo continúa en el paso 3 con el detalle actualizado.
+
+\medskip
+\textbf{A4. Entrega posterior del comprobante.}
+\textit{Paso de desviación:} 11.
+\textit{Condición:} el cliente no retira el comprobante impreso en el acto.
+\textit{Acciones:} el personal de mostrador resguarda el comprobante y acuerda su entrega posterior.
+\textit{Retorno:} la operación queda cerrada con el comprobante pendiente de entrega. \\
+\addlinespace
+Flujos de excepción & 
+\textbf{E1. Existencia disponible insuficiente.}
+\textit{Paso donde se produce:} 3.
+\textit{Condición:} la cantidad pedida supera la existencia disponible del producto.
+\textit{Fallo y respuesta del sistema:} la validación de stock impide avanzar con esa cantidad; la PVIA informa la existencia disponible y no compromete unidades.
+\textit{Estado resultante:} el personal de mostrador reduce la cantidad, reemplaza el producto o cancela la venta; si ajusta, vuelve al paso 3, y si cancela, no se registra venta ni se altera el inventario.
+
+\medskip
+\textbf{E2. Precio inexistente para la categoría.}
+\textit{Paso donde se produce:} 4.
+\textit{Condición:} no existe precio vigente para la categoría elegida en el producto consultado.
+\textit{Fallo y respuesta del sistema:} la consulta de precios falla para esa categoría; la PVIA detiene el cálculo de importes y bloquea la confirmación.
+\textit{Estado resultante:} el personal de mostrador corrige la categoría y retorna al paso 4 o cancela la venta sin registro ni descuento de stock.
+
+\medskip
+\textbf{E3. Sistema contable y de facturación no disponible.}
+\textit{Paso donde se produce:} 9.
+\textit{Condición:} el sistema contable y de facturación no responde al enviar los datos de la venta.
+\textit{Fallo y respuesta del sistema:} la comunicación con A-08 falla; la PVIA no consolida la operación ni envía a imprimir, mantiene el registro en estado pendiente e informa la falla.
+\textit{Estado resultante:} el personal de mostrador reintenta en el paso 9 o cancela la venta; si cancela, la PVIA revierte el descuento de existencias y no emite comprobante.
+
+\medskip
+\textbf{E4. Impresora no disponible o sin insumos.}
+\textit{Paso donde se produce:} 10.
+\textit{Condición:} la impresora de comprobantes y proformas no responde o carece de papel o tinta.
+\textit{Fallo y respuesta del sistema:} el envío de impresión falla; la PVIA conserva la venta registrada y deja el comprobante listo para reimprimir.
+\textit{Estado resultante:} el personal de mostrador notifica al cliente, restablece el equipo e imprime antes de cerrar la atención, manteniendo la venta registrada.
+
+\medskip
+\textbf{E5. Cancelación antes de la confirmación.}
+\textit{Paso donde se produce:} 7.
+\textit{Condición:} el cliente desiste de comprar antes de confirmar la venta.
+\textit{Fallo y respuesta del sistema:} el personal de mostrador cancela la operación y la PVIA descarta el detalle temporal.
+\textit{Estado resultante:} la venta no se registra, las existencias no cambian y no se genera comprobante. \\
+\addlinespace
+Postcondiciones & 
+\textbf{Éxito:} la venta queda registrada con identificador único, ítems, cantidades, categoría de precio, precios unitarios, subtotal y total; las existencias se descuentan; los datos se transmiten al sistema contable y el comprobante se genera y entrega (o queda resguardado según A4).
+
+\medskip
+\textbf{Excepción:} la venta no se consolida o queda pendiente según el caso; las existencias no se descuentan o se revierten; no se emite comprobante y el personal de mostrador puede reintentar o cancelar con información del estado. \\
+\addlinespace
+Reglas de negocio & 
+\textbf{RN-01.} El precio unitario se asigna según la categoría del cliente (cliente final, integrador o especial) respetando precios sugeridos; cambiar la categoría obliga a recalcular antes de confirmar \textit{(AL-3, RU-17)}.
+
+\textbf{RN-02.} Las existencias no pueden resultar negativas; una cantidad mayor que la disponible impide registrar la venta \textit{(AL-6, RU-15, RU-16)}.
+
+\textbf{RN-03.} Las sugerencias de complementos son opcionales y requieren aceptación explícita del personal de mostrador; la PVIA no sustituye productos automáticamente \textit{(RE-02, RU-07, RU-09, RU-22)}.
+
+\textbf{RN-04.} Solo el personal autenticado con permiso de venta puede registrar ventas \textit{(AL-8, RU-23)}.
+
+\textbf{RN-05.} El comprobante se emite únicamente tras registrar la venta; la emisión fiscal directa ante el SRI no se asume dentro del alcance inicial de la PVIA \textit{(EXT-04, RU-11, RU-19)}.
+
+\textbf{RN-06.} Cada venta tiene un identificador único y trazable; repetir la confirmación no duplica la venta \textit{(RU-25)}. \\
+\addlinespace
+Relaciones con otros casos de uso & \textbf{Incluye (\texttt{<<include>>}):} \texttt{CU-10} (\textit{Consultar precios por categoría}) para determinar los precios según la categoría del cliente. \textbf{Extiende (\texttt{<<extend>>}):} \texttt{CU-02} (\textit{Consultar sugerencias de complementos}) se extiende desde \texttt{CU-04} en el punto de extensión \texttt{PE-02} cuando se solicita apoyo de complementos.
+\end{longtable}
+\endgroup

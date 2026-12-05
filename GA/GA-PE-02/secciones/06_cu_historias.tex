@@ -1,2 +1,782 @@
 \section{Casos de uso, historias de usuario y escenario de uso indebido}
 \label{sec:cu-historias}
+
+Esta sección presenta el modelado del comportamiento de la PVIA a partir de los requisitos únicos del Paso 3. El diagrama de casos de uso, las tres especificaciones y las historias HU-03 y HU-04 proceden de la actividad FORM-TL-03: los reutilizamos sin modificar su numeración ni su significado. A ellos añadimos tres historias de usuario nuevas (HU-01, HU-02 y HU-05), construidas desde los requisitos únicos, y un escenario de uso indebido que trata la protección de los datos de clientes. Los casos de uso de FORM-TL-03 citan códigos de alcance y de restricciones (AL, RE, EXT y OBN) que provienen de la entrega TA-PFC-E1; la Tabla~\ref{tab:correspondencia-codigos} relaciona esos códigos con los requisitos únicos RU de este informe.
+
+\subsection{Diagrama de casos de uso}
+\label{subsec:cu-diagrama}
+
+La Figura~\ref{fig:cu-general} muestra el modelo de casos de uso de la PVIA. Procede de FORM-TL-03 (archivo \texttt{GA/FORM-TL-03/modelo/pfc\_casos\_uso.mdj}); su archivo editable se encuentra en \texttt{modelos/casos\_uso.mdj}, copia sin cambios del original. Al inspeccionar ese archivo comprobamos que contiene 10 casos de uso, 9 actores, 2 relaciones \textit{include}, 2 relaciones \textit{extend}, 2 generalizaciones y 14 asociaciones entre actores y casos de uso. Las cifras coinciden con las declaradas en FORM-TL-03.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{figuras/cu_general.png}
+\caption{Diagrama general de casos de uso de la PVIA, reutilizado de FORM-TL-03.}
+\label{fig:cu-general}
+\end{figure}
+
+\paragraph{Límite del sistema.} El rectángulo etiquetado como PVIA es el sujeto del modelo: contiene los diez casos de uso. Los actores quedan fuera del límite, porque son personas o sistemas que intercambian información con la plataforma. Los clientes y el SRI no se representan como actores, porque su interacción directa con la PVIA no está establecida en el alcance actual.
+
+\paragraph{Actores.} La Tabla~\ref{tab:actores-modelo} identifica los nueve actores del modelo. A-01 es una abstracción de modelado y no un cargo nuevo.
+
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}@{}}
+\caption{Actores del modelo de casos de uso.}\label{tab:actores-modelo}\\
+\toprule
+\textbf{ID} & \textbf{Actor} & \textbf{Tipo} & \textbf{Participación}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Actor} & \textbf{Tipo} & \textbf{Participación}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+A-01 & Personal de mostrador & Primario (abstracto) & Agrupa a SH-01 y SH-04; participa en CU-01, CU-04 y CU-05.\\
+A-02 & Cajera-vendedora con experiencia & Primario & SH-01; especialización de A-01.\\
+A-03 & Vendedor nuevo & Primario & SH-04; especialización de A-01.\\
+A-04 & Digitador de inventario & Primario & SH-05; CU-06 y CU-07.\\
+A-05 & Gerente o administradora & Primario & SH-02; CU-08.\\
+A-06 & Propietario & Primario & SH-03; CU-08 y CU-09.\\
+A-07 & Servicio de inferencia de IA & Secundario & EXT-01; CU-02 y CU-03.\\
+A-08 & Sistema contable y de facturación actual & Secundario & EXT-02; CU-10 (datos de precio) y CU-04 (intercambio de la venta).\\
+A-09 & Impresora de comprobantes y proformas & Secundario & EXT-04; CU-04 y CU-05.\\
+\end{longtable}
+\endgroup
+
+\paragraph{Casos de uso.} La Tabla~\ref{tab:cu-modelo} lista los diez casos de uso con los requisitos únicos que los sustentan. Los RU-18 y RU-19 quedaron clasificados como Won't en la priorización MoSCoW y por eso no tienen caso de uso; el RU-23, de acceso por rol, es una condición transversal de los casos operativos y no se modela como una relación \textit{include}.
+
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}@{}}
+\caption{Casos de uso y requisitos únicos relacionados.}\label{tab:cu-modelo}\\
+\toprule
+\textbf{ID} & \textbf{Nombre} & \textbf{Iniciador} & \textbf{RU relacionados}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Nombre} & \textbf{Iniciador} & \textbf{RU relacionados}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+CU-01 & Buscar producto & A-02 o A-03 (A-01) & RU-01, RU-02, RU-04, RU-10, RU-13.\\
+CU-02 & Consultar sugerencias de complementos & A-02 o A-03 (desde CU-04) & RU-09, RU-22.\\
+CU-03 & Consultar equivalencias técnicas y opción de pedido & A-02 o A-03 (desde CU-01) & RU-07, RU-08, RU-14, RU-22.\\
+CU-04 & Registrar venta en mostrador & A-02 o A-03 (A-01) & RU-11, RU-15, RU-17, RU-25.\\
+CU-05 & Registrar proforma de venta & A-02 o A-03 (A-01) & RU-11, RU-17, RU-25.\\
+CU-06 & Gestionar catálogo técnico y sinónimos locales & A-04 & RU-04, RU-05, RU-13, RU-24.\\
+CU-07 & Registrar ingreso de mercadería y controlar existencias & A-04 & RU-15, RU-16, RU-24.\\
+CU-08 & Consultar reporte de rotación mensual & A-05 o A-06 & RU-15, RU-20, RU-23.\\
+CU-09 & Consultar reporte de ventas por cliente & A-06 & RU-20, RU-23, RU-26.\\
+CU-10 & Consultar precios por categoría & CU-04 o CU-05 (inclusión) & RU-17.\\
+\end{longtable}
+\endgroup
+
+\paragraph{Relaciones.} La Tabla~\ref{tab:relaciones-cu} explica por qué cada relación existe.
+
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.095\textwidth}>{\raggedright\arraybackslash}p{0.095\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.115\textwidth}@{}}
+\caption{Relaciones del modelo y su justificación funcional.}\label{tab:relaciones-cu}\\
+\toprule
+\textbf{Relación} & \textbf{Origen} & \textbf{Destino} & \textbf{Justificación} & \textbf{RU}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Relación} & \textbf{Origen} & \textbf{Destino} & \textbf{Justificación} & \textbf{RU}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textit{include} & CU-04 & CU-10 & Toda venta necesita el precio según la categoría del cliente; el comportamiento se reutiliza en lugar de repetirse. & RU-17\\
+\textit{include} & CU-05 & CU-10 & La proforma calcula sus importes con la misma categoría de precio, aunque no sea una venta confirmada. & RU-17, RU-25\\
+\textit{extend} & CU-03 & CU-01 & En el punto PE-01, si el producto identificado está agotado y el vendedor pide opciones, se consultan equivalencias y la opción de pedido. La búsqueda puede terminar sin esa consulta y no hay reemplazo automático. & RU-07, RU-08, RU-14\\
+\textit{extend} & CU-02 & CU-04 & En el punto PE-02, si el vendedor pide apoyo para complementar la selección, se presentan sugerencias que acepta o descarta. La venta no depende de ellas. & RU-09, RU-22\\
+Generalización & A-02 & A-01 & La cajera con experiencia participa en los mismos casos de mostrador que el rol general. & RU-01\\
+Generalización & A-03 & A-01 & El vendedor nuevo hereda las mismas interacciones; su experiencia no cambia el alcance funcional. & RU-01\\
+\end{longtable}
+\endgroup
+
+\subsection{Especificación de casos de uso}
+\label{subsec:cu-espec}
+
+Integramos las tres especificaciones elaboradas en FORM-TL-03 y mantenemos sus identificadores y su relación con el modelo. Las seleccionamos por su relevancia para el PFC (Tabla~\ref{tab:cu-seleccion}). Respecto de FORM-TL-03 solo añadimos a cada tabla la fila de relaciones con otros casos de uso y las bajamos un nivel de título. Cada paso del flujo principal tiene un sujeto y una acción; los flujos alternativos indican el paso de desviación y el retorno, y los de excepción describen la condición, la respuesta de la PVIA y el estado resultante.
+
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.55\textwidth}@{}}
+\caption{Casos de uso seleccionados para especificación detallada.}\label{tab:cu-seleccion}\\
+\toprule
+\textbf{ID} & \textbf{Caso de uso} & \textbf{Justificación}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Caso de uso} & \textbf{Justificación}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+CU-01 & Buscar producto & Es la entrada a la atención de mostrador. Permite analizar la búsqueda por código, nombre técnico o coloquial, los términos ambiguos y la ausencia de coincidencias (RU-01, RU-04, RU-10).\\
+CU-04 & Registrar venta en mostrador & Representa el proceso comercial central. Cubre las categorías de precio, el registro de artículos y la convivencia con el sistema contable, además de la extensión de complementos (RU-09, RU-17, RU-25).\\
+CU-03 & Consultar equivalencias técnicas y opción de pedido & Permite detallar la asistencia ante un artículo agotado, la comunicación con el servicio de IA y la decisión humana, incluida la indisponibilidad del servicio (RU-07, RU-08, RU-14, RU-22).\\
+\end{longtable}
+\endgroup
+
+\paragraph{Correspondencia de códigos.} Las especificaciones y las historias HU-03 y HU-04 citan los códigos de TA-PFC-E1. La Tabla~\ref{tab:correspondencia-codigos} indica con qué requisitos únicos de este informe se relacionan; es una correspondencia de trazabilidad propuesta por el equipo.
+
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
+\caption{Correspondencia entre los códigos de FORM-TL-03 y los requisitos únicos.}\label{tab:correspondencia-codigos}\\
+\toprule
+\textbf{Código en FORM-TL-03} & \textbf{Tema} & \textbf{RU relacionados}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Código en FORM-TL-03} & \textbf{Tema} & \textbf{RU relacionados}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+AL-1 & Catálogo con atributos técnicos y sinónimos & RU-04, RU-05, RU-13\\
+AL-2, OBN-03 & Búsqueda por código, nombre técnico o coloquial & RU-01, RU-02, RU-04\\
+AL-3, EXT-02, RE-01 & Venta, proforma, categorías de precio y sistema contable & RU-17, RU-25\\
+AL-4, OBN-02 & Complementos habituales & RU-09\\
+AL-5 & Equivalencias y pedido ante un agotado & RU-07, RU-08, RU-14\\
+AL-6 & Existencias e ingreso de mercadería & RU-15, RU-16\\
+AL-7 & Reportes de ventas y rotación & RU-20\\
+AL-8 & Permisos por rol & RU-23\\
+RE-02, EXT-01 & La IA no decide por el vendedor & RU-07, RU-22\\
+RE-03 & Sin datos personales en la consulta de IA & RU-26\\
+RE-05 & Búsqueda inmediata & RU-10\\
+EXT-04 & Impresora de oficina & RU-11\\
+\end{longtable}
+\endgroup
+
+\input{tablas/cu_espec_1}
+\input{tablas/cu_espec_2}
+\input{tablas/cu_espec_3}
+
+\subsection{Historias de usuario}
+\label{subsec:historias}
+
+Elaboramos cinco historias con el formato «Como [rol], quiero [acción], para [beneficio]». HU-03 y HU-04 proceden de FORM-TL-03 y derivan de CU-03 y CU-04; HU-01, HU-02 y HU-05 las construimos desde los requisitos únicos y los casos de uso CU-01, CU-02 y CU-07. CU-05, CU-06, CU-08, CU-09 y CU-10 no tienen historia en este informe: CU-10 está incluido en HU-04, y los demás quedan fuera de las cinco historias solicitadas.
+
+Los criterios de aceptación usan la estructura Dado-Cuando-Entonces (\textit{given-when-then}) que describe North al presentar el desarrollo guiado por el comportamiento~\cite{north2006bdd}. Cada historia se revisa con los seis criterios INVEST que propuso Wake: independiente, negociable, valiosa, estimable, pequeña y comprobable~\cite{wake2003invest}. Cuando un criterio no se cumple del todo, lo indicamos y explicamos el ajuste. Los criterios de HU-03 y HU-04 se conservan tal como están en FORM-TL-03.
+
+\subsubsection{HU-01. Buscar un producto por código o por el nombre con que lo pide el cliente}
+\label{sec:hu-01}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
+\caption{Historia de usuario HU-01.}
+\label{tab:hu-01}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endfirsthead
+
+\multicolumn{2}{@{}l}{\small\textit{Historia de usuario HU-01 (continuación)}}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+Identificador & \texttt{HU-01}. \\
+\addlinespace
+Título & Buscar un producto por código o por el nombre con que lo pide el cliente. \\
+\addlinespace
+Historia & Como personal de mostrador, quiero buscar un producto por su código o por el nombre coloquial con que lo pide el cliente, para identificar el artículo correcto sin recurrir a los catálogos impresos. \\
+\addlinespace
+Rol & Personal de mostrador (A-01), representado por la cajera-vendedora con experiencia (A-02) y por el vendedor nuevo (A-03). \\
+\addlinespace
+Acción & Indicar el código, el nombre técnico o el nombre coloquial del producto y revisar las coincidencias con sus características técnicas y su existencia. \\
+\addlinespace
+Beneficio & Responder la consulta del cliente con los datos del catálogo, incluso cuando el término local designa varios productos. \\
+\addlinespace
+Requisito único relacionado & \texttt{RU-01}, \texttt{RU-04}, \texttt{RU-10} y \texttt{RU-13} (requisitos crudos \texttt{RC-001}, \texttt{RC-004}, \texttt{RC-010}, \texttt{RC-013} y \texttt{RC-014}; fuentes de campo ACTA-ELI-CAJ-01 y ACTA-ELI-CAJ-02). \\
+\addlinespace
+Requisito de origen en FORM-TL-03 & \texttt{AL-2}, \texttt{OBN-03} y \texttt{RE-05}. \\
+\addlinespace
+Caso de uso relacionado & \texttt{CU-01}, buscar producto. \\
+\end{longtable}
+
+\paragraph{Criterios de aceptación de HU-01.}\label{sec:hu-01-criterios}
+
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.265\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\caption{Criterios de aceptación de HU-01.}
+\label{tab:hu-01-criterios}\\
+\toprule
+\textbf{Escenario} & \textbf{Dado} & \textbf{Cuando} & \textbf{Entonces} \\
+\midrule
+\endfirsthead
+
+\multicolumn{4}{@{}l}{\small\textit{Criterios de aceptación de HU-01 (continuación)}}\\
+\toprule
+\textbf{Escenario} & \textbf{Dado} & \textbf{Cuando} & \textbf{Entonces} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+\texttt{CA-01.1} & El catálogo registra el producto con su código. & El personal de mostrador teclea el código. & La PVIA presenta el producto con su código, marca, sección de percha, características técnicas y existencia. \\
+\addlinespace
+\texttt{CA-01.2} & El nombre coloquial, como «automático», corresponde a productos de distinto tipo. & El personal de mostrador teclea ese nombre. & La PVIA presenta todas las coincidencias con sus características y no elige una por el personal de mostrador. \\
+\addlinespace
+\texttt{CA-01.3} & El criterio no coincide con ningún código, nombre técnico ni sinónimo registrado. & El personal de mostrador realiza la búsqueda. & La PVIA informa que no encontró productos y permite indicar otro criterio. \\
+\addlinespace
+\texttt{CA-01.4} & El producto identificado no tiene registrados todos los atributos técnicos. & El personal de mostrador consulta sus características. & La PVIA muestra solo los datos registrados y no completa los que faltan. \\
+\addlinespace
+\texttt{CA-01.5} & La PVIA no logra consultar las existencias. & La PVIA presenta las coincidencias. & Las muestra sin existencia, informa que no pudo consultarla y no ofrece equivalencias por agotamiento. \\
+\addlinespace
+\texttt{CA-01.6} & El catálogo está disponible. & El personal de mostrador indica un criterio de búsqueda. & La PVIA presenta las coincidencias de forma inmediata durante la atención; el umbral en segundos se fijará con la observación en sitio. \\
+\end{longtable}
+\endgroup
+
+\paragraph{Revisión INVEST de HU-01.}\label{sec:hu-01-invest}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.76\textwidth}@{}}
+\caption{Revisión INVEST de HU-01.}
+\label{tab:hu-01-invest}\\
+\toprule
+\textbf{Criterio} & \textbf{Valoración} \\
+\midrule
+\endfirsthead
+
+\multicolumn{2}{@{}l}{\small\textit{Revisión INVEST de HU-01 (continuación)}}\\
+\toprule
+\textbf{Criterio} & \textbf{Valoración} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+Independiente & Cumple de forma parcial. Necesita un catálogo con datos, que se carga mediante CU-06, pero puede probarse con un catálogo de prueba sin depender de CU-04 ni de CU-02. \\
+\addlinespace
+Negociable & La historia fija la necesidad de encontrar el producto por código o por nombre coloquial, no la pantalla ni el algoritmo de coincidencia. \\
+\addlinespace
+Valiosa & Es la entrada a la atención de mostrador y los clientes piden los materiales con nombres coloquiales que pueden designar varios productos (RU-04). Sin ella los demás casos de mostrador no tienen punto de partida. \\
+\addlinespace
+Estimable & El flujo de CU-01 está especificado. La incertidumbre es la cantidad de sinónimos locales por registrar, que depende del catálogo. \\
+\addlinespace
+Pequeña & Cumple de forma parcial. Puede dividirse en búsqueda por código y búsqueda por término coloquial. \\
+\addlinespace
+Comprobable & Cumple con un ajuste: RU-10 pide una respuesta inmediata sin umbral numérico, por lo que CA-01.6 queda separado de los demás criterios hasta que la observación en sitio fije los segundos. \\
+\end{longtable}
+
+
+\subsubsection{HU-02. Ver los complementos sugeridos durante la venta}
+\label{sec:hu-02}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
+\caption{Historia de usuario HU-02.}
+\label{tab:hu-02}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endfirsthead
+
+\multicolumn{2}{@{}l}{\small\textit{Historia de usuario HU-02 (continuación)}}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+Identificador & \texttt{HU-02}. \\
+\addlinespace
+Título & Ver los complementos sugeridos durante la venta. \\
+\addlinespace
+Historia & Como vendedor nuevo, quiero ver los complementos que necesita el producto que lleva el cliente, para ofrecerlos antes de cerrar la venta y evitar que el cliente regrese por un olvido. \\
+\addlinespace
+Rol & Vendedor nuevo (A-03). La cajera-vendedora con experiencia (A-02) presenta la misma necesidad por la generalización de A-01. \\
+\addlinespace
+Acción & Solicitar apoyo para complementar la selección de productos y aceptar o descartar cada sugerencia. \\
+\addlinespace
+Beneficio & Completar la venta con los accesorios necesarios para el funcionamiento y la durabilidad del producto principal, sin que la PVIA decida por el vendedor. \\
+\addlinespace
+Requisito único relacionado & \texttt{RU-09} (requisitos crudos \texttt{RC-009} y \texttt{RC-016}) y \texttt{RU-22} (\texttt{RC-027}). Fuentes de campo: ACTA-ELI-CAJ-01, ACTA-ELI-CAJ-02 y ACTA-ELI-ADM-01. \\
+\addlinespace
+Requisito de origen en FORM-TL-03 & \texttt{AL-4}, \texttt{OBN-02}, \texttt{RE-02} y \texttt{EXT-01}. \\
+\addlinespace
+Caso de uso relacionado & \texttt{CU-02}, consultar sugerencias de complementos, que extiende a \texttt{CU-04} en el punto PE-02. Los criterios se apoyan en el flujo alternativo A1 de CU-04, porque CU-02 no cuenta con especificación propia. \\
+\end{longtable}
+
+\paragraph{Criterios de aceptación de HU-02.}\label{sec:hu-02-criterios}
+
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.265\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\caption{Criterios de aceptación de HU-02.}
+\label{tab:hu-02-criterios}\\
+\toprule
+\textbf{Escenario} & \textbf{Dado} & \textbf{Cuando} & \textbf{Entonces} \\
+\midrule
+\endfirsthead
+
+\multicolumn{4}{@{}l}{\small\textit{Criterios de aceptación de HU-02 (continuación)}}\\
+\toprule
+\textbf{Escenario} & \textbf{Dado} & \textbf{Cuando} & \textbf{Entonces} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+\texttt{CA-02.1} & La venta de CU-04 tiene al menos un artículo incorporado. & El vendedor nuevo solicita apoyo para complementar la selección. & La PVIA presenta complementos compatibles con los artículos incorporados. \\
+\addlinespace
+\texttt{CA-02.2} & La PVIA presentó complementos sugeridos. & El vendedor nuevo acepta uno o varios. & La PVIA los incorpora como artículos de la venta y vuelve a verificar las existencias. \\
+\addlinespace
+\texttt{CA-02.3} & La PVIA presentó complementos sugeridos. & El vendedor nuevo descarta las sugerencias. & La venta continúa sin cambios; ninguna sugerencia se incorpora sin aceptación expresa. \\
+\addlinespace
+\texttt{CA-02.4} & El vendedor nuevo registra una venta y no solicita apoyo. & Confirma la venta. & La PVIA completa la venta sin presentar sugerencias. \\
+\addlinespace
+\texttt{CA-02.5} & El servicio de inferencia de IA no responde. & El vendedor nuevo solicita sugerencias. & La PVIA informa la indisponibilidad y la venta continúa en CU-04 sin bloqueo. \\
+\end{longtable}
+\endgroup
+
+\paragraph{Revisión INVEST de HU-02.}\label{sec:hu-02-invest}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.76\textwidth}@{}}
+\caption{Revisión INVEST de HU-02.}
+\label{tab:hu-02-invest}\\
+\toprule
+\textbf{Criterio} & \textbf{Valoración} \\
+\midrule
+\endfirsthead
+
+\multicolumn{2}{@{}l}{\small\textit{Revisión INVEST de HU-02 (continuación)}}\\
+\toprule
+\textbf{Criterio} & \textbf{Valoración} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+Independiente & La historia se prueba sobre una venta en curso, pero CU-02 es una extensión opcional: CU-04 funciona sin ella. Depende de que exista un catálogo con complementos asociados. \\
+\addlinespace
+Negociable & El momento y la forma de presentar las sugerencias se pueden acordar. RU-09 pide verlas en cualquier momento de la venta, mientras que el modelo las activa en PE-02, durante la selección; esa diferencia queda abierta para validarla con el personal de mostrador. \\
+\addlinespace
+Valiosa & Responde a RC-009, que pide recomendar los complementos para que el producto funcione bien y dure más, y a RC-016, que pide verlos en cualquier momento de la venta. \\
+\addlinespace
+Estimable & La incertidumbre principal es el origen de la lista de complementos y el comportamiento del servicio EXT-01, que debe comprobarse con una prueba controlada. \\
+\addlinespace
+Pequeña & Sí. Se limita a presentar, aceptar y descartar sugerencias dentro de una venta ya iniciada. \\
+\addlinespace
+Comprobable & Los criterios observan la presentación, la aceptación expresa, el descarte, la ausencia de sugerencias no solicitadas y la falla del servicio. CA-02.5 se formuló por analogía con la regla de CU-03 sobre la indisponibilidad del servicio de IA, porque CU-04 no especifica esa excepción. \\
+\end{longtable}
+
+
+\subsubsection{HU-03. Consultar equivalencias técnicas y ofrecer el pedido de un artículo agotado}
+\label{sec:hu-03}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
+\caption{Historia de usuario HU-03.}
+\label{tab:hu-03}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endfirsthead
+
+\multicolumn{2}{@{}l}{\small\textit{Historia de usuario HU-03 (continuación)}}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+Identificador & \texttt{HU-03}. \\
+\addlinespace
+Título & Consultar equivalencias técnicas y ofrecer el pedido de un artículo agotado. \\
+\addlinespace
+Historia & Como cajera-vendedora de mostrador, quiero consultar alternativas técnicas para un artículo agotado y ofrecer su pedido en 24 a 48 horas, para atender la necesidad del cliente sin sustituir el producto por mi cuenta. \\
+\addlinespace
+Rol & Cajera-vendedora con experiencia (A-02). El vendedor nuevo (A-03) presenta la misma necesidad por la generalización de A-01. La consulta se activa desde CU-01. \\
+\addlinespace
+Acción & Consultar alternativas técnicas equivalentes y, si el cliente lo decide, registrar la solicitud de pedido del artículo agotado. \\
+\addlinespace
+Beneficio & Ofrecer una respuesta útil ante un agotado, mantener la decisión de sustitución en manos del vendedor y no perder la oportunidad de pedido. \\
+\addlinespace
+Requisito de origen en FORM-TL-03 & \texttt{AL-5}, \texttt{RE-02}, \texttt{RE-03} y \texttt{EXT-01}. \\
+\addlinespace
+Requisito único relacionado & \texttt{RU-14} (equivalencias), \texttt{RU-08} (pedido en 24 a 48 horas), \texttt{RU-07} y \texttt{RU-22} (sin sustitución automática) y \texttt{RU-26} (sin datos personales en la consulta de IA). \\
+\addlinespace
+Caso de uso relacionado & \texttt{CU-03}, consultar equivalencias técnicas y opción de pedido. \\
+\end{longtable}
+
+\paragraph{Criterios de aceptación de HU-03.}\label{sec:hu-03-criterios}
+
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
+\caption{Criterios de aceptación de HU-03.}
+\label{tab:hu-03-criterios}\\
+\toprule
+\textbf{Escenario} & \textbf{Dado} & \textbf{Cuando} & \textbf{Entonces} \\
+\midrule
+\endfirsthead
+
+\multicolumn{4}{@{}l}{\small\textit{Criterios de aceptación de HU-03 (continuación)}}\\
+\toprule
+\textbf{Escenario} & \textbf{Dado} & \textbf{Cuando} & \textbf{Entonces} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+\texttt{CA-03.1} & CU-01 identificó un artículo sin existencia. & La cajera-vendedora solicita opciones y la PVIA consulta al servicio de inferencia de IA. & La PVIA recibe alternativas con justificación técnica y las entrega a la cajera-vendedora. \\
+\addlinespace
+\texttt{CA-03.2} & La PVIA prepara la consulta para el servicio de inferencia de IA. & La PVIA remite los datos del artículo. & La consulta contiene atributos técnicos del catálogo y ningún dato personal del cliente. \\
+\addlinespace
+\texttt{CA-03.3} & El cliente acepta una de las alternativas presentadas. & La cajera-vendedora confirma la alternativa aceptada. & No se registra pedido, el inventario no se modifica y el flujo vuelve a CU-01 con la alternativa identificada. \\
+\addlinespace
+\texttt{CA-03.4} & Ninguna alternativa satisface al cliente o el cliente las rechaza. & La cajera-vendedora ofrece la opción de pedido del artículo original. & La PVIA informa el plazo de 24 a 48 horas y la cajera-vendedora puede registrar la solicitud. \\
+\addlinespace
+\texttt{CA-03.5} & El cliente acepta el pedido. & La cajera-vendedora registra la solicitud con el artículo y la cantidad. & La PVIA confirma el registro y comunica el plazo de 24 a 48 horas. \\
+\addlinespace
+\texttt{CA-03.6} & El servicio de inferencia de IA no responde. & La cajera-vendedora solicita equivalencias. & La PVIA informa la indisponibilidad, permite ofrecer la opción de pedido y no bloquea CU-01. \\
+\addlinespace
+\texttt{CA-03.7} & La consulta terminó sin que el cliente acepte una alternativa o un pedido. & La cajera-vendedora cierra la atención. & El control regresa a CU-01 y el inventario no se modifica. \\
+\end{longtable}
+\endgroup
+
+\paragraph{Revisión INVEST de HU-03.}\label{sec:hu-03-invest}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.76\textwidth}@{}}
+\caption{Revisión INVEST de HU-03.}
+\label{tab:hu-03-invest}\\
+\toprule
+\textbf{Criterio} & \textbf{Valoración} \\
+\midrule
+\endfirsthead
+
+\multicolumn{2}{@{}l}{\small\textit{Revisión INVEST de HU-03 (continuación)}}\\
+\toprule
+\textbf{Criterio} & \textbf{Valoración} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+Independiente & La consulta se activa desde CU-01, pero su comportamiento y sus criterios se pueden probar con el caso base ya disponible. No depende de CU-04 ni de CU-02. \\
+\addlinespace
+Negociable & La forma de presentar las alternativas y el detalle del registro del pedido son negociables. La historia fija la necesidad, no la solución técnica ni el proveedor del servicio. \\
+\addlinespace
+Valiosa & Resuelve el momento en que el cliente pide un artículo agotado, sin obligarlo a aceptar un reemplazo y sin perder la opción de pedido. \\
+\addlinespace
+Estimable & El flujo y las excepciones están delimitados. La incertidumbre principal es el comportamiento del servicio externo EXT-01, que debe verificarse con una prueba controlada. \\
+\addlinespace
+Pequeña & Sí. Es una consulta acotada a un artículo agotado y a la decisión del cliente; puede entregarse en un incremento. \\
+\addlinespace
+Comprobable & Los criterios verifican la activación, la anonimización, la ausencia de sustitución automática, el registro del pedido, el plazo, la falla del servicio y el retorno a CU-01. \\
+\end{longtable}
+
+
+\subsubsection{HU-04. Registrar la venta de mostrador con el precio que corresponde al cliente}
+\label{sec:hu-04}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
+\caption{Historia de usuario HU-04.}
+\label{tab:hu-04}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endfirsthead
+
+\multicolumn{2}{@{}l}{\small\textit{Historia de usuario HU-04 (continuación)}}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+Identificador & \texttt{HU-04}. \\
+\addlinespace
+Título & Registrar la venta de mostrador con el precio que corresponde al cliente. \\
+\addlinespace
+Historia & Como cajera-vendedora de mostrador, quiero registrar la venta de los productos solicitados con el precio que corresponde a la categoría del cliente, para entregar el comprobante y mantener actualizadas las existencias. \\
+\addlinespace
+Rol & Cajera-vendedora con experiencia (A-02). El vendedor nuevo (A-03) presenta la misma necesidad por la generalización de A-01. \\
+\addlinespace
+Acción & Registrar la venta de mostrador con los productos, las cantidades y los precios que corresponden a la categoría del cliente, y emitir el comprobante de la operación. \\
+\addlinespace
+Beneficio & Cerrar la venta con el importe correcto, dejar las existencias al día y entregar al cliente el documento que acredita la operación. \\
+\addlinespace
+Requisito de origen en FORM-TL-03 & \texttt{AL-3}, \texttt{EXT-02}, \texttt{EXT-04} y \texttt{RE-01}. La extensión PE-02 se apoya en \texttt{AL-4}, \texttt{RE-02} y \texttt{EXT-01}. \\
+\addlinespace
+Requisito único relacionado & \texttt{RU-17} (precios por categoría), \texttt{RU-25} (registro de ventas y compatibilidad con el sistema contable), \texttt{RU-11} (impresora de oficina), \texttt{RU-15} (descuento de existencias) y \texttt{RU-09} para la extensión PE-02. \\
+\addlinespace
+Caso de uso relacionado & \texttt{CU-04}, registrar venta en mostrador. \\
+\end{longtable}
+
+\paragraph{Criterios de aceptación de HU-04.}\label{sec:hu-04-criterios}
+
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
+\caption{Criterios de aceptación de HU-04.}
+\label{tab:hu-04-criterios}\\
+\toprule
+\textbf{Escenario} & \textbf{Dado} & \textbf{Cuando} & \textbf{Entonces} \\
+\midrule
+\endfirsthead
+
+\multicolumn{4}{@{}l}{\small\textit{Criterios de aceptación de HU-04 (continuación)}}\\
+\toprule
+\textbf{Escenario} & \textbf{Dado} & \textbf{Cuando} & \textbf{Entonces} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+\texttt{CA-04.1} & La cajera-vendedora tiene una sesión con permiso de venta y el catálogo registra precios para la categoría del cliente. & La cajera-vendedora incorpora los productos, indica las cantidades y confirma la venta. & La PVIA registra la venta con identificador único, descuenta las existencias y genera el comprobante. \\
+\addlinespace
+\texttt{CA-04.2} & La categoría de precio asignada no corresponde al cliente. & La cajera-vendedora corrige la categoría antes de confirmar. & La PVIA recalcula los precios unitarios, el subtotal y el total. \\
+\addlinespace
+\texttt{CA-04.3} & La cantidad solicitada supera la existencia disponible. & La cajera-vendedora intenta continuar con esa cantidad. & La PVIA impide el registro, informa la existencia disponible y no compromete el producto. \\
+\addlinespace
+\texttt{CA-04.4} & La cajera-vendedora solicita apoyo para complementar la selección. & La PVIA presenta sugerencias de complementos. & Ninguna sugerencia se incorpora a la venta sin aceptación expresa de la cajera-vendedora. \\
+\addlinespace
+\texttt{CA-04.5} & El sistema contable y de facturación no responde. & La PVIA intenta comunicar la venta. & La venta queda pendiente, no se emite el comprobante y la cajera-vendedora puede reintentar o cancelar. \\
+\addlinespace
+\texttt{CA-04.6} & La impresora de comprobantes no responde o no tiene insumos. & La PVIA genera el comprobante. & La venta permanece registrada y el comprobante queda disponible para un nuevo intento de impresión. \\
+\end{longtable}
+\endgroup
+
+\paragraph{Revisión INVEST de HU-04.}\label{sec:hu-04-invest}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.76\textwidth}@{}}
+\caption{Revisión INVEST de HU-04.}
+\label{tab:hu-04-invest}\\
+\toprule
+\textbf{Criterio} & \textbf{Valoración} \\
+\midrule
+\endfirsthead
+
+\multicolumn{2}{@{}l}{\small\textit{Revisión INVEST de HU-04 (continuación)}}\\
+\toprule
+\textbf{Criterio} & \textbf{Valoración} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+Independiente & Se puede desarrollar y probar sin CU-02, que es una extensión opcional. La inclusión de CU-10 forma parte del alcance de la historia y no la convierte en dependiente de otra historia. \\
+\addlinespace
+Negociable & La historia expresa la necesidad de vender, actualizar existencias y emitir el comprobante. El formato del comprobante y la modalidad de intercambio con el sistema contable se acuerdan con el negocio. \\
+\addlinespace
+Valiosa & Representa el proceso comercial central del local: sin la venta no se actualiza el inventario ni se emite el comprobante. \\
+\addlinespace
+Estimable & El flujo principal, las alternativas y las excepciones están delimitados. La principal incertidumbre es la modalidad de integración con EXT-02, que debe aclararse antes de comprometer el esfuerzo. \\
+\addlinespace
+Pequeña & Cumple de forma parcial. Es la historia de mayor tamaño del avance; conviene dividirla en dos incrementos: registro y comprobante, por un lado, y comunicación con el sistema contable, por otro. \\
+\addlinespace
+Comprobable & Los criterios observan la venta registrada, el descuento de existencias, el recálculo por categoría, el bloqueo por existencia insuficiente, el comprobante y el estado pendiente ante la falla del sistema contable. \\
+\end{longtable}
+
+
+\subsubsection{HU-05. Registrar el ingreso de mercadería y mantener las existencias al día}
+\label{sec:hu-05}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
+\caption{Historia de usuario HU-05.}
+\label{tab:hu-05}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endfirsthead
+
+\multicolumn{2}{@{}l}{\small\textit{Historia de usuario HU-05 (continuación)}}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+Identificador & \texttt{HU-05}. \\
+\addlinespace
+Título & Registrar el ingreso de mercadería y mantener las existencias al día. \\
+\addlinespace
+Historia & Como digitador de inventario, quiero registrar el ingreso de la mercadería con los datos de la operación, para que las existencias que consulta el personal de mostrador reflejen lo que hay en la percha. \\
+\addlinespace
+Rol & Digitador de inventario (A-04, SH-05). \\
+\addlinespace
+Acción & Registrar los productos recibidos con su cantidad y los datos de la operación, y consultar la existencia resultante. \\
+\addlinespace
+Beneficio & Mantener coherentes las existencias del sistema y de la percha, y evitar que se ofrezca al cliente un producto que no está disponible. \\
+\addlinespace
+Requisito único relacionado & \texttt{RU-16} (\texttt{RC-020} y \texttt{RC-022}), \texttt{RU-15} (\texttt{RC-017}, \texttt{RC-018}, \texttt{RC-019} y \texttt{RC-038}), \texttt{RU-24} (\texttt{RC-029} y \texttt{RC-031}) y \texttt{RU-23} (\texttt{RC-028}). Fuente de campo: ACTA-ELI-ADM-01. \\
+\addlinespace
+Requisito de origen en FORM-TL-03 & \texttt{AL-6} y \texttt{AL-8}. \\
+\addlinespace
+Caso de uso relacionado & \texttt{CU-07}, registrar ingreso de mercadería y controlar existencias. CU-07 no cuenta con especificación propia; los criterios se derivan de los RU y del modelo. \\
+\end{longtable}
+
+\paragraph{Criterios de aceptación de HU-05.}\label{sec:hu-05-criterios}
+
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.115\textwidth}>{\raggedright\arraybackslash}p{0.265\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\caption{Criterios de aceptación de HU-05.}
+\label{tab:hu-05-criterios}\\
+\toprule
+\textbf{Escenario} & \textbf{Dado} & \textbf{Cuando} & \textbf{Entonces} \\
+\midrule
+\endfirsthead
+
+\multicolumn{4}{@{}l}{\small\textit{Criterios de aceptación de HU-05 (continuación)}}\\
+\toprule
+\textbf{Escenario} & \textbf{Dado} & \textbf{Cuando} & \textbf{Entonces} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+\texttt{CA-05.1} & El producto existe en el catálogo y la mercadería fue recibida. & El digitador de inventario registra el ingreso con el producto, la cantidad y los datos de la operación. & La PVIA incrementa la existencia del producto y conserva el registro del movimiento. \\
+\addlinespace
+\texttt{CA-05.2} & Se registró un ingreso de mercadería. & El personal de mostrador consulta la existencia del producto en CU-01. & La existencia presentada incluye la cantidad ingresada. \\
+\addlinespace
+\texttt{CA-05.3} & El producto recibido no está registrado en el catálogo. & El digitador de inventario intenta registrar su ingreso. & La PVIA no registra el ingreso e indica que el producto debe darse de alta en el catálogo mediante CU-06. \\
+\addlinespace
+\texttt{CA-05.4} & El conteo físico de un producto difiere de la existencia registrada. & El digitador de inventario consulta ese producto. & La PVIA presenta la existencia registrada y los movimientos que la componen para identificar la diferencia. \\
+\addlinespace
+\texttt{CA-05.5} & El usuario no tiene el rol de digitador de inventario ni de administración. & Intenta registrar un ingreso. & La PVIA deniega la operación y no modifica la existencia. \\
+\end{longtable}
+\endgroup
+
+\paragraph{Revisión INVEST de HU-05.}\label{sec:hu-05-invest}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.76\textwidth}@{}}
+\caption{Revisión INVEST de HU-05.}
+\label{tab:hu-05-invest}\\
+\toprule
+\textbf{Criterio} & \textbf{Valoración} \\
+\midrule
+\endfirsthead
+
+\multicolumn{2}{@{}l}{\small\textit{Revisión INVEST de HU-05 (continuación)}}\\
+\toprule
+\textbf{Criterio} & \textbf{Valoración} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+Independiente & Cumple de forma parcial. Necesita productos en el catálogo (CU-06), pero puede probarse con un catálogo de prueba y no depende de las historias de venta. \\
+\addlinespace
+Negociable & La historia fija la necesidad de registrar ingresos y conciliar existencias, no el formato del documento de ingreso ni la forma de conteo. \\
+\addlinespace
+Valiosa & Las existencias confiables sostienen la consulta de disponibilidad y el pedido de productos agotados; RC-029 pide cuadrar la información del sistema con la mercadería que realmente se tiene. \\
+\addlinespace
+Estimable & La incertidumbre principal son las unidades de despacho y los patrones de entrega de RU-15, que no están detallados en los requisitos crudos. \\
+\addlinespace
+Pequeña & Cumple de forma parcial. Puede dividirse en registro de ingreso y conciliación de diferencias (CA-05.4). \\
+\addlinespace
+Comprobable & Los criterios observan el aumento de existencias, el rechazo por producto no catalogado, la presentación de movimientos y la denegación por rol. La diferencia tolerable entre sistema y percha no está definida, por lo que CA-05.4 verifica la presentación de la información y no un porcentaje. \\
+\end{longtable}
+
+
+\subsubsection{Matriz de trazabilidad}
+\label{sec:historias-matriz}
+
+La Tabla~\ref{tab:trazabilidad-historias} relaciona los requisitos únicos con los casos de uso, las historias y los criterios de aceptación.
+
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+\caption{Trazabilidad entre requisitos únicos, casos de uso, historias y criterios.}\label{tab:trazabilidad-historias}\\
+\toprule
+\textbf{RU} & \textbf{Caso de uso} & \textbf{Historia} & \textbf{Criterios}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{RU} & \textbf{Caso de uso} & \textbf{Historia} & \textbf{Criterios}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+RU-01 & CU-01 & HU-01 & CA-01.1\\
+RU-04 & CU-01 & HU-01 & CA-01.2, CA-01.3\\
+RU-13 & CU-01 & HU-01 & CA-01.1, CA-01.4\\
+RU-10 & CU-01 & HU-01 & CA-01.6\\
+RU-09 & CU-02 (extiende CU-04) & HU-02 & CA-02.1 a CA-02.5\\
+RU-22 & CU-02, CU-03 & HU-02, HU-03 & CA-02.3, CA-03.1, CA-03.3\\
+RU-14 & CU-03 & HU-03 & CA-03.1, CA-03.3\\
+RU-08 & CU-03 & HU-03 & CA-03.4, CA-03.5\\
+RU-07 & CU-03 & HU-03 & CA-03.3\\
+RU-26 & CU-03 & HU-03 & CA-03.2\\
+RU-17 & CU-04, CU-10 & HU-04 & CA-04.1, CA-04.2\\
+RU-25 & CU-04 & HU-04 & CA-04.1, CA-04.5\\
+RU-11 & CU-04 & HU-04 & CA-04.6\\
+RU-15 & CU-04, CU-07 & HU-04, HU-05 & CA-04.3, CA-05.2, CA-05.4\\
+RU-16 & CU-07 & HU-05 & CA-05.1, CA-05.3\\
+RU-24 & CU-07 & HU-05 & CA-05.4\\
+RU-23 & CU-07, CU-08, CU-09 & HU-05, MS-01 & CA-05.5, RS-01\\
+\end{longtable}
+\endgroup
+
+\subsection{Escenario de uso indebido}
+\label{subsec:uso-indebido}
+
+Un caso de uso indebido describe lo que el sistema no debe permitir y sirve para derivar requisitos de seguridad a partir de los casos de uso existentes~\cite{sindre2005misuse}. Planteamos un escenario sobre los datos de los clientes, porque los requisitos únicos RU-20, RU-23 y RU-26 exigen conservar el historial de compras, controlar el acceso por rol y proteger los datos personales, y el modelo reserva los reportes por cliente al propietario (CU-09). El escenario describe una amenaza posible. No existe evidencia de que haya ocurrido ni de que el sistema actual o la PVIA tengan controles implementados; los requisitos RS-01 a RS-03 son medidas que la PVIA debe satisfacer.
+
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
+\caption{Escenario de uso indebido MS-01.}\label{tab:ms-01}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Campo} & \textbf{Contenido}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Identificador y nombre & \texttt{MS-01}. Consulta indebida de los reportes de ventas por cliente desde una cuenta sin rol habilitado.\\
+Actor hostil & Persona con acceso a una cuenta sin permiso sobre reportes: un integrante del personal de mostrador que excede su función, una persona que usa la credencial de otro o un perfil que no debe entrar al sistema, como el técnico de campo (RU-23).\\
+Objetivo del atacante & Obtener la razón social, el historial y el volumen de compras de los clientes para aprovecharlos fuera del establecimiento.\\
+Activo comprometido & Datos personales y comerciales de los clientes: razón social y compras diarias, semanales o mensuales (RU-20, RU-26).\\
+Condiciones previas & Existe una cuenta con permiso de mostrador. El historial de compras por cliente está registrado. Según el modelo, CU-08 es accesible para A-05 y A-06, y CU-09 solo para A-06.\\
+Secuencia del abuso & \textbf{1.} El actor inicia sesión con una cuenta de mostrador o con una credencial ajena.\par \textbf{2.} Solicita el reporte de ventas por cliente (CU-09).\par \textbf{3.} Si la PVIA lo deniega, intenta obtener datos equivalentes mediante el reporte de rotación (CU-08).\par \textbf{4.} Repite la consulta con distintos clientes hasta reunir información.\par \textbf{5.} Copia los datos obtenidos fuera de la PVIA.\\
+Comportamiento esperado & La PVIA deniega CU-09 a cualquier rol distinto de A-06 y CU-08 a cualquier rol distinto de A-05 y A-06. No muestra datos de clientes en el mensaje de denegación. Registra cada intento denegado con el usuario, la fecha, la hora y el reporte solicitado.\\
+Impacto potencial & Exposición de datos personales de los clientes, incumplimiento de RU-26, pérdida de confianza del propietario y uso comercial indebido de la cartera de clientes.\\
+Requisitos de seguridad resultantes & \textbf{RS-01.} La PVIA debe permitir CU-09 solo al propietario y CU-08 solo al propietario y a la gerente o administradora, y denegarlos a los demás roles.\par \textbf{RS-02.} La PVIA debe registrar cada intento denegado de acceso a un reporte con el usuario, la fecha, la hora y el reporte solicitado.\par \textbf{RS-03.} La PVIA debe asociar cada operación a un usuario identificado, de modo que no se compartan cuentas entre integrantes del personal.\\
+Requisitos únicos relacionados & \texttt{RU-20}, \texttt{RU-23} y \texttt{RU-26} (requisitos crudos \texttt{RC-025}, \texttt{RC-028}, \texttt{RC-032} y \texttt{RC-040}).\\
+Casos de uso relacionados & \texttt{CU-08}, \texttt{CU-09} y, por el control de acceso, \texttt{CU-07} (criterio \texttt{CA-05.5} de HU-05).\\
+Fuente & ACTA-ELI-ADM-01 (acceso por función, historial y reportes) y BRAIN-12 (protección de datos de clientes); asociación de CU-09 solo con el propietario en el modelo de FORM-TL-03. Método: casos de uso indebido~\cite{sindre2005misuse}.\\
+\end{longtable}
+\endgroup
+
+RS-01 hace operativo el RU-23 sobre los reportes, RS-02 permite detectar intentos que RS-01 deniega y RS-03 sustenta la trazabilidad de RS-02. RS-03 es una propuesta del equipo que no aparece en los requisitos crudos; la sometemos a validación con el propietario.
+
+\subsection{Uso de inteligencia artificial}
+\label{subsec:ia-paso5}
+
+Utilizamos una herramienta de inteligencia artificial como apoyo en esta sección: para elaborar borradores, generar y organizar ideas, recibir orientaciones técnicas, estructurar los contenidos, mejorar la redacción y corregir la ortografía y la gramática. También la usamos para revisar la coherencia entre los requisitos únicos, los casos de uso y las historias, para elaborar y revisar los criterios de aceptación y para organizar la presentación de los entregables. Los datos bibliográficos de las tres fuentes citadas se tomaron de los registros en línea de cada obra. El modelo de casos de uso, las especificaciones y las historias HU-03 y HU-04 proceden de FORM-TL-03. Las decisiones sobre los requisitos, los criterios y el escenario de uso indebido, y la responsabilidad por el contenido presentado, corresponden al equipo.
