@@ -1,0 +1,139 @@
+\subsection{CU-01. Buscar producto}
+\label{sec:cu-01}
+
+\begingroup
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
+\caption{Especificación del caso de uso CU-01: buscar producto.}
+\label{tab:cu-01}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endfirsthead
+
+\multicolumn{2}{@{}l}{\small\textit{Especificación de CU-01 (continuación)}}\\
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{2}{r@{}}{\small\textit{Continúa en la página siguiente}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+Identificador & \texttt{CU-01}. \\
+\addlinespace
+Nombre & Buscar producto. \\
+\addlinespace
+Actor principal & Cajera-vendedora con experiencia (A-02) o vendedor nuevo (A-03). Ambos heredan la participación de mostrador de A-01, por lo que en los pasos se les denomina personal de mostrador. \\
+\addlinespace
+Actores secundarios & Ninguno en el flujo principal. El servicio de inferencia de IA (A-07) participa únicamente cuando se activa la extensión CU-03 en el punto PE-01. \\
+\addlinespace
+Objetivo & Localizar el producto que el cliente solicita, sea por código, por nombre técnico o por el nombre coloquial con que lo pide, y conocer sus características técnicas y su existencia para asesorar al cliente. \\
+\addlinespace
+Requisito de origen & \texttt{AL-2}, \texttt{OBN-03} y \texttt{RE-05}. Los datos consultados provienen del catálogo y del registro de existencias (\texttt{AL-1}, \texttt{AL-6}). La extensión PE-01 se sustenta en \texttt{AL-5}, \texttt{RE-02} y \texttt{EXT-01}. \\
+\addlinespace
+Precondiciones & El personal de mostrador mantiene una sesión autenticada con permiso de mostrador (\texttt{AL-8}). El catálogo contiene productos activos con su código, marca, sección de percha, atributos técnicos y sinónimos locales (\texttt{AL-1}). El registro de existencias se encuentra disponible para consulta (\texttt{AL-6}). \\
+\addlinespace
+Disparador & Un cliente solicita un material en el mostrador y el personal de mostrador inicia la búsqueda del producto. \\
+\addlinespace
+Flujo principal & 
+\textbf{1.} El personal de mostrador indica el código, el nombre técnico o el nombre coloquial del producto que el cliente solicita \textit{(AL-2, OBN-03)}.\par
+\textbf{2.} La PVIA compara el criterio con el código, el nombre técnico y los sinónimos locales registrados en el catálogo \textit{(AL-1, AL-2)}.\par
+\textbf{3.} La PVIA presenta todos los productos coincidentes con su código, marca, sección de percha, características técnicas y existencia \textit{(AL-1, AL-2, AL-6)}.\par
+\textbf{4.} El personal de mostrador contrasta las coincidencias con la necesidad del cliente \textit{(AL-2)}.\par
+\textbf{5.} El personal de mostrador identifica el producto que corresponde a lo solicitado \textit{(AL-2)}.\par
+\textbf{6.} El personal de mostrador comunica al cliente las características y la disponibilidad del producto identificado \textit{(AL-1, AL-6)}. En este paso se evalúa el punto de extensión PE-01.\par
+\textbf{7.} El personal de mostrador concluye la búsqueda con el producto identificado \textit{(AL-2)}. \\
+\addlinespace
+Flujos alternativos & 
+\textbf{A1. Consulta de equivalencias ante un artículo agotado (extensión PE-01).}
+\textit{Paso de desviación:} 6.
+\textit{Condición:} el producto identificado no registra existencia disponible y el personal de mostrador solicita opciones al cliente.
+\textit{Acciones:} la PVIA ejecuta el caso de uso de extensión CU-03, en el que participa el servicio de inferencia de IA. Las alternativas son informativas y la decisión corresponde al personal de mostrador.
+\textit{Retorno:} el flujo continúa en el paso 7 con la atención resuelta. La búsqueda puede concluir sin esta consulta.
+
+\medskip
+\textbf{A2. Una sola coincidencia.}
+\textit{Paso de desviación:} 3.
+\textit{Condición:} el criterio corresponde a un único producto, como ocurre normalmente cuando se busca por código.
+\textit{Acciones:} la PVIA presenta la única coincidencia y el personal de mostrador comprueba que corresponde a lo solicitado.
+\textit{Retorno:} el flujo continúa en el paso 5.
+
+\medskip
+\textbf{A3. Término local ambiguo.}
+\textit{Paso de desviación:} 4.
+\textit{Condición:} el nombre coloquial corresponde a productos de distinto tipo. Por ejemplo, «automático» puede referirse a un presostato, a un contactor o a un relé.
+\textit{Acciones:} el personal de mostrador pregunta al cliente para qué necesita el material y descarta las coincidencias que no corresponden. La PVIA mantiene a su disposición todas las coincidencias y no elige por él.
+\textit{Retorno:} el flujo continúa en el paso 5.
+
+\medskip
+\textbf{A4. Ninguna coincidencia corresponde a lo solicitado.}
+\textit{Paso de desviación:} 4.
+\textit{Condición:} el personal de mostrador advierte que ninguno de los productos presentados es el que el cliente pide.
+\textit{Acciones:} el personal de mostrador indica un criterio distinto, como otro nombre coloquial, el nombre técnico o el código.
+\textit{Retorno:} el flujo vuelve al paso 2.
+
+\medskip
+\textbf{A5. Atributos técnicos incompletos.}
+\textit{Paso de desviación:} 6.
+\textit{Condición:} el producto identificado no tiene registrados todos los atributos técnicos que el cliente necesita conocer.
+\textit{Acciones:} la PVIA mantiene los datos registrados y el personal de mostrador completa la información con los catálogos impresos de las marcas, fuera de la PVIA.
+\textit{Retorno:} el flujo continúa en el paso 7.
+
+\medskip
+\textbf{A6. La existencia registrada no coincide con la percha.}
+\textit{Paso de desviación:} 6.
+\textit{Condición:} el personal de mostrador observa que la existencia indicada por la PVIA difiere de la existencia física del producto.
+\textit{Acciones:} el personal de mostrador verifica el producto en la percha e informa al cliente la disponibilidad real. La corrección del registro de existencias no forma parte de CU-01.
+\textit{Retorno:} el flujo continúa en el paso 7. \\
+\addlinespace
+Flujos de excepción & 
+\textbf{E1. Sin coincidencias.}
+\textit{Paso donde se produce:} 3.
+\textit{Condición:} el criterio no coincide con ningún código, nombre técnico ni sinónimo local registrado.
+\textit{Resultado:} la PVIA informa que no encontró productos para ese criterio. El personal de mostrador indica otro criterio y el flujo retorna al paso 1, o concluye la búsqueda sin producto identificado.
+
+\medskip
+\textbf{E2. Catálogo no disponible.}
+\textit{Paso donde se produce:} 2.
+\textit{Condición:} la PVIA no logra consultar el catálogo.
+\textit{Resultado:} la PVIA informa que no puede realizar la búsqueda. El personal de mostrador atiende al cliente con los catálogos impresos de las marcas, fuera de la PVIA. No se identifica ningún producto en la PVIA.
+
+\medskip
+\textbf{E3. Registro de existencias no disponible.}
+\textit{Paso donde se produce:} 3.
+\textit{Condición:} la PVIA no logra consultar las existencias de los productos coincidentes.
+\textit{Resultado:} la PVIA presenta las coincidencias sin indicar la existencia e informa que no pudo consultarla. El personal de mostrador verifica la existencia en la percha y el flujo continúa en el paso 4. Como la PVIA no confirma el agotamiento, no se activa PE-01.
+
+\medskip
+\textbf{E4. El cliente desiste de la consulta.}
+\textit{Paso donde se produce:} 1 a 6.
+\textit{Condición:} el cliente decide no continuar con la compra del material.
+\textit{Resultado:} el personal de mostrador da por terminada la búsqueda. No se identifica ningún producto y no se modifica ningún dato de la PVIA. \\
+\addlinespace
+Postcondiciones & 
+\textbf{Éxito:} el personal de mostrador dispone del producto identificado con sus características técnicas y su existencia, y el cliente recibe la información para decidir. El catálogo y el registro de existencias permanecen sin cambios. Si se ejecutó PE-01, el control regresa a CU-01 con la consulta de equivalencias atendida.
+
+\medskip
+\textbf{Excepción:} no se identifica ningún producto en la PVIA, o se identifica con la existencia verificada fuera del sistema (E3). El catálogo y el registro de existencias permanecen sin cambios. \\
+\addlinespace
+Reglas de negocio & 
+\textbf{RN-01.} El producto puede buscarse por código, por nombre técnico o por nombre coloquial \textit{(AL-2, OBN-03)}.
+
+\textbf{RN-02.} Cuando un término local corresponde a varios productos, la PVIA muestra todas las opciones con sus características y no elige por el personal de mostrador \textit{(AL-2, RE-02)}.
+
+\textbf{RN-03.} Los sinónimos locales se toman del catálogo; la búsqueda no reconoce términos que no estén registrados \textit{(AL-1, OBN-03)}.
+
+\textbf{RN-04.} La búsqueda debe responder de forma inmediata durante la atención. El umbral en segundos se fijará con la observación en sitio \textit{(RE-05)}.
+
+\textbf{RN-05.} CU-01 es de consulta: no modifica el catálogo ni las existencias \textit{(AL-1, AL-6)}.
+
+\textbf{RN-06.} PE-01 se activa solo cuando el producto identificado está agotado y el personal de mostrador solicita opciones; en cualquier otro caso la búsqueda concluye sin la extensión \textit{(AL-5)}.
+
+\textbf{RN-07.} Solo el personal autenticado con permiso de mostrador puede realizar la búsqueda \textit{(AL-8)}.
+\end{longtable}
+\endgroup
