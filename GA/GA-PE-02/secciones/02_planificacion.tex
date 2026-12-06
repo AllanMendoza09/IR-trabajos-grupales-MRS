@@ -1,142 +1,72 @@
 \section{Planificación de la elicitación}
 \label{sec:planificacion}
-
-La planificación de la elicitación organiza las actividades con las que el equipo obtendrá la información necesaria para especificar la plataforma de ventas con módulo de recomendación basado en inteligencia artificial para locales de materiales eléctricos de Quevedo. Esta planificación no sustituye la ejecución: define qué técnicas se utilizarán, por qué se eligieron, a quiénes se dirigirán y cómo se resguardará la información. El cuestionario que se presenta en esta entrega no se ha aplicado; queda preparado para la aplicación virtual prevista para el viernes 4 de diciembre de 2026.
+Planificamos las actividades de elicitación de la plataforma de ventas con módulo de recomendación basado en inteligencia artificial para locales eléctricos de Quevedo (PVIA). La planificación establece las técnicas, los objetivos, las personas a consultar y las medidas de resguardo de información. Distinguimos la planificación original de los resultados efectivamente obtenidos, que presentamos en la Sección~\ref{sec:ejecucion}.
 
 \subsection{Objetivos de la elicitación}
 \label{sec:planificacion-objetivos}
-
-La actividad persigue cinco objetivos verificables:
-
 \begin{enumerate}
-\item Comprender el proceso actual de venta y asesoría en un local de materiales eléctricos, desde la llegada del cliente hasta la entrega del comprobante.
-\item Identificar las necesidades de información que el vendedor utiliza para recomendar productos compatibles, complementos y alternativas cuando no hay existencias.
-\item Establecer las restricciones operativas, técnicas y de protección de datos que condicionan el uso de una plataforma digital en el mostrador.
-\item Conocer las expectativas y prioridades de los cajeros, los clientes y el administrador respecto de las recomendaciones asistidas por inteligencia artificial.
-\item Validar el vocabulario local del dominio eléctrico y los criterios que permiten distinguir una recomendación útil de una sugerencia riesgosa.
+\item Comprender el proceso actual de venta y asesoría, desde la llegada del cliente hasta la entrega del comprobante.
+\item Identificar las necesidades de información para recomendar productos compatibles, complementos y alternativas ante el agotamiento.
+\item Establecer las restricciones operativas, técnicas y de protección de datos del mostrador.
+\item Conocer las expectativas de cajeros, clientes y administración sobre las recomendaciones asistidas por IA.
+\item Identificar el vocabulario local y los criterios para distinguir una recomendación útil de una sugerencia riesgosa.
 \end{enumerate}
-
-Estos objetivos orientan la selección de las técnicas y la redacción de las preguntas. Cada instrumento debe aportar información que permita responder al menos uno de ellos; de lo contrario, la pregunta no se incluye.
-
 \subsection{Criterios de selección de las técnicas}
 \label{sec:planificacion-criterios-tecnicas}
-
-La selección se apoya en tres criterios teóricos. El primero es el tipo de conocimiento que se busca. Pohl \cite{pohl2025} distingue entre requisitos conscientes, que la persona puede expresar cuando se le pregunta; inconscientes, que forman parte de su rutina y no menciona porque los considera obvios; y subconscientes, que solo aparecen cuando se le presentan alternativas. El segundo es la disponibilidad de las partes interesadas: en un local pequeño, los cajeros atienden al público y el administrador cumple varias funciones, por lo que las sesiones deben ser breves y coordinadas con anticipación. El tercero es la fase del proyecto: la elicitación inicial requiere comprender el contexto y las necesidades antes de especificar funciones o evaluar prototipos \cite{iso29148_2018}.
-
-Con esos criterios, se seleccionan dos técnicas principales y una de apoyo. La entrevista semiestructurada permite obtener conocimiento cualitativo de las personas que conocen el trabajo; el cuestionario permite ampliar la cobertura a varios usuarios potenciales y obtener datos comparables; el brainstorming permite generar alternativas y riesgos en una sesión corta. La combinación responde a la necesidad de triangular la información: lo que se declara en la entrevista se contrasta con lo que se responde en el cuestionario y con lo que el equipo identifica en la sesión de ideas.
+Seleccionamos las técnicas según la naturaleza del conocimiento, la disponibilidad de los participantes y la etapa del proyecto. La propuesta de Pohl~\cite{pohl2025} orienta la búsqueda de necesidades explícitas y de conocimiento que forma parte de las rutinas. La norma de requisitos~\cite{iso29148_2018} permite enmarcar esa información en el contexto del sistema. Elegimos entrevistas semiestructuradas para recuperar conocimiento del mostrador, cuestionarios para comparar percepciones por rol y brainstorming como técnica de apoyo para generar y organizar alternativas. Contrastamos las tres fuentes sin atribuirles el mismo alcance probatorio.
 
 \subsection{Entrevista semiestructurada}
 \label{sec:planificacion-entrevista}
-
-La entrevista semiestructurada se selecciona porque el conocimiento del mostrador combina experiencia, vocabulario local y decisiones que no siempre están documentadas. Una guía totalmente cerrada limitaría la exploración de esos matices; una conversación sin guía correría el riesgo de dispersarse y de dejar temas sin cubrir. La guía de entrevista de esta práctica parte de la experiencia de la sesión \texttt{ACTA-ELI-CAJ-01}, realizada el 19 de noviembre de 2026 con personal del local, y se reorganiza en cinco bloques: contexto actual, necesidades, restricciones, expectativas y prioridades.
-
-La sesión de entrevista se dirige a los dos cajeros y al administrador del local, que son quienes participan directamente en la atención, el registro de ventas, el inventario y la toma de decisiones. La guía contiene preguntas abiertas y repreguntas de sondeo para que el entrevistado describa situaciones concretas, explique criterios y no se limite a responder sí o no. El equipo evita sugerir la respuesta, no propone funciones antes de comprender el problema y registra los términos locales tal como los usa el participante.
-
-Entre las limitaciones de la entrevista están el tiempo disponible, la posible brevedad de las respuestas y el sesgo del entrevistador. Para reducirlas, se prepara una guía con preguntas ordenadas, se solicita un ejemplo reciente cuando la respuesta es general y se complementa la información con el cuestionario y el brainstorming. La entrevista no se presenta como única fuente de requisitos.
+Utilizamos las tres entrevistas previas del PFC con una cajera experimentada, un vendedor nuevo y el propietario. La guía se organiza en cinco bloques: contexto, necesidades, restricciones, expectativas y prioridades. Las preguntas abiertas y repreguntas permiten examinar el proceso de venta, la búsqueda, las decisiones técnicas, las excepciones y la confianza en las sugerencias del sistema. La entrevista ACTA-ELI-CAJ-01 del 19 de noviembre de 2026 fue un antecedente para adaptar el instrumento. Conservamos los resúmenes en el Anexo~\ref{anx:actas}, sin registrar las entrevistas como nuevas sesiones de GA-PE-02. Consideramos las limitaciones de la disponibilidad, el sesgo de interpretación y las respuestas incompletas; evitamos completar con supuestos las preguntas que los participantes no respondieron.
 
 \subsection{Cuestionario}
 \label{sec:planificacion-cuestionario}
-
-El cuestionario se selecciona porque permite llegar a varios usuarios potenciales con un instrumento común y obtener información comparable sobre frecuencias, percepciones y prioridades. En esta práctica se dirige a dos cajeros, cuatro clientes y el administrador del local, es decir, siete usuarios potenciales. El instrumento combina preguntas de perfil, escalas Likert y preguntas abiertas; se aplicará en formato digital mediante un formulario anónimo y no registrará nombres, cédulas, teléfonos ni otros datos personales.
-
-La aplicación del cuestionario está prevista para el viernes 4 de diciembre de 2026, en modalidad virtual mediante un formulario de Google Forms. Hasta el momento de esta entrega no se ha aplicado, por lo que no se presentan respuestas ni resultados. El equipo preparará el enlace, verificará que las respuestas se almacenen de forma anónima y pondrá el consentimiento informado a disposición de las personas antes de que respondan. La duración estimada es de 10 a 12 minutos.
-
-El cuestionario tiene limitaciones: no permite aclarar una duda en el momento, depende de la calidad de la redacción y puede recibir respuestas incompletas. Para mitigarlas, las preguntas se redactan de forma neutral, la escala Likert se define antes de comenzar y las preguntas abiertas se limitan a los aspectos que requieren explicación. El equipo probará el formulario antes de compartirlo y revisará que la secuencia sea lógica.
+Previmos siete participantes: dos cajeros, cuatro clientes y un administrador, con aplicación virtual el 4 de diciembre de 2026. Adaptamos los instrumentos por rol en Google Forms: consentimiento obligatorio al inicio, identificación mediante código y doce preguntas de investigación, ocho afirmaciones Likert y cuatro preguntas abiertas. La planificación inicial estimaba entre 10 y 12 minutos; la versión publicada de los formularios indicaba de 5 a 7 minutos. Definimos la escala de 1 a 5 y permitimos omitir las respuestas de investigación. Los códigos finales son CJ01, CJ02, AD01 y CL01 a CL04. Los tres instrumentos se reproducen en el Anexo~\ref{anx:cuestionario}. La duración estimada no equivale a una medición individual de respuesta. Para reducir el riesgo de respuestas ambiguas revisamos los enunciados, su secuencia y las opciones de escala.
 
 \subsection{Brainstorming como técnica de apoyo}
 \label{sec:planificacion-brainstorming}
-
-El brainstorming se selecciona como técnica de apoyo porque permite generar alternativas y detectar riesgos en una sesión corta, sin la estructura de una entrevista individual. En esta práctica se utiliza como espacio interno del equipo MRS para identificar escenarios de recomendación, posibles confusiones entre productos, criterios de compatibilidad y funciones que deberían priorizarse en la primera versión. Las ideas se apoyan en la información disponible de la entrevista y en el conocimiento del dominio del equipo; no se presentan como hallazgos obtenidos de los usuarios.
-
-La sesión se planifica para la mañana del viernes 4 de diciembre de 2026, con una duración de 30 minutos. Participan únicamente los tres integrantes del equipo MRS. Uno de ellos facilita la actividad, otro registra las ideas y todos aportan propuestas. No se invita a los cajeros, a los clientes ni al administrador. Si un integrante no puede asistir, se registra esa ausencia y no se le atribuyen aportes.
-
-La dinámica se organiza en cuatro momentos: presentación del objetivo y de las reglas (5 minutos), generación individual y grupal de ideas (10 minutos), agrupación y discusión de las propuestas (10 minutos) y priorización con criterios explícitos (5 minutos). Las reglas son: no criticar las ideas durante la generación, buscar cantidad antes que perfección, construir sobre las ideas de otras personas y registrar todas las propuestas, incluso las que luego se descarten. El producto de la sesión es una hoja de registro con ideas, riesgos, acuerdos y prioridades, que se contrastará con la entrevista y con los resultados del cuestionario.
+Planificamos una sesión interna de 30 minutos para los tres integrantes del equipo MRS. Su objetivo fue explorar alternativas de asesoría, identificar riesgos y organizar las funciones candidatas. Elaboramos un banco inicial con propuestas orientadoras de IA y el contexto del PFC; durante la reunión revisamos y modificamos las ideas, las agrupamos y validamos internamente. Establecimos como reglas separar la generación de ideas de la evaluación, permitir la participación de los integrantes y conservar las propuestas para su contraste posterior. No invitamos a los cajeros, al administrador ni a los clientes a esta sesión interna. La planificación original contemplaba la mañana del 4 de diciembre; la ejecución efectiva se registró de 20:50 a 21:20. No atribuimos a la sesión una secuencia cronológica individual no documentada.
 
 \subsection{Criterios de selección de participantes}
 \label{sec:planificacion-participantes}
-
-La selección de participantes busca cubrir los roles que intervienen en la venta y en la decisión de compra, no reunir el mayor número posible de personas. Se aplican los siguientes criterios:
-
-\begin{enumerate}
-\item \textbf{Vínculo directo con el local.} La persona trabaja en la atención al cliente, el registro de ventas, el inventario o la administración, o compra materiales eléctricos con regularidad.
-\item \textbf{Conocimiento del proceso actual.} Puede describir cómo se busca un producto, cómo se consulta el precio y la existencia, cómo se decide una recomendación y qué ocurre cuando falta un artículo.
-\item \textbf{Experiencia relevante.} Los cajeros aportan la práctica del mostrador; el administrador, la visión de inventario, permisos y reglas del negocio; los clientes, la experiencia de compra y el lenguaje con el que piden los productos.
-\item \textbf{Disponibilidad.} Puede dedicar entre 10 y 12 minutos al cuestionario virtual durante la jornada coordinada con el local.
-\item \textbf{Diversidad de perfiles.} Se procura que participen personas con distinta experiencia, tipo de cliente y nivel de decisión, para no construir el sistema desde una sola perspectiva.
-\item \textbf{Capacidad de aportar información verificable.} Sus respuestas se refieren a situaciones concretas del local o a su experiencia de compra, no a opiniones generales sobre la tecnología.
-\item \textbf{Consentimiento informado.} La persona acepta participar de forma voluntaria y autoriza el uso anónimo de la información. No se registran nombres ni datos personales en el repositorio.
-\end{enumerate}
-
-La composición prevista es la siguiente: dos cajeros, cuatro clientes y el administrador para el cuestionario. El brainstorming se realiza únicamente con los tres integrantes del equipo MRS, que actúan como facilitador, responsable del registro y participantes de la sesión. Si una persona invitada al cuestionario no puede participar, se documenta la ausencia y no se inventan sus respuestas.
+Elegimos los perfiles por su vínculo con la venta, el inventario o la compra de materiales, por su experiencia en los procesos que estudia el PVIA, por la diversidad de intereses y por su disponibilidad para responder voluntariamente. Los cajeros conocen las operaciones del mostrador; el administrador aporta la perspectiva de gestión; los clientes aportan la experiencia de compra. El propietario y el personal de mostrador del PFC aportaron antecedentes mediante las entrevistas. No identificamos a las personas de los cuestionarios con quienes participaron en las entrevistas. El consentimiento precede a la participación y no incorporamos datos personales innecesarios al repositorio.
 
 \subsection{Relación entre objetivos, técnicas e instrumentos}
 \label{sec:planificacion-relacion}
-
-La tabla siguiente relaciona cada objetivo con la técnica que lo aborda, el instrumento que se utiliza y el producto que se espera obtener. Esta relación permite comprobar que las preguntas no son un listado aislado, sino un conjunto orientado a un propósito.
-
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}@{}}
-\caption{Relación entre los objetivos de elicitación, las técnicas y los instrumentos.}
-\label{tab:planificacion-relacion}\\
-\toprule
-\textbf{Objetivo} & \textbf{Técnica} & \textbf{Instrumento} & \textbf{Producto esperado} \\
-\midrule
-\endfirsthead
-\toprule
-\textbf{Objetivo} & \textbf{Técnica} & \textbf{Instrumento} & \textbf{Producto esperado} \\
-\midrule
-\endhead
-\bottomrule
-\endlastfoot
-OBN-01 & Entrevista & Guía de entrevista, bloque de contexto & Descripción del proceso actual y de los roles. \\
-\addlinespace
-OBN-02 & Entrevista y cuestionario & Guía de entrevista y cuestionario & Necesidades de información para recomendar productos. \\
-\addlinespace
-OBN-03 & Entrevista y cuestionario & Guía de entrevista y cuestionario & Restricciones operativas, técnicas y de datos. \\
-\addlinespace
-OBN-04 & Cuestionario y brainstorming & Cuestionario y hoja de registro & Expectativas y prioridades de los usuarios; alternativas y riesgos del equipo. \\
-\addlinespace
-OBN-05 & Entrevista y cuestionario & Guía de entrevista y cuestionario & Glosario de términos locales y criterios de compatibilidad. \\
+\begin{longtable}{@{}p{0.12\linewidth}p{0.22\linewidth}p{0.27\linewidth}p{0.30\linewidth}@{}}
+\caption{Relación entre los objetivos, las técnicas y los productos de la elicitación.}\label{tab:planificacion-relacion}\\
+\toprule Objetivo & Técnica & Instrumento & Producto \\
+\midrule\endfirsthead
+\toprule Objetivo & Técnica & Instrumento & Producto \\
+\midrule\endhead
+\bottomrule\endfoot
+OBN-01 & Entrevista & Guía: contexto actual & Descripción del proceso y los roles. \\
+OBN-02 & Entrevista y cuestionario & Guía y cuestionario por rol & Necesidades de información para asesorar. \\
+OBN-03 & Entrevista y cuestionario & Guía y cuestionario por rol & Restricciones operativas y de datos. \\
+OBN-04 & Cuestionario y brainstorming & Formularios y registro BRAIN-01 & Percepciones y propuestas internas. \\
+OBN-05 & Entrevista y cuestionario & Guía y cuestionario por rol & Términos locales y criterios de compatibilidad. \\
 \end{longtable}
 
 \subsection{Organización de la jornada}
 \label{sec:planificacion-jornada}
-
-La preparación y la aplicación se concentran en el viernes 4 de diciembre de 2026. La tabla siguiente presenta la secuencia prevista; los horarios son una referencia de trabajo y pueden ajustarse según la disponibilidad de los participantes y del equipo.
-
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}@{}}
-\caption{Secuencia prevista para la preparación y aplicación de los instrumentos.}
-\label{tab:planificacion-jornada}\\
-\toprule
-\textbf{Momento} & \textbf{Actividad} & \textbf{Producto o comprobación} \\
-\midrule
-\endfirsthead
-\toprule
-\textbf{Momento} & \textbf{Actividad} & \textbf{Producto o comprobación} \\
-\midrule
-\endhead
-\bottomrule
-\endlastfoot
-Jueves 3, tarde & Revisión final del cuestionario, configuración del formulario de Google Forms, prueba del enlace y preparación del consentimiento. & Enlace anónimo verificado y texto de consentimiento listo. \\
-\addlinespace
-Viernes 4, 08:00--08:15 & Difusión del enlace y del consentimiento por los canales coordinados con los participantes. & Participantes informados y formulario disponible. \\
-\addlinespace
-Viernes 4, 08:15--10:00 & Aplicación virtual del cuestionario. & Respuestas anónimas registradas en Google Forms. \\
-\addlinespace
-Viernes 4, 10:00--10:30 & Brainstorming de 30 minutos con los tres integrantes del equipo MRS. & Hoja de registro con ideas, riesgos y prioridades. \\
-\addlinespace
-Viernes 4, 10:30--11:00 & Consolidación, verificación de registros y cierre. & Registros anonimizados y acuerdos documentados. \\
-\addlinespace
-Sábado 5 & Integración de resultados en el informe grupal. & Sección de planificación e instrumentos revisada. \\
+Conservamos la secuencia de trabajo prevista como planificación, no como registro de horas efectivas de aplicación. La preparación y comprobación de los formularios precedieron a su distribución. La sesión de ideas cambió de horario con respecto a la previsión matutina.
+\begin{longtable}{@{}p{0.24\linewidth}p{0.33\linewidth}p{0.34\linewidth}@{}}
+\caption{Planificación y resultado de las actividades.}\label{tab:planificacion-jornada}\\
+\toprule Momento previsto & Actividad & Resultado documentado \\
+\midrule\endfirsthead
+\toprule Momento previsto & Actividad & Resultado documentado \\
+\midrule\endhead
+\bottomrule\endfoot
+3 de diciembre & Preparar instrumentos y consentimiento & Tres formularios por rol preparados y verificados antes de su distribución. \\
+4 de diciembre, mañana & Aplicar el cuestionario virtual & Siete respuestas del 4 de diciembre; sin incidencias en la aplicación. \\
+4 de diciembre, 10:00--10:30 & Brainstorming interno & Sesión efectuada de 20:50 a 21:20 (30 min). \\
+4--5 de diciembre & Consolidación e integración & Catálogos RC y RU, análisis y modelos. \\
 \end{longtable}
 
 \subsection{Resguardo y tratamiento de la información}
 \label{sec:planificacion-resguardo}
+Empleamos códigos para los participantes y excluimos nombres, correos, teléfonos, firmas, audios y otros identificadores de las copias públicas. Las evidencias originales se mantienen fuera del repositorio. Separamos el consentimiento, las respuestas de origen y los resultados derivados. Informamos a los participantes sobre el propósito académico, la voluntariedad y el tratamiento de las respuestas. Registramos la integridad de los archivos mediante las huellas disponibles en el manifiesto; la existencia de una huella no sustituye la comprobación del consentimiento.
 
-La información se tratará de forma anónima. En el repositorio no se incorporarán nombres, cédulas, firmas, teléfonos, correos, grabaciones ni transcripciones literales que permitan identificar a una persona. Los participantes se identificarán con códigos de rol, por ejemplo \texttt{CAJ-01}, \texttt{CLI-01} o \texttt{ADM-01}, y los resultados se presentarán de forma agregada. Los registros de consentimiento y cualquier material identificable se conservarán fuera del repositorio, en el espacio restringido del equipo, y no se publicarán.
-
-Antes de aplicar un instrumento se explicará el propósito de la actividad, el carácter voluntario de la participación y el derecho a retirarse. Si una persona decide no participar o retirarse, no se registrará su información y no se le pedirá explicación. Las respuestas abiertas se revisarán para eliminar cualquier dato personal antes de incorporarlas al informe.
-
-\subsection{Declaración de uso de inteligencia artificial}
+\subsection{Apoyo de inteligencia artificial}
 \label{sec:planificacion-ia}
-
-En la elaboración de esta parte utilicé una herramienta de inteligencia artificial como apoyo para organizar ideas, mejorar la redacción, revisar la estructura de los instrumentos y resolver aspectos de formato en LaTeX. La herramienta no sustituyó la revisión del contenido: la selección de las técnicas, la adaptación de las preguntas al contexto del PFC y la decisión sobre qué información incluir corresponden a mi trabajo como estudiante responsable. Asumo la responsabilidad de verificar las referencias, de comprobar que las preguntas sean claras y de explicar el contenido ante el docente. La inteligencia artificial no se presenta como autora del documento ni como fuente de los datos del trabajo de campo.
+Utilizamos IA como apoyo para organizar la planificación y revisar los instrumentos y el formato LaTeX. Describimos su alcance, las responsabilidades y las limitaciones en el Anexo~\ref{anx:uso-ia}.

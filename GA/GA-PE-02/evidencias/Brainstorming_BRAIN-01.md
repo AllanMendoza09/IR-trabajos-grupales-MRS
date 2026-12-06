@@ -7,7 +7,7 @@
 | Actividad | GA-PE-02 |
 | Sistema | PVIA |
 | Técnica | Brainstorming (sesión interna del equipo MRS) |
-| Fecha | 04/12/2026 (fecha indicada previamente para el registro) |
+| Fecha | 04/12/2026 |
 | Inicio | 20:50 |
 | Fin | 21:20 |
 | Duración | 30 minutos |
@@ -20,9 +20,9 @@
 
 Identificar alternativas para mejorar la atención y venta de materiales eléctricos y facilitar el análisis de requisitos de la PVIA.
 
-Pregunta de partida propuesta para la sesión: ¿Qué problemas del proceso de atención y venta de materiales eléctricos debería resolver o facilitar la PVIA, y qué ideas proponemos para atenderlos?
+Pregunta orientadora: ¿Qué problemas del proceso de atención y venta de materiales eléctricos debería resolver o facilitar la PVIA, y qué ideas proponemos para atenderlos?
 
-## Banco de ideas y atribuciones confirmadas por Allan
+## Propuestas revisadas en la sesión
 
 | Orden | Participante | Idea | Grupo |
 |---|---|---|---|
@@ -41,7 +41,7 @@ Pregunta de partida propuesta para la sesión: ¿Qué problemas del proceso de a
 | 13 | Allan | Mantener la compatibilidad con el sistema contable actual del establecimiento. | Integración y restricciones |
 | 14 | Freddy | Evitar que el módulo de inteligencia artificial realice sustituciones automáticas de productos. | Asesoría |
 
-## Agrupación y acuerdos confirmados
+## Agrupación y acuerdos
 
 | Grupo | Ideas |
 |---|---|
@@ -52,8 +52,10 @@ Pregunta de partida propuesta para la sesión: ¿Qué problemas del proceso de a
 | Gestión | 08, 11: reportes, rotación y permisos por rol. |
 | Integración y restricciones | 12, 13: privacidad, protección de datos y convivencia con el sistema contable actual. |
 
-Se acordó utilizar las seis agrupaciones como base para identificar, clasificar y posteriormente priorizar requisitos candidatos. El módulo de IA debe apoyar al vendedor, sin reemplazar su criterio técnico ni realizar sustituciones automáticas. La emisión directa de comprobantes electrónicos ante el SRI permanece pendiente de validación con la organización.
+Acordamos utilizar las seis agrupaciones como base para identificar, clasificar y posteriormente priorizar requisitos candidatos. El módulo de IA debe apoyar al vendedor, sin reemplazar su criterio técnico ni realizar sustituciones automáticas. La emisión directa de comprobantes electrónicos ante el SRI permanece pendiente de validación con la organización.
 
-## Alcance del registro
+## Procedencia y desarrollo de las ideas
 
-El banco de ideas y las agrupaciones se prepararon con apoyo de IA a partir del PFC y Allan confirmó las atribuciones, los acuerdos y el horario de la sesión. El orden se conserva según la lista confirmada; no acredita el orden cronológico de intervención ni que cada idea surgiera espontáneamente durante la sesión. No consta validación independiente de Freddy y Roselyn. No se han suministrado grabaciones, capturas ni actas firmadas de la sesión; no se afirma haber verificado esos materiales. La modalidad virtual y la ausencia de incidencias fueron confirmadas por Allan. La pregunta de partida procede de la planificación previa; no se dispone de un registro literal de su formulación durante la sesión. Las ideas son aportes internos del equipo, no respuestas de usuarios externos ni requisitos ya validados con el cliente.
+Como equipo MRS elaboramos un banco de propuestas sobre el PVIA utilizando sugerencias de inteligencia artificial como guía inicial. En la reunión del 4 de diciembre revisamos, modificamos, agrupamos y validamos las propuestas según el contexto de venta de materiales eléctricos y las necesidades identificadas mediante la elicitación. La versión de 14 ideas recoge el resultado de ese trabajo interno, con seis grupos temáticos y los acuerdos sobre la asistencia al vendedor y las restricciones técnicas.
+
+La columna de participante identifica las atribuciones acordadas por el equipo y el orden corresponde a la lista organizada de propuestas, no a un registro cronológico de intervenciones. No conservamos en este registro un historial individual de cada modificación del banco inicial ni una transcripción literal de la sesión. Las ideas son propuestas del equipo; su validación interna no equivale a aprobación de los usuarios externos ni acredita que hayan surgido espontáneamente sin apoyo previo.

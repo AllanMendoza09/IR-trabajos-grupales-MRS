@@ -1,28 +1,27 @@
 \subsection{Análisis, clasificación y priorización de requisitos}
 \label{subsec:fundamento-analisis}
-
-El análisis de los requisitos de este informe se enmarca en el proceso de ingeniería de requisitos de la norma ISO/IEC/IEEE 29148:2018~\cite{iso29148_2018}. Esta subsección presenta los temas que sustentan el Paso 3 de la práctica: la clasificación, la priorización y la negociación de los requisitos del PFC, plataforma de ventas con módulo de recomendación por inteligencia artificial para locales eléctricos de Quevedo. La aplicación de cada tema a los requisitos del sistema se desarrolla en la Sección~\ref{sec:analisis-requisitos}.
+Enmarcamos el análisis de los requisitos en el proceso de IR de ISO/IEC/IEEE 29148:2018~\cite{iso29148_2018}. Depuramos el catálogo crudo, clasificamos los requisitos únicos, planteamos prioridades y examinamos conflictos. La aplicación al PVIA se desarrolla en la Sección~\ref{sec:analisis-requisitos}.
 
 \subsubsection{Clasificación de requisitos}
-Cada requisito único del PFC se clasifica como funcional (FR), no funcional (NFR), restricción (R) o de dominio (D). En el caso del PFC, esta distinción separa las capacidades que ofrece la plataforma, como la búsqueda de productos o la sugerencia de complementos, de los atributos de calidad que debe cumplir, de las condiciones impuestas por el entorno del local y de las reglas propias del comercio eléctrico. A cada NFR le asignamos además una subcategoría de ISO/IEC 25010:2023~\cite{iso25010_2023}, que es la versión de la norma incorporada en las referencias del informe. Las subcategorías se toman de la lista de la norma, de modo que cada NFR quede asociado a un atributo de calidad reconocido.
+Clasificamos cada requisito único como funcional (FR), no funcional (NFR), restricción (R) o requisito de dominio (D). La distinción separa capacidades, atributos de calidad, condiciones del entorno y reglas del negocio. Tomamos el modelo de calidad de producto de ISO/IEC 25010:2023~\cite{iso25010_2023} como referencia y mantenemos las clasificaciones como propuestas de análisis. Las subcaracterísticas de calidad seleccionadas orientan los criterios de aceptación; aún debemos concretar métricas y condiciones de prueba con los interesados.
 
 \subsubsection{Priorización mediante MoSCoW}
-Ordenamos los requisitos por prioridad con las categorías Must, Should, Could y Won't. Cada asignación se acompaña de una justificación que relaciona el requisito con el valor que aporta al local eléctrico y con las restricciones del proyecto. La inclusión de las categorías Must y Won't permite distinguir lo indispensable para el PFC de lo que queda fuera del alcance de la entrega.
+Ordenamos los requisitos en Must, Should, Could y Won't. Justificamos cada asignación por el valor, el riesgo, la dependencia o la delimitación de alcance que representa. Must identifica lo indispensable para la versión considerada; Should, lo importante pero aplazable; Could, lo deseable de menor prioridad; y Won't, lo excluido de esa versión. Estas decisiones constituyen la propuesta del equipo y deben contrastarse con el esfuerzo y las expectativas del establecimiento.
 
 \subsubsection{Modelo Kano}
-Aplicamos el modelo Kano mediante una pregunta funcional y una pregunta disfuncional por cada requisito. La combinación de ambas respuestas se registra en una tabla de clasificación doble, de la cual se obtiene la categoría de cada requisito.
+Formulamos por cada requisito una pregunta funcional y otra disfuncional. La combinación de las respuestas de un participante permitiría obtener una categoría en la matriz de evaluación. En esta práctica no aplicamos ese cuestionario Kano a los usuarios; las categorías del archivo correspondiente son hipótesis del equipo y conservamos vacías las columnas de respuestas. No las presentamos como mediciones de satisfacción.
 
 \subsubsection{Votación ponderada}
-La votación ponderada se plantea como técnica de priorización en la que participan los stakeholders del PFC, entre ellos el personal de mostrador y la administración del local. Su procedimiento y sus criterios se incorporarán a este informe con el respaldo de una fuente verificada.
+Consideramos la votación ponderada como una posible técnica posterior: cada participante distribuiría un presupuesto fijo de puntos entre los requisitos y compararíamos las sumas. No registramos votaciones para la PVIA en GA-PE-02. No trasladamos resultados de actividades anteriores de otros dominios.
 
 \subsubsection{Criterios para combinar los métodos de priorización}
-Los resultados de MoSCoW, de Kano y de la votación ponderada pueden diferir para un mismo requisito. Los criterios para combinarlos y resolver esas diferencias se incorporarán a este informe con el respaldo de una fuente verificada.
+Distinguimos la prioridad de entrega de MoSCoW, la satisfacción potencial que exploraría Kano y la preferencia relativa que podría obtenerse por votación. No combinamos numéricamente una clasificación hipotética con respuestas que no fueron recogidas. Si se aplican posteriormente, contrastaremos las diferencias con las dependencias, el esfuerzo y los criterios técnicos, y documentaremos la decisión negociada.
 
 \subsubsection{Modelamiento conceptual}
-En el PFC, el modelamiento conceptual se aplica a las entidades que el análisis de requisitos debe representar: los productos con sus atributos técnicos, los sinónimos locales, las ventas y los complementos asociados. Este modelo permite comprobar que los requisitos clasificados describen de forma coherente los datos y las relaciones del sistema.
+Relacionamos los requisitos con productos, atributos técnicos, sinónimos locales, existencias, ventas y complementos. Los modelos de metas y de comportamiento permiten examinar responsabilidades, dependencias y escenarios de uso antes de definir detalles de implementación.
 
 \subsubsection{Negociación de requisitos}
-Los desacuerdos entre stakeholders del PFC se documentan en un acta de negociación que registra el acuerdo alcanzado, los compromisos asumidos y el requisito resultante. De este modo, cada conflicto queda asociado a una decisión explícita y trazable.
+Documentamos el conflicto identificado, los roles implicados, las alternativas y los compromisos propuestos. La negociación busca un acuerdo explícito y trazable~\cite{pohl2025,ireb2022}. No consideramos aprobada una propuesta interna hasta contrastarla con las partes que puedan decidir sobre el sistema.
 
 \subsubsection{Tipos de conflicto}
-Para tipificar los conflictos entre requisitos utilizamos las cinco categorías que la práctica establece según Pohl~\cite{pohl2025}: conflictos de datos, de comportamiento, de control, de metas y de alcance. Esa tipificación orienta la estrategia de resolución que se registra en la tabla de conflictos de la Sección~\ref{sec:analisis-requisitos}.
+Utilizamos las cinco categorías operativas de la práctica: datos, comportamiento, control, metas y alcance. Esta clasificación permite distinguir el objeto de la discrepancia y seleccionar una estrategia de resolución. La Sección~\ref{subsec:analisis-conflictos} aplica el criterio al conflicto sobre equivalencias y sustituciones en el PVIA.

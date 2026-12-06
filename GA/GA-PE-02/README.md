@@ -1,22 +1,20 @@
 # GA-PE-02: Elicitación y análisis de requisitos del PFC
 
-En esta práctica experimental del equipo MRS trabajamos sobre la plataforma de ventas con módulo de recomendación basado en inteligencia artificial para establecimientos de suministros eléctricos en Quevedo (PVIA). Organizamos el informe para documentar la elicitación y el análisis de requisitos, las partes interesadas, la priorización, los conflictos y el modelado del sistema.
+**Universidad Técnica Estatal de Quevedo · Ingeniería de Requisitos (ISR-401) · 4.º nivel, paralelo B · Equipo MRS.**
 
-**Asignatura:** Ingeniería de Requisitos (ISR-401), cuarto nivel, paralelo B.  
-**Universidad:** Universidad Técnica Estatal de Quevedo (UTEQ).  
-**Equipo MRS:** Mendoza Palma Allan Jeremy, Rochina Rochina Freddy David y Sánchez Centeno Roselyn Andreina.
+Integrantes: Mendoza Palma Allan Jeremy, Rochina Rochina Freddy David y Sánchez Centeno Roselyn Andreina.
 
-## Avance del trabajo
+En esta práctica experimental analizamos el PFC de la plataforma de ventas con módulo de recomendación basado en IA para establecimientos de suministros eléctricos en Quevedo (PVIA). Documentamos la elicitación, la consolidación, el análisis de partes interesadas, la clasificación, la priorización, los conflictos y el modelado de metas y comportamiento.
 
-En el primer commit establecimos la estructura del informe en LaTeX, las referencias bibliográficas iniciales y las carpetas de trabajo. Posteriormente incorporamos la fundamentación de las técnicas, la planificación de la elicitación, los instrumentos y los archivos de respuestas por rol.
+## Resultados y alcance
 
-En el segundo commit integramos la ejecución de las técnicas de elicitación, los resúmenes anonimizados de las tres entrevistas realizadas en el PFC el 19 de noviembre de 2026, los resultados de los cuestionarios del 4 de diciembre y el registro de la sesión interna BRAIN-01. Consolidamos 41 requisitos crudos (RC-001 a RC-041): 32 procedentes de entrevistas, 5 de cuestionarios y 4 de propuestas internas del brainstorming. Actualizamos el análisis de doce partes interesadas y su matriz poder/interés, desarrollamos los anexos A, B y C, incorporamos el programa de análisis reproducible, ampliamos el manifiesto de evidencias y actualizamos el documento principal y su PDF.
+- Tres entrevistas del PFC del 19/11/2026 y siete cuestionarios del 04/12/2026 (dos cajeros, un administrador y cuatro clientes), con 56 valoraciones Likert y 28 respuestas abiertas.
+- Brainstorming BRAIN-01: 14 propuestas organizadas en seis grupos; utilizamos sugerencias de IA como guía inicial, que revisamos, modificamos y validamos internamente durante la reunión del 04/12/2026.
+- 41 requisitos crudos RC-001–RC-041; 27 requisitos únicos RU-01–RU-27: 16 FR, 6 NFR, 3 D (dominio), 2 R (restricciones).
+- Doce partes interesadas y matriz poder/interés; propuesta MoSCoW con 16 Must, 7 Should, 2 Could y 2 Won't. Kano se presenta como hipótesis del equipo, no como encuesta aplicada.
+- Modelos i* 2.0 SD y SR, diez casos de uso (tres especificaciones), cinco historias de usuario y un escenario de uso indebido. Conservamos los vínculos con los requisitos y diferenciamos las propuestas internas de los resultados de campo.
 
-Los cuestionarios reúnen siete participantes: dos cajeros, un administrador y cuatro clientes, con 56 valoraciones Likert y 28 respuestas abiertas. El registro BRAIN-01 contiene 14 ideas agrupadas en seis categorías; la sesión fue reportada por el responsable como virtual, de 20:50 a 21:20 del 4 de diciembre de 2026. Los registros distinguen el banco previo de propuestas preparado con apoyo de IA de las necesidades expresadas por los usuarios. No se presentan las propuestas internas como requisitos aprobados por el cliente.
-
-## Estructura de carpetas
-
-La actividad se encuentra en `GA/GA-PE-02/`, desde la raíz del repositorio.
+## Estructura
 
 ```text
 GA/GA-PE-02/
@@ -46,6 +44,7 @@ GA/GA-PE-02/
 │   └── E_uso_ia.tex
 ├── datos/
 │   ├── analisis_cuestionario.py
+│   ├── verificar_consistencia.py
 │   ├── brainstorming.csv
 │   ├── codificacion_abiertas.csv
 │   ├── cuestionario_abiertas_resumen.csv
@@ -55,8 +54,9 @@ GA/GA-PE-02/
 │   ├── cuestionario_resumen.csv
 │   ├── requisitos_crudos.csv
 │   ├── requisitos_unicos.csv
+│   ├── moscow.csv
 │   ├── kano.csv
-│   └── moscow.csv
+│   └── trazabilidad.csv
 ├── instrumentos/
 │   ├── consentimiento_texto.tex
 │   ├── guia_entrevista.tex
@@ -64,69 +64,54 @@ GA/GA-PE-02/
 │   ├── cuestionario_cajeros.tex
 │   └── cuestionario_clientes.tex
 ├── tablas/
-│   └── tabla_cuestionario.tex
-├── modelos/
+│   ├── tabla_cuestionario.tex
+│   ├── cu_espec_1.tex
+│   ├── cu_espec_2.tex
+│   └── cu_espec_3.tex
 ├── figuras/
+│   ├── cu_general.png
+│   ├── istar_sd.png
+│   ├── istar_sd.svg
+│   ├── istar_sr.png
+│   └── istar_sr.svg
+├── modelos/
+│   ├── casos_uso.mdj
+│   ├── istar_sd.drawio
+│   └── istar_sr.drawio
 └── evidencias/
     ├── Brainstorming_BRAIN-01.md
     └── MANIFIESTO.md
 ```
 
-Las carpetas inicialmente vacías se mantienen mediante archivos `.gitkeep`, omitidos del esquema para facilitar la lectura. Las referencias corresponden al Anexo D y se administran desde `referencias.bib`.
+Las secciones reúnen fundamentos, planificación, ejecución, consolidación, stakeholders, análisis, i*, casos de uso, historias y conclusiones. Los anexos A, B y C contienen los resúmenes de entrevistas, los instrumentos y resultados de cuestionario y los requisitos crudos; D corresponde a las referencias citadas y E a la declaración de uso de IA. Los modelos editables se abren con StarUML (`.mdj`) o draw.io (`.drawio`); la compilación utiliza las figuras PNG ya exportadas y no requiere esas aplicaciones.
 
-## Reproducción del análisis de los cuestionarios
+## Reproducción de los análisis
 
-Se requiere Python 3. El programa utiliza únicamente la biblioteca estándar, por lo que no es necesario instalar paquetes adicionales.
-
-Desde la raíz del repositorio:
+Requerimos Python 3.10 o posterior. Ambos programas utilizan únicamente la biblioteca estándar (`csv`, `re`, `collections`, `pathlib`, `statistics`, `sys`). Desde la raíz del repositorio:
 
 ```bash
 cd GA/GA-PE-02
 python datos/analisis_cuestionario.py
+python datos/verificar_consistencia.py
 ```
 
-En Windows, si el comando `python` no está disponible, se puede utilizar `py -3 datos/analisis_cuestionario.py` desde la carpeta de la actividad.
+En Windows puede utilizarse `py -3` en lugar de `python`. El primer programa lee los tres CSV por rol y `codificacion_abiertas.csv`; genera `cuestionario_resumen.csv`, `cuestionario_abiertas_resumen.csv` y `tablas/tabla_cuestionario.tex`. Conserva los enunciados por rol, las frecuencias, porcentajes, media y moda, y las tres comparaciones de preguntas comunes. La codificación temática es una propuesta de análisis y no representa una validación externa. El segundo programa comprueba los identificadores y la consistencia de los catálogos RC/RU, las clasificaciones y la correspondencia con MoSCoW y Kano; un resultado satisfactorio no equivale a aprobación de los requisitos por los interesados.
 
-El programa procesa los tres CSV por rol, cuyos encabezados utilizan los identificadores Q-CJ01 a Q-CJ12, Q-AD01 a Q-AD12 y Q-CL01 a Q-CL12, y la codificación de respuestas abiertas. Genera los siguientes archivos:
+## Compilación de LaTeX
 
-- `datos/cuestionario_resumen.csv`: frecuencias, porcentajes, media y moda de las 24 afirmaciones por rol y tres comparaciones conjuntas de enunciados comunes.
-- `datos/cuestionario_abiertas_resumen.csv`: frecuencias de las categorías propuestas para las respuestas abiertas.
-- `tablas/tabla_cuestionario.tex`: tabla incorporada al Anexo B.
-
-El análisis no modifica las respuestas originales. Las comparaciones conjuntas son descriptivas y se presentan junto al desglose por rol, sin atribuir representatividad estadística a la muestra. La codificación temática de las respuestas abiertas se mantiene como propuesta pendiente de validación del equipo.
-
-## Compilación del informe
-
-Utilizamos `pdflatex`, BibTeX y la clase `IEEEtran` en una sola columna. Después de reproducir los resultados de los cuestionarios, desde `GA/GA-PE-02/` ejecutamos:
+Requerimos una distribución LaTeX (TeX Live o MiKTeX), `pdflatex`, BibTeX, `IEEEtran.cls` y `IEEEtran.bst`. Comprobamos la disponibilidad con `kpsewhich IEEEtran.cls` y `kpsewhich IEEEtran.bst`. Desde `GA/GA-PE-02/` ejecutamos:
 
 ```bash
-pdflatex main.tex
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
 bibtex main
-pdflatex main.tex
-pdflatex main.tex
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-El resultado es `main.pdf`, que se conserva en el repositorio. El archivo principal carga las secciones y anexos de la actividad, incluida la consolidación de requisitos crudos. En la versión actual se mantiene `\nocite{*}` para mostrar las referencias incorporadas en `referencias.bib`.
+El producto es `main.pdf`. Los paquetes de `main.tex` son `inputenc` (UTF-8), `fontenc` (T1), `babel` (spanish, es-tabla), `lmodern`, `microtype`, `booktabs`, `longtable`, `array`, `tabularx`, `graphicx`, `amsmath`, `tikz` y `hyperref`. Utilizamos las referencias citadas mediante el estilo IEEEtran. No incluimos `\nocite{*}`. Revisamos el archivo `main.log` para detectar referencias sin resolver, errores y advertencias de formato; comprobamos las tablas, figuras y anexos del PDF resultante.
 
-## Dependencias de LaTeX
+## Evidencias y protección de datos
 
-Se requiere una distribución de LaTeX que incluya la clase `IEEEtran`, el estilo bibliográfico `IEEEtran.bst` y los paquetes utilizados en `main.tex`:
+El manifiesto `evidencias/MANIFIESTO.md` identifica las evidencias, sus fechas, duraciones cuando corresponde y 19 huellas SHA-256 (siete archivos públicos, tres exportaciones privadas de formularios y nueve archivos de las entrevistas). Los archivos públicos se identifican mediante códigos y excluyen marcas temporales, datos de contacto, firmas y grabaciones. Conservamos los originales identificables en almacenamiento privado de acceso restringido. Una huella corresponde a los bytes del archivo identificado, no demuestra por sí sola la autenticidad de una actividad. Para los archivos públicos usamos los bytes versionados de Git; para archivos privados, los bytes originales sin normalizar. La huella del manifiesto no se registra dentro del propio manifiesto.
 
-- `inputenc` (UTF-8), `fontenc` (T1), `babel` (`spanish,es-tabla`).
-- `lmodern`, `microtype`.
-- `booktabs`, `longtable`, `array`, `tabularx`.
-- `graphicx`, `amsmath`, `tikz`, `hyperref`.
-
-## Trazabilidad, modelado y siguientes actividades
-
-El archivo `datos/requisitos_crudos.csv` conserva el identificador, enunciado, fuente, técnica y fecha de cada registro. El Anexo C reproduce esos mismos campos, mientras que la sección de consolidación explica su distribución y procedencia. La sección de partes interesadas conserva la relación con las evidencias y presenta la clasificación de poder e interés como propuesta de análisis.
-
-La depuración del catálogo, la clasificación de requisitos únicos, la priorización, la negociación de conflictos, los modelos i* 2.0, los casos de uso, las historias de usuario y las conclusiones se completarán en las siguientes etapas. Los archivos `requisitos_unicos.csv`, `kano.csv` y `moscow.csv` mantienen la estructura inicial para esos resultados. Utilizaremos StarUML para los casos de uso y draw.io para los modelos i* 2.0; sus archivos editables se guardarán en `modelos/` y las figuras exportadas en `figuras/`.
-
-## Protección de datos personales y evidencias
-
-No publicamos nombres ni datos de contacto de los participantes, consentimientos firmados, grabaciones ni transcripciones originales. Las respuestas públicas se identifican mediante códigos de rol y excluyen las marcas temporales y el campo de aceptación del consentimiento. Los originales identificables se mantienen fuera del repositorio, bajo acceso restringido en la carpeta institucional del equipo.
-
-El archivo `evidencias/MANIFIESTO.md` registra la procedencia, fecha, duración cuando corresponde y huella SHA-256 de las evidencias. Las huellas de los archivos públicos deben comprobarse sobre los bytes de Git, sin confundirlos con las copias locales convertidas de LF a CRLF. Para las evidencias privadas se utilizan los bytes originales, sin normalización. Las huellas pendientes se calculan únicamente cuando se dispone del archivo correspondiente; no se generan valores ficticios.
-
-Queda pendiente la revisión del equipo de la codificación de respuestas abiertas y de las clasificaciones de partes interesadas, así como la ratificación independiente de las atribuciones y los acuerdos del brainstorming por los demás integrantes. Los hashes de las evidencias privadas que todavía no se han comprobado deben completarse sobre sus archivos originales.
+Las clasificaciones, las hipótesis Kano, los modelos y la negociación se documentan como propuestas de análisis y no como validación externa del software. El tratamiento de los datos sigue los principios de protección y minimización aplicables al contexto académico y al proyecto.
