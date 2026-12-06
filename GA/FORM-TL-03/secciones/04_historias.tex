@@ -62,7 +62,7 @@ Caso de uso relacionado & \texttt{CU-04}, registrar venta en mostrador. \\
 \bottomrule
 \endlastfoot
 
-\texttt{CA-04.1} & La cajera-vendedora tiene una sesión con permiso de venta y el catálogo registra precios para la categoría del cliente. & La cajera-vendedora incorpora los productos, indica las cantidades y confirma la venta. & La PVIA registra la venta con identificador único, descuenta las existencias y genera el comprobante. \\
+\texttt{CA-04.1} & La cajera-vendedora tiene una sesión con permiso de venta y el sistema contable entrega precios vigentes para la categoría del cliente. & La cajera-vendedora incorpora los productos, indica las cantidades y confirma la venta. & La PVIA registra la venta con identificador único, descuenta las existencias, comunica la venta al sistema contable y genera el comprobante para su impresión. \\
 \addlinespace
 \texttt{CA-04.2} & La categoría de precio asignada no corresponde al cliente. & La cajera-vendedora corrige la categoría antes de confirmar. & La PVIA recalcula los precios unitarios, el subtotal y el total. \\
 \addlinespace
@@ -70,9 +70,17 @@ Caso de uso relacionado & \texttt{CU-04}, registrar venta en mostrador. \\
 \addlinespace
 \texttt{CA-04.4} & La cajera-vendedora solicita apoyo para complementar la selección. & La PVIA presenta sugerencias de complementos. & Ninguna sugerencia se incorpora a la venta sin aceptación expresa de la cajera-vendedora. \\
 \addlinespace
-\texttt{CA-04.5} & El sistema contable y de facturación no responde. & La PVIA intenta comunicar la venta. & La venta queda pendiente, no se emite el comprobante y la cajera-vendedora puede reintentar o cancelar. \\
+\texttt{CA-04.5} & El sistema contable y de facturación no responde al comunicar la venta. & La PVIA intenta comunicar la venta. & La venta queda pendiente, no se emite el comprobante y la cajera-vendedora puede reintentar o cancelar. \\
 \addlinespace
 \texttt{CA-04.6} & La impresora de comprobantes no responde o no tiene insumos. & La PVIA genera el comprobante. & La venta permanece registrada y el comprobante queda disponible para un nuevo intento de impresión. \\
+\addlinespace
+\texttt{CA-04.7} & El sistema contable no registra un precio vigente para la categoría o no responde a la consulta de precios. & La cajera-vendedora intenta continuar con la venta. & La PVIA no calcula los importes, no permite confirmar la venta e informa la causa. La cajera-vendedora puede corregir la categoría, reintentar o cancelar. \\
+\addlinespace
+\texttt{CA-04.8} & El cliente decide no continuar con la compra antes de la confirmación. & La cajera-vendedora cancela el registro. & La PVIA descarta el detalle; no se registra la venta, no se descuentan existencias y no se genera comprobante. \\
+\addlinespace
+\texttt{CA-04.9} & La venta ya está registrada con su identificador único. & La cajera-vendedora confirma de nuevo la misma venta. & La PVIA no genera una segunda venta ni vuelve a descontar existencias. \\
+\addlinespace
+\texttt{CA-04.10} & El cliente no puede llevar el comprobante en ese momento. & La cajera-vendedora cierra la atención. & La venta permanece registrada y el comprobante queda pendiente de entrega. \\
 \end{longtable}
 \endgroup
 
@@ -96,17 +104,17 @@ Caso de uso relacionado & \texttt{CU-04}, registrar venta en mostrador. \\
 \bottomrule
 \endlastfoot
 
-Independiente & Se puede desarrollar y probar sin CU-02, que es una extensión opcional. La inclusión de CU-10 forma parte del alcance de la historia y no la convierte en dependiente de otra historia. \\
+Independiente & Cumple de forma parcial. Se puede desarrollar y probar sin CU-02, que es una extensión opcional, y la inclusión de CU-10 forma parte del alcance de la historia. Requiere datos de catálogo y existencias (\texttt{AL-1}, \texttt{AL-6}) cuya gestión corresponde a otros casos de uso, por lo que sus pruebas parten de datos cargados previamente. \\
 \addlinespace
-Negociable & La historia expresa la necesidad de vender, actualizar existencias y emitir el comprobante. El formato del comprobante y la modalidad de intercambio con el sistema contable se acuerdan con el negocio. \\
+Negociable & Cumple. La historia expresa la necesidad de vender, actualizar existencias y emitir el comprobante. El formato del comprobante y la modalidad de intercambio con el sistema contable se acuerdan con el negocio. \\
 \addlinespace
-Valiosa & Representa el proceso comercial central del local: sin la venta no se actualiza el inventario ni se emite el comprobante. \\
+Valiosa & Cumple. Representa el proceso comercial central del local: sin la venta no se actualiza el inventario ni se emite el comprobante. \\
 \addlinespace
-Estimable & El flujo principal, las alternativas y las excepciones están delimitados. La principal incertidumbre es la modalidad de integración con EXT-02, que debe aclararse antes de comprometer el esfuerzo. \\
+Estimable & Cumple de forma parcial. El flujo principal, las alternativas y las excepciones están delimitados. La principal incertidumbre es la modalidad de integración con \texttt{EXT-02}, que debe aclararse antes de comprometer el esfuerzo. \\
 \addlinespace
 Pequeña & Cumple de forma parcial. Es la historia de mayor tamaño del avance; conviene dividirla en dos incrementos: registro y comprobante, por un lado, y comunicación con el sistema contable, por otro. \\
 \addlinespace
-Comprobable & Los criterios observan la venta registrada, el descuento de existencias, el recálculo por categoría, el bloqueo por existencia insuficiente, el comprobante y el estado pendiente ante la falla del sistema contable. \\
+Comprobable & Cumple. Los diez criterios permiten observar la venta registrada, el descuento de existencias, el recálculo por categoría, el bloqueo por existencia insuficiente o por precio no disponible, la cancelación, la confirmación repetida, el comprobante y el estado pendiente ante la falla del sistema contable o de la impresora. \\
 \end{longtable}
 
 \subsection{HU-03. Consultar equivalencias técnicas y ofrecer el pedido de un artículo agotado}
@@ -168,7 +176,7 @@ Caso de uso relacionado & \texttt{CU-03}, consultar equivalencias técnicas y op
 \bottomrule
 \endlastfoot
 
-\texttt{CA-03.1} & CU-01 identificó un artículo sin existencia. & La cajera-vendedora solicita opciones y la PVIA consulta al servicio de inferencia de IA. & La PVIA recibe alternativas con justificación técnica y las entrega a la cajera-vendedora. \\
+\texttt{CA-03.1} & CU-01 identificó un artículo sin existencia y la cajera-vendedora tiene una sesión con permiso de mostrador. & La cajera-vendedora solicita opciones de equivalencia. & La PVIA consulta al servicio de inferencia de IA, recibe alternativas con justificación técnica y las entrega a la cajera-vendedora. \\
 \addlinespace
 \texttt{CA-03.2} & La PVIA prepara la consulta para el servicio de inferencia de IA. & La PVIA remite los datos del artículo. & La consulta contiene atributos técnicos del catálogo y ningún dato personal del cliente. \\
 \addlinespace
@@ -176,11 +184,19 @@ Caso de uso relacionado & \texttt{CU-03}, consultar equivalencias técnicas y op
 \addlinespace
 \texttt{CA-03.4} & Ninguna alternativa satisface al cliente o el cliente las rechaza. & La cajera-vendedora ofrece la opción de pedido del artículo original. & La PVIA informa el plazo de 24 a 48 horas y la cajera-vendedora puede registrar la solicitud. \\
 \addlinespace
-\texttt{CA-03.5} & El cliente acepta el pedido. & La cajera-vendedora registra la solicitud con el artículo y la cantidad. & La PVIA confirma el registro y comunica el plazo de 24 a 48 horas. \\
+\texttt{CA-03.5} & El cliente acepta el pedido. & La cajera-vendedora registra la solicitud con el artículo y la cantidad. & La PVIA confirma el registro de la solicitud y devuelve el control a CU-01. \\
 \addlinespace
 \texttt{CA-03.6} & El servicio de inferencia de IA no responde. & La cajera-vendedora solicita equivalencias. & La PVIA informa la indisponibilidad, permite ofrecer la opción de pedido y no bloquea CU-01. \\
 \addlinespace
 \texttt{CA-03.7} & La consulta terminó sin que el cliente acepte una alternativa o un pedido. & La cajera-vendedora cierra la atención. & El control regresa a CU-01 y el inventario no se modifica. \\
+\addlinespace
+\texttt{CA-03.8} & El artículo agotado no tiene registrados los atributos técnicos mínimos. & La cajera-vendedora solicita equivalencias. & La PVIA no remite la consulta, comunica la limitación y permite ofrecer la opción de pedido. \\
+\addlinespace
+\texttt{CA-03.9} & El servicio no devuelve alternativas compatibles o las devuelve sin justificación técnica. & La PVIA recibe la respuesta del servicio. & La PVIA descarta las alternativas sin justificación, informa cuando no queda ninguna y permite ofrecer la opción de pedido. \\
+\addlinespace
+\texttt{CA-03.10} & El cliente acepta el pedido, pero la solicitud no indica la cantidad o esta no es mayor que cero. & La cajera-vendedora intenta registrar la solicitud. & La PVIA no registra la solicitud, informa la condición y permite corregir el dato o cancelar. \\
+\addlinespace
+\texttt{CA-03.11} & El cliente acepta el pedido y la PVIA no logra registrar la solicitud. & La cajera-vendedora intenta registrar la solicitud. & La PVIA informa la falla sin dejar un pedido a medias y la cajera-vendedora puede reintentar o cerrar la consulta sin pedido. \\
 \end{longtable}
 \endgroup
 
@@ -204,17 +220,17 @@ Caso de uso relacionado & \texttt{CU-03}, consultar equivalencias técnicas y op
 \bottomrule
 \endlastfoot
 
-Independiente & La consulta se activa desde CU-01, pero su comportamiento y sus criterios se pueden probar con el caso base ya disponible. No depende de CU-04 ni de CU-02. \\
+Independiente & Cumple de forma parcial. La consulta se activa desde CU-01 y requiere un artículo identificado y agotado, pero se puede probar con un artículo agotado de prueba. No depende de CU-04 ni de CU-02. \\
 \addlinespace
-Negociable & La forma de presentar las alternativas y el detalle del registro del pedido son negociables. La historia fija la necesidad, no la solución técnica ni el proveedor del servicio. \\
+Negociable & Cumple. La forma de presentar las alternativas y el detalle del registro del pedido son negociables. La historia fija la necesidad, no la solución técnica ni el proveedor del servicio. \\
 \addlinespace
-Valiosa & Resuelve el momento en que el cliente pide un artículo agotado, sin obligarlo a aceptar un reemplazo y sin perder la opción de pedido. \\
+Valiosa & Cumple. Resuelve el momento en que el cliente pide un artículo agotado, sin obligarlo a aceptar un reemplazo y sin perder la opción de pedido. \\
 \addlinespace
-Estimable & El flujo y las excepciones están delimitados. La incertidumbre principal es el comportamiento del servicio externo EXT-01, que debe verificarse con una prueba controlada. \\
+Estimable & Cumple de forma parcial. El flujo y las excepciones están delimitados. La incertidumbre principal es el comportamiento del servicio externo \texttt{EXT-01}, que debe verificarse con una prueba controlada. \\
 \addlinespace
-Pequeña & Sí. Es una consulta acotada a un artículo agotado y a la decisión del cliente; puede entregarse en un incremento. \\
+Pequeña & Cumple. Es una consulta acotada a un artículo agotado y a la decisión del cliente; puede entregarse en un incremento. \\
 \addlinespace
-Comprobable & Los criterios verifican la activación, la anonimización, la ausencia de sustitución automática, el registro del pedido, el plazo, la falla del servicio y el retorno a CU-01. \\
+Comprobable & Cumple. Los once criterios verifican la activación, la anonimización, la ausencia de sustitución automática, el registro del pedido y su plazo, la falla del servicio, la falta de atributos o de justificación, los datos incompletos del pedido, la falla de registro y el retorno a CU-01. \\
 \end{longtable}
 
 \subsection{Matriz de trazabilidad}
@@ -222,42 +238,41 @@ Comprobable & Los criterios verifican la activación, la anonimización, la ause
 
 \begingroup
 \setlength{\tabcolsep}{4pt}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}@{}}
-\caption{Trazabilidad entre requisitos, casos de uso, historias y criterios de aceptación.}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
+\caption{Trazabilidad entre requisitos, casos de uso, historias, criterios de aceptación y flujos especificados.}
 \label{tab:trazabilidad-historias}\\
 \toprule
-\textbf{Requisito} & \textbf{Caso de uso} & \textbf{Historia} & \textbf{Criterios de aceptación} \\
+\textbf{Requisito} & \textbf{Caso de uso} & \textbf{Historia} & \textbf{Criterios de aceptación} & \textbf{Flujos de la especificación} \\
 \midrule
 \endfirsthead
 
-\multicolumn{4}{@{}l}{\small\textit{Matriz de trazabilidad (continuación)}}\\
+\multicolumn{5}{@{}l}{\small\textit{Matriz de trazabilidad (continuación)}}\\
 \toprule
-\textbf{Requisito} & \textbf{Caso de uso} & \textbf{Historia} & \textbf{Criterios de aceptación} \\
+\textbf{Requisito} & \textbf{Caso de uso} & \textbf{Historia} & \textbf{Criterios de aceptación} & \textbf{Flujos de la especificación} \\
 \midrule
 \endhead
 
 \bottomrule
 \endlastfoot
 
-\texttt{AL-3} & \texttt{CU-04} & \texttt{HU-04} & \texttt{CA-04.1}, \texttt{CA-04.2} \\
+\texttt{AL-3} & \texttt{CU-04} & \texttt{HU-04} & \texttt{CA-04.1}, \texttt{CA-04.2}, \texttt{CA-04.8}, \texttt{CA-04.9}, \texttt{CA-04.10} & Flujo principal; A2, A4; E6, E7 \\
 \addlinespace
-\texttt{AL-6} & \texttt{CU-04} & \texttt{HU-04} & \texttt{CA-04.3} \\
+\texttt{AL-6} & \texttt{CU-04} & \texttt{HU-04} & \texttt{CA-04.3} & Pasos 3 y 8; E1 \\
 \addlinespace
-\texttt{AL-4}, \texttt{RE-02} & \texttt{CU-04} (extensión \texttt{CU-02}) & \texttt{HU-04} & \texttt{CA-04.4} \\
+\texttt{AL-4}, \texttt{RE-02} & \texttt{CU-04} (extensión \texttt{CU-02}) & \texttt{HU-04} & \texttt{CA-04.4} & A1 (PE-02) \\
 \addlinespace
-\texttt{EXT-02}, \texttt{RE-01} & \texttt{CU-04} & \texttt{HU-04} & \texttt{CA-04.5} \\
+\texttt{EXT-02}, \texttt{RE-01} & \texttt{CU-04} (inclusión \texttt{CU-10}) & \texttt{HU-04} & \texttt{CA-04.5}, \texttt{CA-04.7} & Pasos 4 y 9; E2, E3, E4 \\
 \addlinespace
-\texttt{EXT-04} & \texttt{CU-04} & \texttt{HU-04} & \texttt{CA-04.6} \\
+\texttt{EXT-04} & \texttt{CU-04} & \texttt{HU-04} & \texttt{CA-04.6} & Paso 10; E5 \\
 \addlinespace
-\texttt{AL-5}, \texttt{RE-02} & \texttt{CU-03} & \texttt{HU-03} & \texttt{CA-03.1}, \texttt{CA-03.3}, \texttt{CA-03.4} \\
+\texttt{AL-5}, \texttt{RE-02} & \texttt{CU-03} & \texttt{HU-03} & \texttt{CA-03.1}, \texttt{CA-03.3}, \texttt{CA-03.4}, \texttt{CA-03.9} & Pasos 1 a 9; A1, A2, A3; E3 \\
 \addlinespace
-\texttt{RE-03}, \texttt{EXT-01} & \texttt{CU-03} & \texttt{HU-03} & \texttt{CA-03.2}, \texttt{CA-03.6} \\
+\texttt{RE-03}, \texttt{EXT-01} & \texttt{CU-03} & \texttt{HU-03} & \texttt{CA-03.2}, \texttt{CA-03.6} & Paso 3; E1 \\
 \addlinespace
-\texttt{AL-5} & \texttt{CU-03} & \texttt{HU-03} & \texttt{CA-03.5}, \texttt{CA-03.7} \\
+\texttt{AL-1} & \texttt{CU-03} & \texttt{HU-03} & \texttt{CA-03.8} & Paso 3; E2 \\
+\addlinespace
+\texttt{AL-5} (pedido) & \texttt{CU-03} & \texttt{HU-03} & \texttt{CA-03.5}, \texttt{CA-03.7}, \texttt{CA-03.10}, \texttt{CA-03.11} & Pasos 8 a 11; A4; E4, E5, E6 \\
+\addlinespace
+\texttt{AL-8} & \texttt{CU-04}, \texttt{CU-03} & \texttt{HU-04}, \texttt{HU-03} & \texttt{CA-04.1}, \texttt{CA-03.1} & Precondiciones; RN-04 de \texttt{CU-04} y RN-06 de \texttt{CU-03} \\
 \end{longtable}
 \endgroup
-
-\subsection{Nota sobre el uso de inteligencia artificial}
-\label{sec:historias-ia}
-
-Utilicé inteligencia artificial como apoyo para generar borradores, ordenar las ideas, mejorar la redacción y revisar la coherencia entre las historias, los casos de uso y los requisitos. La selección de los casos, la verificación de los requisitos del PFC y la validación final del contenido fueron realizadas por mí, y asumo la responsabilidad del texto presentado.
