@@ -1,0 +1,96 @@
+id,tipo,elemento,actor,requisitos_unicos,requisitos_crudos,moscow
+CL-G1,Meta,Orientación para elegir el producto obtenida,Cliente final,RU-04; RU-06,RC-004; RC-006,Must; Could
+CL-G2,Meta,Producto exacto obtenido aunque esté agotado,Cliente final,RU-08,RC-008; RC-034,Must
+CL-R1,Recurso,Información de uso y presupuesto,Cliente final,RU-04; RU-06,RC-004; RC-006,Must; Could
+CL-Q1,Calidad,Precio acorde con su categoría,Cliente final,RU-17,RC-021; RC-035,Must
+G1,Meta,Cliente atendido en mostrador,Personal de mostrador,RU-01; RU-02; RU-04; RU-08; RU-13; RU-17; RU-25,RC-001; RC-002; RC-004; RC-008; RC-034; RC-013; RC-014; RC-021; RC-035; RC-030; RC-039; RC-041,Must
+G2,Meta,Producto localizado,Personal de mostrador,RU-01; RU-02; RU-04,RC-001; RC-002; RC-004,Must
+G3,Meta,Cliente asesorado,Personal de mostrador,RU-05; RU-06; RU-09; RU-13; RU-27,RC-005; RC-006; RC-009; RC-016; RC-013; RC-014; RC-033,Should; Could; Must
+G4,Meta,Venta registrada,Personal de mostrador,RU-17; RU-25; RU-11,RC-021; RC-035; RC-030; RC-039; RC-041; RC-011,Must
+G5,Meta,Faltante de producto atendido,Personal de mostrador,RU-07; RU-08; RU-14,RC-007; RC-008; RC-034; RC-015,Must; Should
+T1,Tarea,Buscar el producto por código,Personal de mostrador,RU-01,RC-001,Must
+T2,Tarea,Explorar y filtrar por sección o categoría,Personal de mostrador,RU-02,RC-002,Must
+T3,Tarea,Aclarar términos coloquiales con uso y ubicación,Personal de mostrador,RU-04,RC-004,Must
+T4,Tarea,Consultar atributos técnicos y catálogo,Personal de mostrador,RU-13,RC-013; RC-014,Must
+T5,Tarea,Solicitar los parámetros técnicos de la consulta,Personal de mostrador,RU-05; RU-27,RC-005; RC-033,Should; Could
+T6,Tarea,Presentar opciones y complementos,Personal de mostrador,RU-06; RU-09,RC-006; RC-009; RC-016,Could; Should
+T7,Tarea,Consultar productos técnicamente equivalentes,Personal de mostrador,RU-14,RC-015,Should
+T8,Tarea,Registrar pedido del producto exacto (24 a 48 h),Personal de mostrador,RU-08,RC-008; RC-034,Must
+T9,Tarea,Aplicar el precio de la categoría del cliente,Personal de mostrador,RU-17,RC-021; RC-035,Must
+T10,Tarea,Registrar la venta y emitir la proforma,Personal de mostrador,RU-25; RU-11,RC-030; RC-039; RC-041; RC-011,Must
+T11,Tarea,Operar la consulta y la venta con el teclado,Personal de mostrador,RU-12,RC-012,Should
+R1,Recurso,Atributos técnicos y catálogo [D04],Personal de mostrador,RU-13,RC-013; RC-014,Must
+R2,Recurso,Impresora de oficina,Personal de mostrador,RU-11,RC-011,Must
+R3,Recurso,Parámetros técnicos de la consulta [D06],Personal de mostrador,RU-05; RU-27,RC-005; RC-033,Should; Could
+R4,Recurso,Precio según la categoría del cliente [D10],Personal de mostrador,RU-17,RC-021; RC-035,Must
+Q1,Calidad,Respuesta inmediata,Personal de mostrador,RU-10,RC-010,Must
+Q2,Calidad,Interfaz comprensible y operable,Personal de mostrador,RU-03; RU-12,RC-003; RC-012,Should
+Q3,Calidad,Asesoría técnicamente segura,Personal de mostrador,RU-07; RU-22,RC-007; RC-027,Must
+PV-G1,Meta,Producto localizado,PVIA,RU-01; RU-02; RU-04,RC-001; RC-002; RC-004,Must
+PV-G2,Meta,Opciones de recomendación presentadas,PVIA,RU-05; RU-06; RU-09,RC-005; RC-006; RC-009; RC-016,Should; Could
+PV-G3,Meta,Pedido de producto agotado registrado,PVIA,RU-08,RC-008; RC-034,Must
+PV-G4,Meta,Venta y proforma registradas,PVIA,RU-25; RU-11,RC-030; RC-039; RC-041; RC-011,Must
+PV-G5,Meta,Movimientos de inventario registrados,PVIA,RU-16,RC-020; RC-022,Must
+PV-G6,Meta,Acceso limitado según el rol,PVIA,RU-23,RC-028,Must
+PV-G7,Meta,Datos personales de clientes protegidos,PVIA,RU-26,RC-040,Must
+PV-G8,Meta,Información operativa respaldada,PVIA,RU-21,RC-026,Must
+PV-T1,Tarea,Buscar por código y explorar por sección,PVIA,RU-01; RU-02,RC-001; RC-002,Must
+PV-T2,Tarea,Guiar la consulta ante términos ambiguos,PVIA,RU-04,RC-004,Must
+PV-T3,Tarea,Mostrar atributos técnicos del producto,PVIA,RU-13,RC-013; RC-014,Must
+PV-T4,Tarea,Consultar productos equivalentes en modo informativo,PVIA,RU-14,RC-015,Should
+PV-T5,Tarea,Aplicar las categorías de precio,PVIA,RU-17,RC-021; RC-035,Must
+PV-T6,Tarea,Gestionar inventario y generar reportes,PVIA,RU-15; RU-20,RC-017; RC-018; RC-019; RC-038; RC-025; RC-032; RC-036,Must; Should
+PV-R1,Recurso,Catálogo y atributos técnicos,PVIA,RU-13,RC-013; RC-014,Must
+PV-R2,Recurso,Existencias del inventario,PVIA,RU-15,RC-017; RC-018; RC-019; RC-038,Must
+PV-Q1,Calidad,Respuesta inmediata,PVIA,RU-10,RC-010,Must
+PV-Q2,Calidad,Interfaz comprensible y operable por teclado,PVIA,RU-03; RU-12,RC-003; RC-012,Should
+PV-Q3,Calidad,Asistencia de IA subordinada al vendedor,PVIA,RU-22,RC-027,Must
+PR-G1,Meta,Datos personales de clientes protegidos,Propietario,RU-26,RC-040,Must
+PR-G2,Meta,Información operativa respaldada,Propietario,RU-21,RC-026,Must
+PR-G3,Meta,Acceso limitado según el rol,Propietario,RU-23,RC-028,Must
+PR-G4,Meta,Reglas de precios por categoría respetadas,Propietario,RU-17,RC-021; RC-035,Must
+PR-Q1,Calidad,IA como apoyo al criterio del vendedor,Propietario,RU-22,RC-027,Must
+PR-Q2,Calidad,Compatibilidad con el sistema contable actual,Propietario,RU-25,RC-030; RC-039; RC-041,Must
+AD-G1,Meta,Inventario del sistema conciliado con el físico,Gerencia / administración,RU-24,RC-029; RC-031,Should
+AD-G2,Meta,Decisiones de reposición y pagos apoyadas en reportes,Gerencia / administración,RU-20,RC-025; RC-032; RC-036,Should
+AD-R1,Recurso,Existencias disponibles,Gerencia / administración,RU-15,RC-017; RC-018; RC-019; RC-038,Must
+AD-R2,Recurso,Reportes de ventas y rotación,Gerencia / administración,RU-20,RC-025; RC-032; RC-036,Should
+DG-G1,Meta,Movimientos de inventario registrados,Digitador de inventario,RU-16,RC-020; RC-022,Must
+DG-T1,Tarea,Registrar el ingreso y la salida de productos,Digitador de inventario,RU-16,RC-020; RC-022,Must
+DG-R1,Recurso,Datos de ingreso y salida de productos,Digitador de inventario,RU-16,RC-020; RC-022,Must
+D01,Dependencia (meta),Producto localizado (Personal de mostrador → PVIA),SD,RU-01; RU-02; RU-04,RC-001; RC-002; RC-004,Must
+D02,Dependencia (calidad),Respuesta inmediata en la búsqueda (Personal de mostrador → PVIA),SD,RU-10,RC-010,Must
+D03,Dependencia (calidad),Interfaz comprensible y operable por teclado (Personal de mostrador → PVIA),SD,RU-03; RU-12,RC-003; RC-012,Should
+D04,Dependencia (recurso),Atributos técnicos y catálogo del producto (Personal de mostrador → PVIA),SD,RU-13,RC-013; RC-014,Must
+D05,Dependencia (meta),Opciones de recomendación presentadas (Personal de mostrador → PVIA),SD,RU-06; RU-09,RC-006; RC-009; RC-016,Could; Should
+D06,Dependencia (recurso),Parámetros técnicos de la consulta (PVIA → Personal de mostrador),SD,RU-05; RU-27,RC-005; RC-033,Should; Could
+D07,Dependencia (tarea),Confirmar la factibilidad y decidir la asesoría (PVIA → Personal de mostrador),SD,RU-07; RU-22,RC-007; RC-027,Must
+D08,Dependencia (meta),Pedido de producto agotado registrado (Personal de mostrador → PVIA),SD,RU-08,RC-008; RC-034,Must
+D09,Dependencia (meta),Venta y proforma registradas (Personal de mostrador → PVIA),SD,RU-25; RU-11,RC-030; RC-039; RC-041; RC-011,Must
+D10,Dependencia (recurso),Precio según la categoría del cliente (Personal de mostrador → PVIA),SD,RU-17,RC-021; RC-035,Must
+D11,Dependencia (meta),Orientación para elegir el producto (Cliente final → Personal de mostrador),SD,RU-04; RU-06; RU-09; RU-27,RC-004; RC-006; RC-009; RC-016; RC-033,Must; Could; Should
+D12,Dependencia (recurso),Información de uso y presupuesto (Personal de mostrador → Cliente final),SD,RU-04; RU-06,RC-004; RC-006,Must; Could
+D13,Dependencia (meta),Pedido del producto exacto atendido (Cliente final → Personal de mostrador),SD,RU-08,RC-008; RC-034,Must
+D14,Dependencia (calidad),IA como apoyo al criterio del vendedor (Propietario → PVIA),SD,RU-22,RC-027,Must
+D15,Dependencia (meta),Acceso limitado según el rol (Propietario → PVIA),SD,RU-23,RC-028,Must
+D16,Dependencia (meta),Datos personales de clientes protegidos (Propietario → PVIA),SD,RU-26,RC-040,Must
+D17,Dependencia (meta),Información operativa respaldada (Propietario → PVIA),SD,RU-21,RC-026,Must
+D18,Dependencia (recurso),Existencias disponibles (Gerencia / administración → PVIA),SD,RU-15,RC-017; RC-018; RC-019; RC-038,Must
+D19,Dependencia (recurso),Reportes de ventas y rotación (Gerencia / administración → PVIA),SD,RU-20,RC-025; RC-032; RC-036,Should
+D20,Dependencia (meta),Movimientos de inventario registrados (Digitador de inventario → PVIA),SD,RU-16,RC-020; RC-022,Must
+D21,Dependencia (recurso),Datos de ingreso y salida de productos (PVIA → Digitador de inventario),SD,RU-16,RC-020; RC-022,Must
+D22,Dependencia (meta),Inventario del sistema conciliado con el físico (Gerencia / administración → Digitador de inventario),SD,RU-24,RC-029; RC-031,Should
+RF-G1,Refinamiento AND,"G1 ← G2, G3, G4, T11",Personal de mostrador,RU-01; RU-02; RU-04; RU-13; RU-17; RU-25; RU-12,RC-001; RC-002; RC-004; RC-013; RC-014; RC-021; RC-035; RC-030; RC-039; RC-041; RC-012,Must; Should
+RF-G2,Refinamiento OR,"G2 ← T1, T2, T3",Personal de mostrador,RU-01; RU-02; RU-04,RC-001; RC-002; RC-004,Must
+RF-G3,Refinamiento AND,"G3 ← T4, T5, T6, G5",Personal de mostrador,RU-05; RU-06; RU-09; RU-13; RU-14; RU-08,RC-005; RC-006; RC-009; RC-016; RC-013; RC-014; RC-015; RC-008; RC-034,Should; Could; Must
+RF-G5,Refinamiento OR,"G5 ← T7, T8",Personal de mostrador,RU-14; RU-08; RU-07,RC-015; RC-008; RC-034; RC-007,Should; Must
+RF-G4,Refinamiento AND,"G4 ← T9, T10",Personal de mostrador,RU-17; RU-25; RU-11,RC-021; RC-035; RC-030; RC-039; RC-041; RC-011,Must
+NB-R1-T4,Needed-by,R1 → T4,Personal de mostrador,RU-13,RC-013; RC-014,Must
+NB-R3-T6,Needed-by,R3 → T6,Personal de mostrador,RU-05; RU-27,RC-005; RC-033,Should; Could
+NB-R4-T9,Needed-by,R4 → T9,Personal de mostrador,RU-17,RC-021; RC-035,Must
+NB-R2-T10,Needed-by,R2 → T10,Personal de mostrador,RU-11,RC-011,Must
+C1,Contribución help,T1 → Q1,Personal de mostrador,RU-01; RU-10,RC-001; RC-010,Must
+C2,Contribución make,T11 → Q2,Personal de mostrador,RU-12; RU-03,RC-012; RC-003,Should
+C3,Contribución help,T4 → Q3,Personal de mostrador,RU-13; RU-22,RC-013; RC-014; RC-027,Must
+C4,Contribución hurt,T7 → Q3,Personal de mostrador,RU-14; RU-07,RC-015; RC-007,Should; Must
+C5,Contribución help,T8 → Q3,Personal de mostrador,RU-08; RU-07,RC-008; RC-034; RC-007,Must
