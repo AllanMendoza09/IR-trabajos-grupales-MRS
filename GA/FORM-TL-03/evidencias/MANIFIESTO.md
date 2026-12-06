@@ -7,4 +7,4 @@ Los siguientes valores identifican los bytes de los artefactos publicados del mo
 | Archivo | SHA-256 | Observación |
 |---|---|---|
 | `modelo/pfc_casos_uso.mdj` | `2a8db371645ee7a5f3165473f8aa159a68a28204e31a057d7144e37308122dae` | Fuente editable de StarUML. |
-| `figuras/cu_general.png` | `7d39f2d1cb611b22ce4d6e08558e743379b63392c6fe33c67e2e4fa211d9dd87` | Representación gráfica del modelo (1376 × 768 píxeles, PNG). |
+| `figuras/cu_general.png` | `d2a78eb1ba28ae639eba681cba3c6ae35bdb805480be44c106ad3da8dd13f514` | Captura del modelo en StarUML con calidad visual mejorada mediante Gemini (1376 × 768 píxeles, formato interno JPEG). |
