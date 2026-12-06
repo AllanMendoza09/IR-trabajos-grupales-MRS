@@ -1,2 +1,309 @@
 \section{Modelado i* 2.0: modelos SD y SR}
 \label{sec:istar}
+
+\subsection{Presentación del modelado de metas}
+\label{sec:istar-presentacion}
+En esta sección representamos las intenciones de los actores del PVIA mediante i* 2.0, siguiendo el lenguaje definido por Dalpiaz, Franch y Horkoff~\cite{dalpiaz2016istar} y el marco original de Yu~\cite{yu1997early}. Elaboramos dos modelos complementarios: el modelo de dependencias estratégicas (SD), que muestra qué espera cada actor de los demás, y el modelo de razón estratégica (SR), que abre el detalle intencional de un actor principal. Los fundamentos conceptuales se resumen en la sección~\ref{sec:metas-escenarios}.
+
+Partimos de las doce partes interesadas SH-01 a SH-12 del análisis de la sección~\ref{sec:partes-interesadas} (tabla~\ref{tab:stakeholders-actualizados}), de los 27 requisitos únicos RU-01 a RU-27 y de su priorización MoSCoW (tabla~\ref{tab:priorizacion-moscow}). Cada elemento de los modelos remite a uno o más requisitos únicos y, a través de ellos, a los requisitos crudos y a las actas de elicitación. Los modelos cubren 25 de los 27 requisitos únicos; RU-18 y RU-19 quedan fuera porque la priorización los clasificó como \emph{Won't} para el núcleo inicial. Los modelos se elaboraron en draw.io y se conservan en \texttt{modelos/istar\_sd.drawio} y \texttt{modelos/istar\_sr.drawio}; sus figuras se exportaron a \texttt{figuras/}.
+
+\subsection{Selección de actores}
+\label{sec:istar-actores}
+Seleccionamos seis actores a partir de las partes interesadas: cinco roles y la propia PVIA. Los criterios fueron la cercanía al uso del sistema, el poder de decisión indicado en el mapa poder--interés y el número de requisitos únicos en los que participa cada parte interesada. La tabla~\ref{tab:istar-seleccion} resume la justificación. Representamos a las personas como roles y no como agentes, porque la evidencia no identifica individuos y porque el análisis de partes interesadas advierte que no se ha establecido si los participantes de los cuestionarios coinciden con los entrevistados.
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.147\linewidth}>{\raggedright\arraybackslash}p{0.064\linewidth}>{\raggedright\arraybackslash}p{0.120\linewidth}>{\raggedright\arraybackslash}p{0.570\linewidth}@{}}
+\caption{Selección de actores del modelo i* 2.0}\label{tab:istar-seleccion}\\
+\toprule Actor & Tipo i* & Parte interesada & Justificación \\
+\midrule\endfirsthead
+\toprule Actor & Tipo i* & Parte interesada & Justificación \\
+\midrule\endhead
+\bottomrule\endfoot
+Personal de mostrador & Rol & SH-01, SH-04 & Usa el sistema en la atención; evidencia directa de ACTA-ELI-CAJ-01, ACTA-ELI-CAJ-02 y de los cuestionarios CJ01 y CJ02. Aparece en 19 y 9 requisitos únicos; comparten, entre otros, RU-10, RU-12 y RU-13, por lo que los agrupamos en un rol. \\
+Cliente final & Rol & SH-07 & Destinatario de la asesoría, del precio y del pedido de productos agotados; participa en 8 requisitos únicos. \\
+Propietario & Rol & SH-03 & Poder alto e interés alto; decide recursos y condiciones del software; participa en 11 requisitos únicos (ACTA-ELI-ADM-01). \\
+Gerencia / administración & Rol & SH-02 & Poder alto e interés alto; coordina pedidos, rotación y reposición; participa en 7 requisitos únicos. \\
+Digitador de inventario & Rol & SH-05 & Opera los datos de inventario; participa en 4 requisitos únicos; no fue entrevistado directamente. \\
+PVIA & Actor & sistema por construir & No es una parte interesada: es el sistema al que se dirigen las dependencias de los demás actores; lo representamos como actor porque aún no se define su estructura interna. \\
+\end{longtable}
+\endgroup
+
+No incorporamos como actores a SH-06 ni a SH-08 a SH-12. El cliente integrador y el cliente corporativo con crédito se consultan a través de administración o del mostrador; el técnico de campo no opera el sistema; el proveedor del sistema contable, el SRI y los proveedores de materiales no fueron contactados directamente. Para ninguno de ellos tenemos evidencia suficiente de intenciones propias que justifique modelarlos en esta etapa.
+
+\subsection{Actores e intenciones}
+\label{sec:istar-intenciones}
+La tabla~\ref{tab:istar-actores} presenta las metas, tareas, recursos y calidades de cada actor con su trazabilidad hacia los requisitos únicos. Los identificadores del personal de mostrador (G, T, R y Q) coinciden con los de la figura~\ref{fig:istar-sr}; los de los demás actores usan el prefijo del actor (CL, PR, AD, DG y PV). Cuando la evidencia no respalda tareas, recursos o calidades de un actor, lo indicamos y no las suponemos. La última columna recoge los aspectos que pueden afectar el cumplimiento de sus intenciones; i* 2.0 no define un constructo de vulnerabilidad, por lo que los documentamos como texto con su fuente.
+
+\begingroup\tiny\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.101\linewidth}>{\raggedright\arraybackslash}p{0.184\linewidth}>{\raggedright\arraybackslash}p{0.202\linewidth}>{\raggedright\arraybackslash}p{0.193\linewidth}>{\raggedright\arraybackslash}p{0.202\linewidth}@{}}
+\caption{Actores e intenciones del modelo i* 2.0}\label{tab:istar-actores}\\
+\toprule Actor & Metas & Tareas & Recursos y calidades & Vulnerabilidades \\
+\midrule\endfirsthead
+\toprule Actor & Metas & Tareas & Recursos y calidades & Vulnerabilidades \\
+\midrule\endhead
+\bottomrule\endfoot
+\textbf{Cliente final}\newline Rol; SH-07 & CL-G1: Orientación para elegir el producto obtenida (RU-04, RU-06)\newline CL-G2: Producto exacto obtenido aunque esté agotado (RU-08) & Sin tareas respaldadas por la evidencia. & CL-R1: Información de uso y presupuesto (RU-04, RU-06)\newline CL-Q1: Precio acorde con su categoría (RU-17) & Tres de cuatro clientes encuestados mencionan acudir a otros establecimientos cuando no encuentran un producto (Q-CL10); no se comprobó el subtipo comercial de CL01 a CL04. \\
+\midrule
+\textbf{Personal de mostrador}\newline Rol; SH-01, SH-04 & G1: Cliente atendido en mostrador (RU-01, RU-02, RU-04, RU-08, RU-13, RU-17, RU-25)\newline G2: Producto localizado (RU-01, RU-02, RU-04)\newline G3: Cliente asesorado (RU-05, RU-06, RU-09, RU-13, RU-27)\newline G4: Venta registrada (RU-17, RU-25, RU-11)\newline G5: Faltante de producto atendido (RU-07, RU-08, RU-14) & T1: Buscar el producto por código (RU-01)\newline T2: Explorar y filtrar por sección o categoría (RU-02)\newline T3: Aclarar términos coloquiales con uso y ubicación (RU-04)\newline T4: Consultar atributos técnicos y catálogo (RU-13)\newline T5: Solicitar los parámetros técnicos de la consulta (RU-05, RU-27)\newline T6: Presentar opciones y complementos (RU-06, RU-09)\newline T7: Consultar productos técnicamente equivalentes (RU-14)\newline T8: Registrar pedido del producto exacto (24 a 48 h) (RU-08)\newline T9: Aplicar el precio de la categoría del cliente (RU-17)\newline T10: Registrar la venta y emitir la proforma (RU-25, RU-11)\newline T11: Operar la consulta y la venta con el teclado (RU-12) & R1: Atributos técnicos y catálogo [D04] (RU-13)\newline R2: Impresora de oficina (RU-11)\newline R3: Parámetros técnicos de la consulta [D06] (RU-05, RU-27)\newline R4: Precio según la categoría del cliente [D10] (RU-17)\newline Q1: Respuesta inmediata (RU-10)\newline Q2: Interfaz comprensible y operable (RU-03, RU-12)\newline Q3: Asesoría técnicamente segura (RU-07, RU-22) & Las cajeras ofrecen criterios distintos sobre sustitutos (CAJ-01 y CAJ-02) y respuestas dispares sobre búsqueda coloquial y dudas técnicas (Q-CJ03 y Q-CJ06); la evidencia de dos cajeros no permite generalizar a todo el personal. \\
+\midrule
+\textbf{PVIA}\newline Actor; sistema por construir & PV-G1: Producto localizado (RU-01, RU-02, RU-04)\newline PV-G2: Opciones de recomendación presentadas (RU-05, RU-06, RU-09)\newline PV-G3: Pedido de producto agotado registrado (RU-08)\newline PV-G4: Venta y proforma registradas (RU-25, RU-11)\newline PV-G5: Movimientos de inventario registrados (RU-16)\newline PV-G6: Acceso limitado según el rol (RU-23)\newline PV-G7: Datos personales de clientes protegidos (RU-26)\newline PV-G8: Información operativa respaldada (RU-21) & PV-T1: Buscar por código y explorar por sección (RU-01, RU-02)\newline PV-T2: Guiar la consulta ante términos ambiguos (RU-04)\newline PV-T3: Mostrar atributos técnicos del producto (RU-13)\newline PV-T4: Consultar productos equivalentes en modo informativo (RU-14)\newline PV-T5: Aplicar las categorías de precio (RU-17)\newline PV-T6: Gestionar inventario y generar reportes (RU-15, RU-20) & PV-R1: Catálogo y atributos técnicos (RU-13)\newline PV-R2: Existencias del inventario (RU-15)\newline PV-Q1: Respuesta inmediata (RU-10)\newline PV-Q2: Interfaz comprensible y operable por teclado (RU-03, RU-12)\newline PV-Q3: Asistencia de IA subordinada al vendedor (RU-22) & Depende de la coherencia entre el inventario registrado y el físico (RU-24) y de la compatibilidad con el sistema contable actual, cuya integración con la facturación no está confirmada (RU-19). \\
+\midrule
+\textbf{Propietario}\newline Rol; SH-03 & PR-G1: Datos personales de clientes protegidos (RU-26)\newline PR-G2: Información operativa respaldada (RU-21)\newline PR-G3: Acceso limitado según el rol (RU-23)\newline PR-G4: Reglas de precios por categoría respetadas (RU-17) & Sin tareas respaldadas por la evidencia. & PR-Q1: IA como apoyo al criterio del vendedor (RU-22)\newline PR-Q2: Compatibilidad con el sistema contable actual (RU-25) & El criterio sobre sustitutos aún debe consultarse con él antes de acordar el comportamiento de la recomendación; no se estableció si AD01 corresponde a la gerente o al propietario. \\
+\midrule
+\textbf{Gerencia / administración}\newline Rol; SH-02 & AD-G1: Inventario del sistema conciliado con el físico (RU-24)\newline AD-G2: Decisiones de reposición y pagos apoyadas en reportes (RU-20) & Sin tareas respaldadas por la evidencia. & AD-R1: Existencias disponibles (RU-15)\newline AD-R2: Reportes de ventas y rotación (RU-20) & La evidencia directa proviene de ADM-01 y de AD01 por rol; no se identificó si AD01 es la gerente. \\
+\midrule
+\textbf{Digitador de inventario}\newline Rol; SH-05 & DG-G1: Movimientos de inventario registrados (RU-16) & DG-T1: Registrar el ingreso y la salida de productos (RU-16) & DG-R1: Datos de ingreso y salida de productos (RU-16) & No se entrevistó directamente; su evidencia procede de la entrevista con administración (RC-020 y RC-029). \\
+\midrule
+\end{longtable}
+\endgroup
+
+\subsection{Elementos intencionales y notación}
+\label{sec:istar-elementos}
+Usamos la notación de i* 2.0~\cite{dalpiaz2016istar}. Una \emph{meta} es un estado de cosas que el actor quiere lograr y que tiene criterios claros de logro; una \emph{tarea} es una acción que el actor quiere ejecutar, normalmente para alcanzar una meta; un \emph{recurso} es una entidad física o informacional que el actor necesita para realizar una tarea; una \emph{calidad} es un atributo cuyo nivel de logro el actor desea. En los diagramas representamos las metas como óvalos, las tareas como hexágonos, los recursos como rectángulos y las calidades como nubes. Los roles se dibujan como círculos con una línea curva en la parte inferior y el actor genérico como círculo sin marca; la PVIA es un actor genérico. El contorno gris del SR es el límite del actor.
+
+En el SD cada dependencia va del dependedor al dependum y de este al dependido; usamos la punta de flecha para indicar esa dirección, que en la guía corresponde al símbolo D. El tipo del dependum determina la libertad que el dependedor deja al dependido: en una meta o una calidad el dependido elige cómo lograrla, en una tarea debe ejecutarla de forma prescrita y en un recurso solo debe ponerlo a disposición. Omitimos los elementos internos que originan y satisfacen cada dependencia (dependerElmt y dependeeElmt), como la guía permite para una vista SD inicial. En el SR, el refinamiento AND exige cumplir todos los hijos y el OR al menos uno; el refinamiento se dibuja desde los hijos hacia el padre, con terminación en T para AND y flecha simple para OR. La relación necesitado-por (needed-by) une un recurso con la tarea que lo requiere y termina en círculo. Las contribuciones \emph{make}, \emph{help}, \emph{hurt} y \emph{break} aportan evidencia positiva suficiente, positiva débil, negativa débil y negativa suficiente a una calidad.
+
+\subsection{Modelo de dependencias estratégicas (SD)}
+\label{sec:istar-sd}
+La figura~\ref{fig:istar-sd} muestra el modelo SD con los seis actores y las 22 dependencias D01 a D22. Las dependencias que parten de otros actores hacia la PVIA expresan qué espera cada actor del sistema; las que parten de la PVIA hacia el personal de mostrador (D06 y D07) y hacia el digitador de inventario (D21) expresan lo que el sistema necesita de las personas para funcionar. Ningún dependum se repite entre dependencias y ningún actor depende de sí mismo, como exige la guía de i* 2.0.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[angle=90,height=0.86\textheight]{figuras/istar_sd.png}
+\caption{Modelo SD del PVIA en i* 2.0.}
+\label{fig:istar-sd}
+\end{figure}
+
+La tabla~\ref{tab:istar-dependencias} detalla cada dependencia. Para identificar el tipo de dependum preguntamos qué libertad deja el dependedor. Por ejemplo, D01 es una meta porque el personal de mostrador solo necesita que el producto quede localizado y deja a la PVIA decidir cómo; D04 es un recurso porque exige que los atributos técnicos estén disponibles en pantalla; D07 es una tarea porque el requisito prescribe que la factibilidad de una sustitución se confirme antes de recomendarla; y D02 es una calidad porque la rapidez de la búsqueda admite grados. Las dependencias D11 a D13 vinculan al cliente final con el mostrador, D14 a D17 recogen las condiciones del propietario sobre la IA, el acceso, los datos y el respaldo, y D18 a D22 conectan a administración y al digitador con el inventario.
+
+\begingroup\tiny\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.037\linewidth}>{\raggedright\arraybackslash}p{0.092\linewidth}>{\raggedright\arraybackslash}p{0.156\linewidth}>{\raggedright\arraybackslash}p{0.055\linewidth}>{\raggedright\arraybackslash}p{0.092\linewidth}>{\raggedright\arraybackslash}p{0.092\linewidth}>{\raggedright\arraybackslash}p{0.350\linewidth}@{}}
+\caption{Dependencias del modelo SD}\label{tab:istar-dependencias}\\
+\toprule ID & Dependedor & Dependum & Tipo & Dependido & Requisitos & Justificación \\
+\midrule\endfirsthead
+\toprule ID & Dependedor & Dependum & Tipo & Dependido & Requisitos & Justificación \\
+\midrule\endhead
+\bottomrule\endfoot
+D01 & Personal de mostrador & Producto localizado & Meta & PVIA & RU-01, RU-02, RU-04 & El personal de mostrador necesita ubicar el producto por código, sección o consulta guiada y deja a la PVIA la forma de lograrlo. \\
+D02 & Personal de mostrador & Respuesta inmediata en la búsqueda & Calidad & PVIA & RU-10 & La atención en mostrador exige respuesta inmediata a la búsqueda; el grado de rapidez queda a cargo de la PVIA. \\
+D03 & Personal de mostrador & Interfaz comprensible y operable por teclado & Calidad & PVIA & RU-03, RU-12 & El personal de mostrador requiere una interfaz comprensible y utilizable sin ratón. \\
+D04 & Personal de mostrador & Atributos técnicos y catálogo del producto & Recurso & PVIA & RU-13 & El vendedor necesita disponer en pantalla de modelo, potencia, dimensiones y especificaciones para responder consultas técnicas. \\
+D05 & Personal de mostrador & Opciones de recomendación presentadas & Meta & PVIA & RU-06, RU-09 & La PVIA debe presentar opciones según la necesidad técnica y el presupuesto, y sugerir complementos durante la venta. \\
+D06 & PVIA & Parámetros técnicos de la consulta & Recurso & Personal de mostrador & RU-05, RU-27 & La PVIA no puede recomendar sin los parámetros (succión, altura, HP, calibre); solo el personal de mostrador los obtiene del cliente. \\
+D07 & PVIA & Confirmar la factibilidad y decidir la asesoría & Tarea & Personal de mostrador & RU-07, RU-22 & La PVIA solo apoya el criterio del vendedor y no sustituye productos sin confirmar su factibilidad; la tarea queda prescrita al personal de mostrador. \\
+D08 & Personal de mostrador & Pedido de producto agotado registrado & Meta & PVIA & RU-08 & Ante un producto exacto agotado se requiere registrar el pedido con entrega de 24 a 48 horas y anticipo opcional del 50 \%. \\
+D09 & Personal de mostrador & Venta y proforma registradas & Meta & PVIA & RU-25, RU-11 & El registro de ventas y la emisión de proformas se hacen con la impresora de oficina y compatibilidad con el sistema contable actual. \\
+D10 & Personal de mostrador & Precio según la categoría del cliente & Recurso & PVIA & RU-17 & El mostrador necesita el precio de la categoría aplicable (final, integrador o especial) respetando precios sugeridos. \\
+D11 & Cliente final & Orientación para elegir el producto & Meta & Personal de mostrador & RU-04, RU-06, RU-09, RU-27 & El cliente final espera ser orientado, incluidos términos ambiguos, complementos y calibre, y no define cómo se logra. \\
+D12 & Personal de mostrador & Información de uso y presupuesto & Recurso & Cliente final & RU-04, RU-06 & Para orientar, el personal de mostrador necesita que el cliente indique uso, ubicación y presupuesto. \\
+D13 & Cliente final & Pedido del producto exacto atendido & Meta & Personal de mostrador & RU-08 & Si el producto no está disponible, el cliente final espera que se gestione el pedido del producto exacto. \\
+D14 & Propietario & IA como apoyo al criterio del vendedor & Calidad & PVIA & RU-22 & El propietario condiciona el módulo de IA a apoyar y no reemplazar la decisión del vendedor y del técnico. \\
+D15 & Propietario & Acceso limitado según el rol & Meta & PVIA & RU-23 & El propietario requiere restringir el acceso por rol y excluir el acceso directo de técnicos de campo. \\
+D16 & Propietario & Datos personales de clientes protegidos & Meta & PVIA & RU-26 & El tratamiento de datos personales debe cumplir la normativa aplicable. \\
+D17 & Propietario & Información operativa respaldada & Meta & PVIA & RU-21 & El respaldo periódico protege la información ante fallos o pérdida del equipo local. \\
+D18 & Gerencia / administración & Existencias disponibles & Recurso & PVIA & RU-15 & La administración necesita consultar existencias considerando rotación, ciclos estacionales y unidades de despacho. \\
+D19 & Gerencia / administración & Reportes de ventas y rotación & Recurso & PVIA & RU-20 & Los reportes apoyan las decisiones de reposición y la programación de pagos a proveedores. \\
+D20 & Digitador de inventario & Movimientos de inventario registrados & Meta & PVIA & RU-16 & El digitador necesita que el sistema permita registrar ingresos y salidas con los datos de la operación. \\
+D21 & PVIA & Datos de ingreso y salida de productos & Recurso & Digitador de inventario & RU-16 & La PVIA depende de que el digitador aporte los datos de cada movimiento para mantener existencias trazables. \\
+D22 & Gerencia / administración & Inventario del sistema conciliado con el físico & Meta & Digitador de inventario & RU-24 & La administración espera coherencia entre las existencias registradas y el inventario en percha. \\
+\end{longtable}
+\endgroup
+
+\subsection{Modelo de razón estratégica (SR) del personal de mostrador}
+\label{sec:istar-sr}
+Elegimos al personal de mostrador como actor principal del SR por tres razones. Es el usuario directo del sistema según el análisis de partes interesadas; SH-01 aparece en 19 de los 27 requisitos únicos, más que cualquier otra parte interesada; y su evidencia es directa, procedente de dos entrevistas y de los cuestionarios de cajeros. Además concentra la mayor parte de las dependencias del SD (D01 a D13), de modo que su SR permite explicar cómo se logran internamente las metas que delega en la PVIA.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[angle=90,height=0.86\textheight]{figuras/istar_sr.png}
+\caption{Modelo SR del personal de mostrador en i* 2.0.}
+\label{fig:istar-sr}
+\end{figure}
+
+La meta raíz G1, \emph{Cliente atendido en mostrador}, es una síntesis del equipo a partir de las metas hijas y se descompone en AND en G2 (producto localizado), G3 (cliente asesorado), G4 (venta registrada) y la tarea T11 (operar con teclado), porque las cuatro son necesarias para completar la atención. G2 se descompone en OR en tres formas alternativas de localizar un producto: por código (T1), por sección (T2) o aclarando un término coloquial (T3). G3 se descompone en AND en consultar atributos (T4), solicitar parámetros (T5), presentar opciones y complementos (T6) y atender el faltante (G5). G5 es una decisión OR: consultar equivalentes (T7) o registrar el pedido del producto exacto (T8). G4 se descompone en AND en aplicar el precio de la categoría (T9) y registrar la venta con su proforma (T10). Los recursos R1 a R4 se vinculan con las tareas que los necesitan; R1, R3 y R4 provienen de dependencias de la PVIA (D04, D06 y D10, respectivamente).
+
+Las calidades son tres: respuesta inmediata (Q1), interfaz comprensible y operable (Q2) y asesoría técnicamente segura (Q3). Las contribuciones de la tabla~\ref{tab:istar-sr-contrib} se limitan a las que los requisitos sustentan. La contribución C4 es negativa débil: consultar equivalentes (RU-14) sin condicionamiento choca con evitar sustituciones sin factibilidad confirmada (RU-07), conflicto que ya analizamos en la sección~\ref{subsec:analisis-conflictos}; su resolución propuesta, consultar en modo informativo, modifica esa contribución en lugar de eliminar la tarea. No empleamos vínculos \emph{break} porque ningún requisito aporta evidencia negativa suficiente.
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.221\linewidth}>{\raggedright\arraybackslash}p{0.285\linewidth}>{\raggedright\arraybackslash}p{0.074\linewidth}>{\raggedright\arraybackslash}p{0.267\linewidth}@{}}
+\caption{Refinamientos y relaciones necesitado-por del SR}\label{tab:istar-sr-relaciones}\\
+\toprule Relación & Origen (hijos o recurso) & Destino & Requisitos \\
+\midrule\endfirsthead
+\toprule Relación & Origen (hijos o recurso) & Destino & Requisitos \\
+\midrule\endhead
+\bottomrule\endfoot
+Refinamiento AND & G2, G3, G4, T11 & G1 & RU-01, RU-02, RU-04, RU-13, RU-17, RU-25, RU-12 \\
+Refinamiento OR & T1, T2, T3 & G2 & RU-01, RU-02, RU-04 \\
+Refinamiento AND & T4, T5, T6, G5 & G3 & RU-05, RU-06, RU-09, RU-13, RU-14, RU-08 \\
+Refinamiento OR & T7, T8 & G5 & RU-14, RU-08, RU-07 \\
+Refinamiento AND & T9, T10 & G4 & RU-17, RU-25, RU-11 \\
+Necesitado por (needed-by) & R1 & T4 & RU-13 \\
+Necesitado por (needed-by) & R3 & T6 & RU-05, RU-27 \\
+Necesitado por (needed-by) & R4 & T9 & RU-17 \\
+Necesitado por (needed-by) & R2 & T10 & RU-11 \\
+\end{longtable}
+\endgroup
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.046\linewidth}>{\raggedright\arraybackslash}p{0.055\linewidth}>{\raggedright\arraybackslash}p{0.055\linewidth}>{\raggedright\arraybackslash}p{0.064\linewidth}>{\raggedright\arraybackslash}p{0.129\linewidth}>{\raggedright\arraybackslash}p{0.534\linewidth}@{}}
+\caption{Contribuciones a calidades en el SR}\label{tab:istar-sr-contrib}\\
+\toprule ID & Origen & Calidad & Tipo & Requisitos & Justificación \\
+\midrule\endfirsthead
+\toprule ID & Origen & Calidad & Tipo & Requisitos & Justificación \\
+\midrule\endhead
+\bottomrule\endfoot
+C1 & T1 & Q1 & help & RU-01, RU-10 & La búsqueda por código reduce el tiempo de consulta frente a la búsqueda manual en catálogos (priorización MoSCoW de RU-01). \\
+C2 & T11 & Q2 & make & RU-12, RU-03 & Operar con teclado sin ratón es la forma directa de lograr la operación ágil que exige RU-12. \\
+C3 & T4 & Q3 & help & RU-13, RU-22 & Mostrar los atributos técnicos da respaldo al vendedor para asesorar y mantener su criterio. \\
+C4 & T7 & Q3 & hurt & RU-14, RU-07 & Consultar equivalentes (RU-14) sin condicionamiento choca con evitar sustituciones sin factibilidad confirmada (RU-07); es el conflicto analizado en la sección de análisis de conflictos. \\
+C5 & T8 & Q3 & help & RU-08, RU-07 & Pedir el producto exacto evita la sustitución sin factibilidad confirmada. \\
+\end{longtable}
+\endgroup
+
+\subsection{Especificación textual de las metas principales}
+\label{sec:istar-metas}
+Redactamos cada meta principal como un estado de cosas alcanzado, indicando el actor que la persigue, los requisitos que la respaldan y los elementos de los modelos que la representan (tabla~\ref{tab:istar-metas}). Consideramos metas principales las cinco metas del SR (G1 a G5) y las metas que actúan como dependum en el SD. No presentamos esta redacción como una aplicación de las siete reglas de documentación de metas de Pohl~\cite{pohl2025}, porque la formulación de esas reglas no figura en las fuentes del repositorio y no la reproducimos de memoria.
+
+\begingroup\tiny\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.037\linewidth}>{\raggedright\arraybackslash}p{0.138\linewidth}>{\raggedright\arraybackslash}p{0.377\linewidth}>{\raggedright\arraybackslash}p{0.110\linewidth}>{\raggedright\arraybackslash}p{0.221\linewidth}@{}}
+\caption{Especificación textual de las metas principales}\label{tab:istar-metas}\\
+\toprule Meta & Actor & Redacción & Requisitos & Elementos en los modelos \\
+\midrule\endfirsthead
+\toprule Meta & Actor & Redacción & Requisitos & Elementos en los modelos \\
+\midrule\endhead
+\bottomrule\endfoot
+G1 & Personal de mostrador & El personal de mostrador atiende la consulta y la venta del cliente: ubica el producto, lo asesora y registra la venta. & RU-01, RU-02, RU-04, RU-08, RU-13, RU-17, RU-25 & SR: G1, G2, G3, G4, T11 \\
+G2 & Personal de mostrador & El producto solicitado queda ubicado mediante su código, su sección o una consulta guiada. & RU-01, RU-02, RU-04 & SR: G2; SD: D01 \\
+G3 & Personal de mostrador & El cliente recibe asesoría técnica con opciones y complementos acordes con su necesidad y su presupuesto. & RU-05, RU-06, RU-09, RU-13, RU-27 & SR: G3; SD: D05, D06, D11 \\
+G4 & Personal de mostrador & La venta queda registrada con el precio de la categoría del cliente y con su proforma emitida. & RU-17, RU-25, RU-11 & SR: G4; SD: D09, D10 \\
+G5 & Personal de mostrador & Ante un producto no disponible, el cliente recibe información de equivalentes o queda registrado el pedido del producto exacto, sin sustituir sin confirmar la factibilidad. & RU-07, RU-08, RU-14 & SR: G5, Q3; SD: D07, D08, D13 \\
+D05 & PVIA (dependum de Personal de mostrador) & La PVIA presenta opciones de recomendación según la necesidad técnica y el presupuesto, y sugiere complementos durante la venta. & RU-06, RU-09 & SD: D05; SR: G3, T6 \\
+D08 & PVIA (dependum de Personal de mostrador) & Queda registrado el pedido de un producto exacto agotado, con entrega estimada de 24 a 48 horas y anticipo opcional del 50 \%. & RU-08 & SD: D08; SR: T8 \\
+D09 & PVIA (dependum de Personal de mostrador) & Quedan registradas la venta y la proforma, con la impresora de oficina y compatibilidad con el sistema contable actual. & RU-25, RU-11 & SD: D09; SR: G4, T10, R2 \\
+D11 & Personal de mostrador (dependum de Cliente final) & El cliente final recibe orientación para elegir el producto, incluidos términos ambiguos, complementos y calibre. & RU-04, RU-06, RU-09, RU-27 & SD: D11; SR: G3 \\
+D13 & Personal de mostrador (dependum de Cliente final) & Queda atendido el pedido del producto exacto que el cliente no encontró disponible. & RU-08 & SD: D13; SR: T8 \\
+D15 & PVIA (dependum de Propietario) & El acceso al sistema queda limitado según el rol, sin acceso directo de los técnicos de campo. & RU-23 & SD: D15; actor PR: PR-G3 \\
+D16 & PVIA (dependum de Propietario) & Los datos personales de los clientes quedan protegidos conforme a la normativa aplicable. & RU-26 & SD: D16; actor PR: PR-G1 \\
+D17 & PVIA (dependum de Propietario) & La información operativa queda respaldada de forma periódica. & RU-21 & SD: D17; actor PR: PR-G2 \\
+D20 & PVIA (dependum de Digitador de inventario) & Los ingresos y las salidas de productos quedan registrados con los datos de la operación. & RU-16 & SD: D20; actores DG: DG-G1; PV: PV-G5 \\
+D22 & Digitador de inventario (dependum de Gerencia / administración) & Las existencias registradas en el sistema quedan coherentes con el inventario físico en percha. & RU-24 & SD: D22; actor AD: AD-G1 \\
+\end{longtable}
+\endgroup
+
+\subsection{Trazabilidad}
+\label{sec:istar-trazabilidad}
+La tabla~\ref{tab:istar-trazabilidad} relaciona 95 elementos del modelo (actores intencionales, dependencias, refinamientos, relaciones necesitado-por y contribuciones) con los requisitos únicos, los requisitos crudos de origen y la categoría MoSCoW. Los requisitos crudos se obtuvieron de las columnas de fuente de \texttt{datos/requisitos\_unicos.csv}; la misma matriz se conserva en \texttt{datos/trazabilidad\_istar.csv}. Los requisitos RU-06 y RU-27 son \emph{Could} y RU-03, RU-05, RU-09, RU-12, RU-14, RU-20 y RU-24 son \emph{Should}; los elementos que dependen únicamente de ellos son candidatos a posponerse si el alcance se reduce.
+
+\begingroup\tiny\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.064\linewidth}>{\raggedright\arraybackslash}p{0.120\linewidth}>{\raggedright\arraybackslash}p{0.304\linewidth}>{\raggedright\arraybackslash}p{0.138\linewidth}>{\raggedright\arraybackslash}p{0.175\linewidth}>{\raggedright\arraybackslash}p{0.064\linewidth}@{}}
+\caption{Matriz de trazabilidad de los modelos i* 2.0}\label{tab:istar-trazabilidad}\\
+\toprule ID & Tipo & Elemento & Requisitos únicos & Requisitos crudos & MoSCoW \\
+\midrule\endfirsthead
+\toprule ID & Tipo & Elemento & Requisitos únicos & Requisitos crudos & MoSCoW \\
+\midrule\endhead
+\bottomrule\endfoot
+CL-G1 & Meta & Orientación para elegir el producto obtenida & RU-04, RU-06 & RC-004, RC-006 & Must/Could \\
+CL-G2 & Meta & Producto exacto obtenido aunque esté agotado & RU-08 & RC-008, RC-034 & Must \\
+CL-R1 & Recurso & Información de uso y presupuesto & RU-04, RU-06 & RC-004, RC-006 & Must/Could \\
+CL-Q1 & Calidad & Precio acorde con su categoría & RU-17 & RC-021, RC-035 & Must \\
+G1 & Meta & Cliente atendido en mostrador & RU-01, RU-02, RU-04, RU-08, RU-13, RU-17, RU-25 & RC-001, RC-002, RC-004, RC-008, RC-034, RC-013, RC-014, RC-021, RC-035, RC-030, RC-039, RC-041 & Must \\
+G2 & Meta & Producto localizado & RU-01, RU-02, RU-04 & RC-001, RC-002, RC-004 & Must \\
+G3 & Meta & Cliente asesorado & RU-05, RU-06, RU-09, RU-13, RU-27 & RC-005, RC-006, RC-009, RC-016, RC-013, RC-014, RC-033 & Should/Could/Must \\
+G4 & Meta & Venta registrada & RU-17, RU-25, RU-11 & RC-021, RC-035, RC-030, RC-039, RC-041, RC-011 & Must \\
+G5 & Meta & Faltante de producto atendido & RU-07, RU-08, RU-14 & RC-007, RC-008, RC-034, RC-015 & Must/Should \\
+T1 & Tarea & Buscar el producto por código & RU-01 & RC-001 & Must \\
+T2 & Tarea & Explorar y filtrar por sección o categoría & RU-02 & RC-002 & Must \\
+T3 & Tarea & Aclarar términos coloquiales con uso y ubicación & RU-04 & RC-004 & Must \\
+T4 & Tarea & Consultar atributos técnicos y catálogo & RU-13 & RC-013, RC-014 & Must \\
+T5 & Tarea & Solicitar los parámetros técnicos de la consulta & RU-05, RU-27 & RC-005, RC-033 & Should/Could \\
+T6 & Tarea & Presentar opciones y complementos & RU-06, RU-09 & RC-006, RC-009, RC-016 & Could/Should \\
+T7 & Tarea & Consultar productos técnicamente equivalentes & RU-14 & RC-015 & Should \\
+T8 & Tarea & Registrar pedido del producto exacto (24 a 48 h) & RU-08 & RC-008, RC-034 & Must \\
+T9 & Tarea & Aplicar el precio de la categoría del cliente & RU-17 & RC-021, RC-035 & Must \\
+T10 & Tarea & Registrar la venta y emitir la proforma & RU-25, RU-11 & RC-030, RC-039, RC-041, RC-011 & Must \\
+T11 & Tarea & Operar la consulta y la venta con el teclado & RU-12 & RC-012 & Should \\
+R1 & Recurso & Atributos técnicos y catálogo [D04] & RU-13 & RC-013, RC-014 & Must \\
+R2 & Recurso & Impresora de oficina & RU-11 & RC-011 & Must \\
+R3 & Recurso & Parámetros técnicos de la consulta [D06] & RU-05, RU-27 & RC-005, RC-033 & Should/Could \\
+R4 & Recurso & Precio según la categoría del cliente [D10] & RU-17 & RC-021, RC-035 & Must \\
+Q1 & Calidad & Respuesta inmediata & RU-10 & RC-010 & Must \\
+Q2 & Calidad & Interfaz comprensible y operable & RU-03, RU-12 & RC-003, RC-012 & Should \\
+Q3 & Calidad & Asesoría técnicamente segura & RU-07, RU-22 & RC-007, RC-027 & Must \\
+PV-G1 & Meta & Producto localizado & RU-01, RU-02, RU-04 & RC-001, RC-002, RC-004 & Must \\
+PV-G2 & Meta & Opciones de recomendación presentadas & RU-05, RU-06, RU-09 & RC-005, RC-006, RC-009, RC-016 & Should/Could \\
+PV-G3 & Meta & Pedido de producto agotado registrado & RU-08 & RC-008, RC-034 & Must \\
+PV-G4 & Meta & Venta y proforma registradas & RU-25, RU-11 & RC-030, RC-039, RC-041, RC-011 & Must \\
+PV-G5 & Meta & Movimientos de inventario registrados & RU-16 & RC-020, RC-022 & Must \\
+PV-G6 & Meta & Acceso limitado según el rol & RU-23 & RC-028 & Must \\
+PV-G7 & Meta & Datos personales de clientes protegidos & RU-26 & RC-040 & Must \\
+PV-G8 & Meta & Información operativa respaldada & RU-21 & RC-026 & Must \\
+PV-T1 & Tarea & Buscar por código y explorar por sección & RU-01, RU-02 & RC-001, RC-002 & Must \\
+PV-T2 & Tarea & Guiar la consulta ante términos ambiguos & RU-04 & RC-004 & Must \\
+PV-T3 & Tarea & Mostrar atributos técnicos del producto & RU-13 & RC-013, RC-014 & Must \\
+PV-T4 & Tarea & Consultar productos equivalentes en modo informativo & RU-14 & RC-015 & Should \\
+PV-T5 & Tarea & Aplicar las categorías de precio & RU-17 & RC-021, RC-035 & Must \\
+PV-T6 & Tarea & Gestionar inventario y generar reportes & RU-15, RU-20 & RC-017, RC-018, RC-019, RC-038, RC-025, RC-032, RC-036 & Must/Should \\
+PV-R1 & Recurso & Catálogo y atributos técnicos & RU-13 & RC-013, RC-014 & Must \\
+PV-R2 & Recurso & Existencias del inventario & RU-15 & RC-017, RC-018, RC-019, RC-038 & Must \\
+PV-Q1 & Calidad & Respuesta inmediata & RU-10 & RC-010 & Must \\
+PV-Q2 & Calidad & Interfaz comprensible y operable por teclado & RU-03, RU-12 & RC-003, RC-012 & Should \\
+PV-Q3 & Calidad & Asistencia de IA subordinada al vendedor & RU-22 & RC-027 & Must \\
+PR-G1 & Meta & Datos personales de clientes protegidos & RU-26 & RC-040 & Must \\
+PR-G2 & Meta & Información operativa respaldada & RU-21 & RC-026 & Must \\
+PR-G3 & Meta & Acceso limitado según el rol & RU-23 & RC-028 & Must \\
+PR-G4 & Meta & Reglas de precios por categoría respetadas & RU-17 & RC-021, RC-035 & Must \\
+PR-Q1 & Calidad & IA como apoyo al criterio del vendedor & RU-22 & RC-027 & Must \\
+PR-Q2 & Calidad & Compatibilidad con el sistema contable actual & RU-25 & RC-030, RC-039, RC-041 & Must \\
+AD-G1 & Meta & Inventario del sistema conciliado con el físico & RU-24 & RC-029, RC-031 & Should \\
+AD-G2 & Meta & Decisiones de reposición y pagos apoyadas en reportes & RU-20 & RC-025, RC-032, RC-036 & Should \\
+AD-R1 & Recurso & Existencias disponibles & RU-15 & RC-017, RC-018, RC-019, RC-038 & Must \\
+AD-R2 & Recurso & Reportes de ventas y rotación & RU-20 & RC-025, RC-032, RC-036 & Should \\
+DG-G1 & Meta & Movimientos de inventario registrados & RU-16 & RC-020, RC-022 & Must \\
+DG-T1 & Tarea & Registrar el ingreso y la salida de productos & RU-16 & RC-020, RC-022 & Must \\
+DG-R1 & Recurso & Datos de ingreso y salida de productos & RU-16 & RC-020, RC-022 & Must \\
+D01 & Dependencia (meta) & Producto localizado (Personal de mostrador $\rightarrow$ PVIA) & RU-01, RU-02, RU-04 & RC-001, RC-002, RC-004 & Must \\
+D02 & Dependencia (calidad) & Respuesta inmediata en la búsqueda (Personal de mostrador $\rightarrow$ PVIA) & RU-10 & RC-010 & Must \\
+D03 & Dependencia (calidad) & Interfaz comprensible y operable por teclado (Personal de mostrador $\rightarrow$ PVIA) & RU-03, RU-12 & RC-003, RC-012 & Should \\
+D04 & Dependencia (recurso) & Atributos técnicos y catálogo del producto (Personal de mostrador $\rightarrow$ PVIA) & RU-13 & RC-013, RC-014 & Must \\
+D05 & Dependencia (meta) & Opciones de recomendación presentadas (Personal de mostrador $\rightarrow$ PVIA) & RU-06, RU-09 & RC-006, RC-009, RC-016 & Could/Should \\
+D06 & Dependencia (recurso) & Parámetros técnicos de la consulta (PVIA $\rightarrow$ Personal de mostrador) & RU-05, RU-27 & RC-005, RC-033 & Should/Could \\
+D07 & Dependencia (tarea) & Confirmar la factibilidad y decidir la asesoría (PVIA $\rightarrow$ Personal de mostrador) & RU-07, RU-22 & RC-007, RC-027 & Must \\
+D08 & Dependencia (meta) & Pedido de producto agotado registrado (Personal de mostrador $\rightarrow$ PVIA) & RU-08 & RC-008, RC-034 & Must \\
+D09 & Dependencia (meta) & Venta y proforma registradas (Personal de mostrador $\rightarrow$ PVIA) & RU-25, RU-11 & RC-030, RC-039, RC-041, RC-011 & Must \\
+D10 & Dependencia (recurso) & Precio según la categoría del cliente (Personal de mostrador $\rightarrow$ PVIA) & RU-17 & RC-021, RC-035 & Must \\
+D11 & Dependencia (meta) & Orientación para elegir el producto (Cliente final $\rightarrow$ Personal de mostrador) & RU-04, RU-06, RU-09, RU-27 & RC-004, RC-006, RC-009, RC-016, RC-033 & Must/Could/Should \\
+D12 & Dependencia (recurso) & Información de uso y presupuesto (Personal de mostrador $\rightarrow$ Cliente final) & RU-04, RU-06 & RC-004, RC-006 & Must/Could \\
+D13 & Dependencia (meta) & Pedido del producto exacto atendido (Cliente final $\rightarrow$ Personal de mostrador) & RU-08 & RC-008, RC-034 & Must \\
+D14 & Dependencia (calidad) & IA como apoyo al criterio del vendedor (Propietario $\rightarrow$ PVIA) & RU-22 & RC-027 & Must \\
+D15 & Dependencia (meta) & Acceso limitado según el rol (Propietario $\rightarrow$ PVIA) & RU-23 & RC-028 & Must \\
+D16 & Dependencia (meta) & Datos personales de clientes protegidos (Propietario $\rightarrow$ PVIA) & RU-26 & RC-040 & Must \\
+D17 & Dependencia (meta) & Información operativa respaldada (Propietario $\rightarrow$ PVIA) & RU-21 & RC-026 & Must \\
+D18 & Dependencia (recurso) & Existencias disponibles (Gerencia / administración $\rightarrow$ PVIA) & RU-15 & RC-017, RC-018, RC-019, RC-038 & Must \\
+D19 & Dependencia (recurso) & Reportes de ventas y rotación (Gerencia / administración $\rightarrow$ PVIA) & RU-20 & RC-025, RC-032, RC-036 & Should \\
+D20 & Dependencia (meta) & Movimientos de inventario registrados (Digitador de inventario $\rightarrow$ PVIA) & RU-16 & RC-020, RC-022 & Must \\
+D21 & Dependencia (recurso) & Datos de ingreso y salida de productos (PVIA $\rightarrow$ Digitador de inventario) & RU-16 & RC-020, RC-022 & Must \\
+D22 & Dependencia (meta) & Inventario del sistema conciliado con el físico (Gerencia / administración $\rightarrow$ Digitador de inventario) & RU-24 & RC-029, RC-031 & Should \\
+RF-G1 & Refinamiento AND & G1 $\leftarrow$ G2, G3, G4, T11 & RU-01, RU-02, RU-04, RU-13, RU-17, RU-25, RU-12 & RC-001, RC-002, RC-004, RC-013, RC-014, RC-021, RC-035, RC-030, RC-039, RC-041, RC-012 & Must/Should \\
+RF-G2 & Refinamiento OR & G2 $\leftarrow$ T1, T2, T3 & RU-01, RU-02, RU-04 & RC-001, RC-002, RC-004 & Must \\
+RF-G3 & Refinamiento AND & G3 $\leftarrow$ T4, T5, T6, G5 & RU-05, RU-06, RU-09, RU-13, RU-14, RU-08 & RC-005, RC-006, RC-009, RC-016, RC-013, RC-014, RC-015, RC-008, RC-034 & Should/Could/Must \\
+RF-G5 & Refinamiento OR & G5 $\leftarrow$ T7, T8 & RU-14, RU-08, RU-07 & RC-015, RC-008, RC-034, RC-007 & Should/Must \\
+RF-G4 & Refinamiento AND & G4 $\leftarrow$ T9, T10 & RU-17, RU-25, RU-11 & RC-021, RC-035, RC-030, RC-039, RC-041, RC-011 & Must \\
+NB-R1-T4 & Needed-by & R1 $\rightarrow$ T4 & RU-13 & RC-013, RC-014 & Must \\
+NB-R3-T6 & Needed-by & R3 $\rightarrow$ T6 & RU-05, RU-27 & RC-005, RC-033 & Should/Could \\
+NB-R4-T9 & Needed-by & R4 $\rightarrow$ T9 & RU-17 & RC-021, RC-035 & Must \\
+NB-R2-T10 & Needed-by & R2 $\rightarrow$ T10 & RU-11 & RC-011 & Must \\
+C1 & Contribución help & T1 $\rightarrow$ Q1 & RU-01, RU-10 & RC-001, RC-010 & Must \\
+C2 & Contribución make & T11 $\rightarrow$ Q2 & RU-12, RU-03 & RC-012, RC-003 & Should \\
+C3 & Contribución help & T4 $\rightarrow$ Q3 & RU-13, RU-22 & RC-013, RC-014, RC-027 & Must \\
+C4 & Contribución hurt & T7 $\rightarrow$ Q3 & RU-14, RU-07 & RC-015, RC-007 & Should/Must \\
+C5 & Contribución help & T8 $\rightarrow$ Q3 & RU-08, RU-07 & RC-008, RC-034, RC-007 & Must \\
+\end{longtable}
+\endgroup
+
+\subsection{Limitaciones}
+\label{sec:istar-limitaciones}
+Los modelos reflejan la evidencia de tres entrevistas y siete cuestionarios, sin representatividad estadística, y no han sido validados con el propietario ni con el personal del establecimiento. La agrupación de SH-01 y SH-04 en un solo rol simplifica diferencias que los cuestionarios muestran entre ambos perfiles. Las contribuciones son juicios del equipo sustentados en los requisitos, no mediciones. La meta raíz G1 y los nombres de las metas intermedias son síntesis del equipo. La tarea de confirmar la factibilidad de una sustitución (D07) se asignó al personal de mostrador porque RU-22 menciona al vendedor y al técnico y el técnico de campo no opera el sistema; esa asignación debe confirmarse con el propietario. Por último, no modelamos las dependencias de RU-18 ni de RU-19, que quedaron fuera del núcleo inicial.
+
+\subsection{Uso de herramientas de inteligencia artificial en esta sección}
+\label{sec:istar-ia}
+Utilizamos una herramienta de inteligencia artificial como apoyo para organizar ideas, elaborar borradores de los modelos y de los textos de esta sección, y para su corrección y revisión. Las evidencias originales, las decisiones sobre los actores, las dependencias y las contribuciones, y la verificación de la coherencia con los requisitos son responsabilidad del equipo.
