@@ -1,3 +1,4 @@
+\NeedsTeXFormat{LaTeX2e}[2020/10/01]
 \documentclass[12pt,onecolumn]{IEEEtran}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -31,21 +32,20 @@ Fecha límite: 5 de diciembre de 2026, 23:59
 
 \noindent\textbf{Proyecto Fin de Curso:} Plataforma de ventas con módulo de recomendación basado en inteligencia artificial para el soporte de ventas en establecimientos eléctricos de Quevedo.
 
-\noindent\textbf{Herramienta CASE prevista:} StarUML.
+\noindent\textbf{Herramienta CASE:} StarUML.
 
-\IfFileExists{secciones/00_fundamento.tex}{\input{secciones/00_fundamento.tex}}{}
-\IfFileExists{secciones/01_actores_limite.tex}{%
-  \AddToHookNext{env/longtable/begin}{\footnotesize}%
-  \AddToHookNext{env/table/begin}{\small}%
-  \input{secciones/01_actores_limite.tex}%
-  \FloatBarrier
-}{}
-\IfFileExists{secciones/02_diagrama.tex}{\input{secciones/02_diagrama.tex}}{}
-\IfFileExists{secciones/03_especificaciones.tex}{\input{secciones/03_especificaciones.tex}}{}
-\IfFileExists{secciones/04_historias.tex}{\input{secciones/04_historias.tex}}{}
-\IfFileExists{secciones/05_uso_ia.tex}{\input{secciones/05_uso_ia.tex}}{}
+\input{secciones/00_fundamento.tex}
+\AddToHookNext{env/longtable/begin}{\footnotesize}
+\input{secciones/01_actores_limite.tex}
+\FloatBarrier
+\input{secciones/02_diagrama.tex}
+\FloatBarrier
+\input{secciones/03_especificaciones.tex}
+\FloatBarrier
+\input{secciones/04_historias.tex}
+\FloatBarrier
+\input{secciones/05_uso_ia.tex}
 
-% Las referencias aparecen según las citas incorporadas en las secciones.
 \bibliographystyle{IEEEtran}
 \bibliography{referencias}
 \end{document}

@@ -1,6 +1,6 @@
 \section{Diagrama de casos de uso de la PVIA}
 \label{sec:diagrama}
-El modelo organiza los nueve casos candidatos de la sección~\ref{sec:actores-limite-cu} y añade CU-10 para representar la consulta de precios por categoría como comportamiento común a la venta y la proforma. Los códigos de origen conservan la nomenclatura de TA-PFC-E1 recogida en dicha sección. La descomposición, las relaciones y los puntos de extensión constituyen decisiones de modelado para el taller; no se incorporan nuevas funciones de negocio ni se da por confirmada la modalidad de integración contable.
+El modelo organiza los nueve casos de origen de la sección~\ref{sec:actores-limite-cu} e integra CU-10 para representar la consulta de precios por categoría como comportamiento común a la venta y la proforma. Los códigos de origen conservan la nomenclatura de TA-PFC-E1 recogida en dicha sección. La descomposición, las relaciones y los puntos de extensión constituyen decisiones de modelado para el taller; no se incorporan nuevas funciones de negocio ni se da por confirmada la modalidad de integración contable.
 
 \subsection{Actores del modelo}
 \begingroup
@@ -17,7 +17,7 @@ El modelo organiza los nueve casos candidatos de la sección~\ref{sec:actores-li
 \endhead
 \bottomrule
 \endfoot
-A-01 & Personal de mostrador & Primario (abstracto) & Agrupa SH-01 y SH-04; participa en CU-01, CU-04 y CU-05, y en sus extensiones e inclusiones cuando corresponda.\\
+A-01 & Personal de mostrador & Primario (general) & Agrupa SH-01 y SH-04; participa en CU-01, CU-04 y CU-05, y en sus extensiones e inclusiones cuando corresponda.\\
 A-02 & Cajera-vendedora con experiencia & Primario & SH-01; especialización de A-01.\\
 A-03 & Vendedor nuevo & Primario & SH-04; especialización de A-01.\\
 A-04 & Digitador de inventario & Primario & SH-05; CU-06 y CU-07.\\
@@ -27,7 +27,7 @@ A-07 & Servicio de inferencia de IA & Secundario & EXT-01; CU-02 y CU-03.\\
 A-08 & Sistema contable y de facturación actual & Secundario & EXT-02; CU-10 (datos de precio) y CU-04 (intercambio de venta).\\
 A-09 & Impresora de comprobantes y proformas & Secundario & EXT-04; CU-04 y CU-05 cuando se requiere materializar el documento.\\
 \end{longtable}
-A-01 es una abstracción de modelado, no un nuevo cargo. Los actores A-02 y A-03 heredan su participación de mostrador. Los clientes finales y el SRI no se representan como actores directos porque su interacción con la PVIA no está establecida en el alcance actual.
+A-01 es el rol general de modelado, no un nuevo cargo. Los actores A-02 y A-03 heredan su participación de mostrador. Los clientes finales y el SRI no se representan como actores directos porque su interacción con la PVIA no está establecida en el alcance actual.
 
 \subsection{Catálogo de casos de uso}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
@@ -75,16 +75,16 @@ CU-01 considera código, nombre técnico o coloquial. CU-10 utiliza las tres cat
 Generalización & A-02 & A-01 & La cajera-vendedora experimentada participa en los mismos casos de mostrador que el rol general. & SH-01, AL-2 a AL-5\\
 Generalización & A-03 & A-01 & El vendedor nuevo hereda las mismas interacciones; su experiencia no cambia el alcance funcional. & SH-04, AL-2 a AL-5\\
 \end{longtable}
-Los puntos PE-01 y PE-02 pertenecen a CU-01 y CU-04, respectivamente. La consulta de equivalencias es informativa; no autoriza un reemplazo automático. La participación de EXT-02 no supone una API determinada ni facturación electrónica directa ante el SRI. Las asociaciones con la impresora expresan participación en los escenarios de impresión, sin imponerla como paso obligatorio. El modelo mantiene la decisión del vendedor y el tratamiento de datos anonimizados en las consultas de IA (RE-02 y RE-03).
+En las especificaciones, PE-01 identifica el resultado de búsqueda de CU-01 y PE-02 identifica la selección de artículos de CU-04. Las relaciones de extensión están representadas en el modelo editable; sus condiciones y puntos de activación se documentan textualmente en las especificaciones. La consulta de equivalencias es informativa; no autoriza un reemplazo automático. La participación de EXT-02 no supone una API determinada ni facturación electrónica directa ante el SRI. Las asociaciones con la impresora expresan participación en los escenarios de impresión, sin imponerla como paso obligatorio. El modelo mantiene la decisión del vendedor y el tratamiento de datos anonimizados en las consultas de IA (RE-02 y RE-03).
 
 \endgroup
 \subsection{Representación gráfica}
-La figura~\ref{fig:cu-general} reúne los casos de uso dentro del sujeto PVIA y los actores fuera de su frontera. Las flechas discontinuas corresponden a inclusión o extensión, mientras que los triángulos huecos apuntan al actor general. La imagen corresponde al diseño de referencia para reproducir el modelo en StarUML; la fuente editable y la exportación de dicha herramienta se incorporarán al verificar la construcción del modelo.
+La figura~\ref{fig:cu-general} reúne los casos de uso dentro del sujeto PVIA y los actores fuera de su frontera. Las flechas discontinuas corresponden a inclusión o extensión, mientras que los triángulos huecos apuntan al actor general. La figura presenta la representación gráfica del modelo de StarUML, cuya fuente editable se conserva en \texttt{modelo/pfc\_casos\_uso.mdj}. Identificamos diez casos de uso, nueve actores, dos relaciones de inclusión, dos de extensión y dos generalizaciones. La figura y el modelo coinciden en estos elementos y en la dirección de las relaciones.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{figuras/cu_general.png}
-\caption{Diagrama general de casos de uso de la PVIA (diseño de referencia).}
+\caption{Diagrama general de casos de uso de la PVIA.}
 \label{fig:cu-general}
 \end{figure}
 \FloatBarrier

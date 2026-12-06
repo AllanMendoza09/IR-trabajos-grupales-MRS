@@ -1,18 +1,15 @@
 \section{Actores, límite del sistema y casos de uso}
 \label{sec:actores-limite-cu}
-
-En esta sección identificamos y clasificamos los actores de la Plataforma de Ventas con Módulo de Recomendación basado en Inteligencia Artificial (PVIA) para establecimientos de suministros eléctricos en Quevedo, delimitamos el sistema frente a su entorno y presentamos los diez casos de uso del modelo, construidos a partir de la información levantada en \texttt{TA-PFC-E1} (secciones~1 a~4, tablas~1 a~8 y anexos~A a~C). Conforme a los lineamientos de Ingeniería de Requisitos y de modelado UML~\cite{omg2017}, los actores representan roles externos que intercambian información o servicios con el sistema, mientras que el límite del sistema separa las responsabilidades internas de la PVIA de los elementos externos.
+Identificamos y clasificamos los actores de la Plataforma de Ventas con Módulo de Recomendación basado en Inteligencia Artificial (PVIA) para establecimientos de suministros eléctricos en Quevedo. Delimitamos el sistema y presentamos los diez casos de uso del modelo a partir de la información de \texttt{TA-PFC-E1} (secciones 1 a 4, tablas 1 a 8 y anexos A a C). Los actores representan roles externos que intercambian información o servicios con el sistema; el límite separa sus responsabilidades de las de su entorno \cite{omg2017}.
 
 \subsection{Identificación y clasificación de actores}
 \label{subsec:identificacion-actores}
-
-A partir de las partes interesadas (\texttt{SH-01} a \texttt{SH-12}), el alcance (\texttt{AL-1} a \texttt{AL-8} y \texttt{FA-1} a \texttt{FA-5}), las restricciones (\texttt{RE-01} a \texttt{RE-06}) y las entidades externas (\texttt{EXT-01} a \texttt{EXT-04}) de \texttt{TA-PFC-E1}, distinguimos actores primarios y secundarios. Los primarios interactúan directamente con la PVIA para cumplir sus objetivos operativos o de consulta; los secundarios proveen datos, reciben información o prestan servicios externos en el intercambio con el sistema. El modelo contiene nueve actores, identificados de \texttt{A-01} a \texttt{A-09}.
-
-No clasificamos como actores a los clientes finales, integradores o corporativos (\texttt{SH-06} a \texttt{SH-08}), a los técnicos de campo (\texttt{SH-09}) ni a los proveedores de reposición (\texttt{SH-12}), porque en \texttt{TA-PFC-E1} las operaciones de mostrador, cotización, inventario y consulta las ejecuta el personal del local, y las interacciones externas documentadas corresponden a sistemas o dispositivos concretos. Tampoco modelamos al Servicio de Rentas Internas (\texttt{SH-11} y \texttt{EXT-03}) como actor: su interacción directa con la PVIA no está confirmada en el alcance, por lo que la emisión de comprobantes electrónicos ante el SRI no se asigna a la PVIA.
-
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
-\caption{Actores identificados, clasificación, rol, justificación y trazabilidad de la PVIA.}
-\label{tab:actores-pvia}\\
+A partir de las partes interesadas (SH-01 a SH-12), el alcance (AL-1 a AL-8 y FA-1 a FA-5), las restricciones (RE-01 a RE-06) y las entidades externas (EXT-01 a EXT-04) de TA-PFC-E1, distinguimos actores primarios y secundarios. Los primarios persiguen objetivos operativos o de consulta; los secundarios aportan información o servicios. Identificamos nueve actores, de A-01 a A-09. No clasificamos como actores directos a los clientes (SH-06 a SH-08), técnicos de campo (SH-09), proveedores (SH-12) ni al SRI (SH-11, EXT-03). El personal del local opera la PVIA y la emisión fiscal directa ante el SRI no forma parte de su alcance confirmado.
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}@{}}
+\caption{Actores identificados, clasificación, rol y trazabilidad de la PVIA.}\label{tab:actores-pvia}\\
 \toprule
 \textbf{ID} & \textbf{Actor} & \textbf{Tipo} & \textbf{Rol y justificación} & \textbf{Fuente o requisito} \\
 \midrule
@@ -21,113 +18,88 @@ No clasificamos como actores a los clientes finales, integradores o corporativos
 \textbf{ID} & \textbf{Actor} & \textbf{Tipo} & \textbf{Rol y justificación} & \textbf{Fuente o requisito} \\
 \midrule
 \endhead
-\midrule
-\multicolumn{5}{r@{}}{\textit{Continúa en la siguiente página}} \\
-\endfoot
 \bottomrule
-\endlastfoot
-\texttt{A-01} & Personal de mostrador & Primario (abstracto) & Agrupa los roles que atienden el mostrador. Es una abstracción de modelado y no un cargo adicional: concentra la participación común en la búsqueda de productos, la venta y la proforma. & \texttt{SH-01}, \texttt{SH-04}, \texttt{AL-2} a \texttt{AL-5} \\
+\endfoot
+A-01 & Personal de mostrador & Primario (rol general) & Agrupa los roles de mostrador; no constituye un cargo adicional. Concentra las interacciones de búsqueda, venta y proforma. & SH-01, SH-04, AL-2 a AL-5 \\
 \addlinespace
-\texttt{A-02} & Cajera-vendedora con experiencia & Primario & Opera el mostrador de 08:00 a 18:00, asesora según la necesidad técnica, valida complementos sin sustitución automática y registra ventas y proformas. Especializa a A-01. & \texttt{SH-01}, \texttt{AL-2} a \texttt{AL-6}, \texttt{RE-02}, \texttt{ACTA-ELI-CAJ-01} \\
+A-02 & Cajera-vendedora con experiencia & Primario & Opera el mostrador de 08:00 a 18:00, asesora según necesidad técnica, valida complementos y registra ventas y proformas. Especializa A-01. & SH-01, AL-2 a AL-6, RE-02, ACTA-ELI-CAJ-01 \\
 \addlinespace
-\texttt{A-03} & Vendedor nuevo & Primario & Requiere apoyo guiado para responder consultas técnicas y entender nombres locales sin depender de la memoria previa ni tomar decisiones automáticas de sustitución. Especializa a A-01. & \texttt{SH-04}, \texttt{OBN-01}, \texttt{OBN-03}, \texttt{AL-2} a \texttt{AL-5}, \texttt{RE-02}, \texttt{ACTA-ELI-CAJ-02} \\
+A-03 & Vendedor nuevo & Primario & Requiere apoyo para consultas técnicas y términos locales sin depender de memoria ni sustituir automáticamente. Especializa A-01. & SH-04, OBN-01, OBN-03, AL-2 a AL-5, RE-02, ACTA-ELI-CAJ-02 \\
 \addlinespace
-\texttt{A-04} & Digitador de inventario & Primario & Gestiona el catálogo (atributos técnicos y sinónimos locales), registra ingresos de mercadería y controla existencias para reducir desfases frente a la mercadería física. & \texttt{SH-05}, \texttt{AL-1}, \texttt{AL-6}, \texttt{AL-8}, \texttt{ACTA-ELI-ADM-01} \\
+A-04 & Digitador de inventario & Primario & Gestiona catálogo, atributos técnicos, sinónimos, ingresos y existencias para reducir desfases. & SH-05, AL-1, AL-6, AL-8, ACTA-ELI-ADM-01 \\
 \addlinespace
-\texttt{A-05} & Gerente o administradora & Primario & Consulta el reporte de rotación mensual para coordinar pedidos, reposición y seguimiento de existencias. & \texttt{SH-02}, \texttt{AL-6}, \texttt{AL-7}, \texttt{AL-8}, \texttt{ACTA-ELI-ADM-01} \\
+A-05 & Gerente o administradora & Primario & Consulta rotación mensual para coordinar reposición y seguimiento de existencias. & SH-02, AL-6, AL-7, AL-8, ACTA-ELI-ADM-01 \\
 \addlinespace
-\texttt{A-06} & Propietario & Primario & Supervisa el negocio y consulta los reportes de ventas por cliente y de rotación mensual. & \texttt{SH-03}, \texttt{AL-7}, \texttt{AL-8}, \texttt{RE-01}, \texttt{RE-02}, \texttt{ACTA-ELI-ADM-01} \\
+A-06 & Propietario & Primario & Supervisa el negocio y consulta ventas por cliente y rotación mensual. & SH-03, AL-7, AL-8, RE-01, RE-02, ACTA-ELI-ADM-01 \\
 \addlinespace
-\texttt{A-07} & Servicio de inferencia de IA & Secundario & Servicio externo que procesa consultas técnicas con datos anonimizados del catálogo y devuelve sugerencias de productos y complementos con su justificación. No recibe datos personales de clientes ni decide sustituciones. & \texttt{EXT-01}, \texttt{AL-4}, \texttt{AL-5}, \texttt{RE-02}, \texttt{RE-03} \\
+A-07 & Servicio de inferencia de IA & Secundario & Procesa consultas técnicas con datos del catálogo sin datos personales y devuelve sugerencias justificadas; no decide sustituciones. & EXT-01, AL-4, AL-5, RE-02, RE-03 \\
 \addlinespace
-\texttt{A-08} & Sistema contable y de facturación actual & Secundario & Sistema externo vigente que el local conserva. Provee los datos de precio y recibe las ventas registradas en la PVIA, lo que evita duplicar información. & \texttt{EXT-02}, \texttt{SH-10}, \texttt{AL-3}, \texttt{RE-01}, \texttt{RE-04}, \texttt{RI-04} \\
+A-08 & Sistema contable y de facturación actual & Secundario & Sistema externo que el negocio conserva. Provee datos de precio y recibe datos de venta, sin imponer una modalidad concreta de integración. & EXT-02, SH-10, AL-3, RE-01, RE-04, RI-04 \\
 \addlinespace
-\texttt{A-09} & Impresora de comprobantes y proformas & Secundario & Dispositivo externo del mostrador que materializa en papel los comprobantes de venta y las proformas. & \texttt{EXT-04}, \texttt{AL-3}, \texttt{RE-04}, \texttt{ACTA-ELI-CAJ-01} \\
+A-09 & Impresora de comprobantes y proformas & Secundario & Dispositivo externo del mostrador que materializa los documentos en papel. & EXT-04, AL-3, RE-04, ACTA-ELI-CAJ-01 \\
 \end{longtable}
+\endgroup
 
 \subsection{Delimitación del sistema}
 \label{subsec:delimitacion-sistema}
-
-El límite del sistema establece la frontera entre las funcionalidades internas de la PVIA y su contexto operativo. Lo definimos a partir de las capacidades aprobadas en el alcance de \texttt{TA-PFC-E1} y de las interacciones confirmadas con entidades externas. En el diagrama, la PVIA es el sujeto que contiene los diez casos de uso; los nueve actores quedan fuera de esa frontera.
-
+Definimos el límite a partir del alcance de TA-PFC-E1 y de las interacciones externas documentadas. La PVIA contiene diez casos de uso; los nueve actores permanecen fuera de su frontera.
 \subsubsection{Elementos dentro del sistema}
 \label{subsubsec:dentro-sistema}
-
-Dentro de la PVIA se ubican las capacidades de soporte a la venta en mostrador, catálogo e inventario definidas en \texttt{AL-1} a \texttt{AL-8}:
-
 \begin{itemize}
-    \item \textbf{Administración del catálogo técnico y de los sinónimos locales:} gestión de productos con código, sección de percha, marca, atributos técnicos (potencia en HP, tensión, corriente y dimensiones) y términos locales asociados (\texttt{AL-1}; CU-06).
-    \item \textbf{Búsqueda multicriterio:} consulta de productos por código, nombre técnico o nombre coloquial, con presentación de todas las opciones cuando un término local es ambiguo, por ejemplo \emph{automático} (\texttt{AL-2}, \texttt{RE-05}; CU-01).
-    \item \textbf{Apoyo a la asesoría técnica:} sugerencias de complementos habituales que el vendedor acepta o descarta (\texttt{AL-4}; CU-02) y consulta informativa de equivalencias ante artículos agotados, con la opción de pedido en 24 a 48 horas y sin sustitución automática (\texttt{AL-5}, \texttt{RE-02}; CU-03).
-    \item \textbf{Registro de ventas y proformas:} registro en mostrador considerando las tres categorías de precio del establecimiento, cliente final, integrador y cliente especial (\texttt{AL-3}; CU-04, CU-05 y CU-10).
-    \item \textbf{Control de existencias e ingresos:} seguimiento de existencias por producto y registro de ingresos de mercadería (\texttt{AL-6}; CU-07).
-    \item \textbf{Reportes y control de acceso por rol:} reportes de ventas por cliente y de rotación mensual (\texttt{AL-7}; CU-08 y CU-09), con permisos según los roles de vendedor, digitador de inventario y administración (\texttt{AL-8}).
+\item \textbf{Catálogo técnico y sinónimos locales:} código, sección de percha, marca, atributos técnicos (HP, tensión, corriente y dimensiones) y términos locales (AL-1; CU-06).
+\item \textbf{Búsqueda multicriterio:} código, nombre técnico o coloquial, con todas las coincidencias y sus atributos ante términos ambiguos, como \emph{automático} (AL-2, RE-05; CU-01).
+\item \textbf{Apoyo a la asesoría:} complementos que el vendedor acepta o descarta (AL-4; CU-02) y equivalencias informativas ante agotados con opción de pedido en 24 a 48 horas, sin sustitución automática (AL-5, RE-02; CU-03).
+\item \textbf{Ventas y proformas:} registro en mostrador con las categorías cliente final, integrador y cliente especial (AL-3; CU-04, CU-05 y CU-10).
+\item \textbf{Existencias e ingresos:} seguimiento de inventario y registro de ingresos de mercadería (AL-6; CU-07).
+\item \textbf{Reportes y permisos:} ventas por cliente, rotación mensual (AL-7; CU-08 y CU-09) y control de acceso por roles (AL-8).
 \end{itemize}
-
 \subsubsection{Elementos fuera del sistema}
 \label{subsubsec:fuera-sistema}
+Además de los actores externos, excluimos los procesos contables y fiscales generales, declaraciones tributarias y nómina (FA-1); sustitución automática sin decisión humana (FA-2); marketing y redes sociales (FA-3); cartera y créditos corporativos (FA-4); servicios de instalación, perforación de pozos y armado de tableros (FA-5). El lector óptico, la impresora térmica específica y la pasarela de tarjetas no se asumen como integraciones confirmadas (TA-PFC-E1, sección 4.2). A-09 representa la impresora genérica documentada, no una tecnología de impresión determinada.
 
-Quedan fuera del límite de la PVIA los actores humanos (\texttt{SH-01} a \texttt{SH-05}), las partes interesadas que no operan el sistema (\texttt{SH-06} a \texttt{SH-09} y \texttt{SH-12}), los sistemas y dispositivos externos (\texttt{EXT-01}, \texttt{EXT-02} y \texttt{EXT-04}) y las actividades excluidas en \texttt{FA-1} a \texttt{FA-5}:
-
-\begin{itemize}
-    \item \textbf{Procesos contables, fiscales y administrativos generales:} contabilidad general, declaraciones tributarias y nómina (\texttt{FA-1}).
-    \item \textbf{Sustitución automática sin confirmación humana:} reemplazo de un producto en la venta sin la decisión del vendedor (\texttt{FA-2}, \texttt{RE-02}).
-    \item \textbf{Marketing y redes sociales:} promoción y publicidad (\texttt{FA-3}).
-    \item \textbf{Crédito y cartera corporativa:} cobros a crédito y control de cupos de clientes corporativos (\texttt{FA-4}).
-    \item \textbf{Operación de campo externa:} servicios técnicos como instalación, perforación de pozos y armado de tableros (\texttt{FA-5}).
-    \item \textbf{Integraciones y periféricos no confirmados:} el lector óptico de código de barras, la impresora térmica y la pasarela de cobros con tarjeta no forman parte del límite, porque las entrevistas no los confirmaron (\texttt{TA-PFC-E1}, sección~4.2).
-\end{itemize}
-
-La \textbf{zona gris} de \texttt{TA-PFC-E1} (sección~2.3 y tabla~7) comprende la emisión directa de comprobantes electrónicos ante el SRI (\texttt{SH-11} y \texttt{EXT-03}) y la modalidad exacta de convivencia con el sistema contable actual (\texttt{EXT-02}, \texttt{RE-01}). Como el propietario no las ha confirmado, la facturación electrónica directa ante el SRI no es responsabilidad de la PVIA, y la relación con A-08 se modela como intercambio de datos de precio y de venta, sin suponer una interfaz determinada.
+La zona gris de TA-PFC-E1 (sección 2.3 y tabla 7) comprende la emisión directa de comprobantes electrónicos ante el SRI (SH-11, EXT-03) y la modalidad de convivencia con el sistema contable actual (EXT-02, RE-01). La PVIA no asume emisión fiscal directa ni una interfaz de intercambio determinada.
 
 \subsection{Casos de uso}
 \label{subsec:casos-uso-candidatos}
-
-La tabla~\ref{tab:casos-uso-candidatos} reúne los casos de uso del modelo. Nueve derivan directamente de los requisitos y objetivos de \texttt{TA-PFC-E1}; CU-10 representa la consulta de precios por categoría como comportamiento común de la venta y de la proforma. Cada caso expresa un objetivo observable del actor que inicia la interacción, sin actividades internas aisladas. La sección~\ref{sec:diagrama} presenta el catálogo completo con su trazabilidad y las relaciones entre los casos.
-
-\begin{table}[htbp]
-\centering
+Nueve casos derivan del alcance del PFC; CU-10 reúne la consulta de precios por categoría requerida tanto en venta como en proforma. El catálogo completo y su trazabilidad se desarrollan en la sección~\ref{sec:diagrama}.
+\begingroup
 \small
-\caption{Casos de uso de la PVIA y actor iniciador.}
-\label{tab:casos-uso-candidatos}
-\begin{tabular}{@{}p{0.08\textwidth}p{0.34\textwidth}p{0.24\textwidth}p{0.26\textwidth}@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\caption{Casos de uso de la PVIA y actor iniciador.}\label{tab:casos-uso-candidatos}\\
 \toprule
 \textbf{ID} & \textbf{Caso de uso} & \textbf{Actor iniciador} & \textbf{Fuente de origen} \\
 \midrule
-CU-01 & Buscar producto & A-02 y A-03 (A-01) & \texttt{AL-2}, \texttt{OBN-03}, \texttt{RE-05} \\
-\addlinespace
-CU-02 & Consultar sugerencias de complementos & A-02 y A-03, desde CU-04 & \texttt{AL-4}, \texttt{OBN-02}, \texttt{RE-02}, \texttt{EXT-01} \\
-\addlinespace
-CU-03 & Consultar equivalencias técnicas y opción de pedido & A-02 y A-03, desde CU-01 & \texttt{AL-5}, \texttt{RE-02}, \texttt{EXT-01} \\
-\addlinespace
-CU-04 & Registrar venta en mostrador & A-02 y A-03 (A-01) & \texttt{AL-3}, \texttt{EXT-02}, \texttt{EXT-04}, \texttt{RE-01} \\
-\addlinespace
-CU-05 & Registrar proforma de venta & A-02 y A-03 (A-01) & \texttt{AL-3}, \texttt{EXT-02}, \texttt{EXT-04} \\
-\addlinespace
-CU-06 & Gestionar catálogo técnico y sinónimos locales & A-04 & \texttt{AL-1}, \texttt{AL-8} \\
-\addlinespace
-CU-07 & Registrar ingreso de mercadería y controlar existencias & A-04 & \texttt{AL-6}, \texttt{AL-8} \\
-\addlinespace
-CU-08 & Consultar reporte de rotación mensual & A-05 y A-06 & \texttt{AL-7}, \texttt{AL-8} \\
-\addlinespace
-CU-09 & Consultar reporte de ventas por cliente & A-06 & \texttt{AL-7}, \texttt{AL-8} \\
-\addlinespace
-CU-10 & Consultar precios por categoría & CU-04 y CU-05 (inclusión) & \texttt{AL-3}, \texttt{EXT-02}, \texttt{RE-01} \\
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Caso de uso} & \textbf{Actor iniciador} & \textbf{Fuente de origen} \\
+\midrule
+\endhead
 \bottomrule
-\end{tabular}
-\end{table}
+\endfoot
+CU-01 & Buscar producto & A-02/A-03 (A-01) & AL-2, OBN-03, RE-05 \\
+\addlinespace
+CU-02 & Consultar sugerencias de complementos & A-02/A-03 desde CU-04 & AL-4, OBN-02, RE-02, EXT-01 \\
+\addlinespace
+CU-03 & Consultar equivalencias técnicas y opción de pedido & A-02/A-03 desde CU-01 & AL-5, RE-02, EXT-01 \\
+\addlinespace
+CU-04 & Registrar venta en mostrador & A-02/A-03 (A-01) & AL-3, EXT-02, EXT-04, RE-01 \\
+\addlinespace
+CU-05 & Registrar proforma de venta & A-02/A-03 (A-01) & AL-3, EXT-02, EXT-04 \\
+\addlinespace
+CU-06 & Gestionar catálogo técnico y sinónimos locales & A-04 & AL-1, AL-8 \\
+\addlinespace
+CU-07 & Registrar ingreso de mercadería y controlar existencias & A-04 & AL-6, AL-8 \\
+\addlinespace
+CU-08 & Consultar reporte de rotación mensual & A-05/A-06 & AL-7, AL-8 \\
+\addlinespace
+CU-09 & Consultar reporte de ventas por cliente & A-06 & AL-7, AL-8 \\
+\addlinespace
+CU-10 & Consultar precios por categoría & CU-04/CU-05 (inclusión) & AL-3, EXT-02, RE-01 \\
+\end{longtable}
+\endgroup
 
-El vendedor nuevo (A-03) ejecuta los mismos casos de mostrador que la cajera-vendedora con experiencia (A-02); por eso el modelo asocia el personal de mostrador (A-01) con CU-01, CU-04 y CU-05, y A-02 y A-03 heredan esa participación. El propietario (A-06) y la gerente o administradora (A-05) consultan el reporte de rotación mensual (CU-08), y el propietario también consulta el reporte de ventas por cliente (CU-09).
-
+A-02 y A-03 heredan las interacciones de A-01 con CU-01, CU-04 y CU-05. A-05 y A-06 consultan CU-08; A-06 consulta también CU-09.
 \subsection{Relaciones del modelo}
 \label{subsec:relaciones-modelo}
-
-El modelo emplea tres relaciones UML~\cite{omg2017}, cuya justificación detallada figura en la tabla~\ref{tab:relaciones-cu}.
-
-Una \textit{inclusión} (\textit{include}) indica que el caso base necesita siempre el comportamiento del caso incluido para completarse; sin él, el caso base no concluye. CU-04 y CU-05 incluyen a CU-10 porque tanto la venta como la proforma deben determinar los precios según la categoría del cliente, y el comportamiento se reutiliza en lugar de duplicarse.
-
-Una \textit{extensión} (\textit{extend}) indica que el caso extensor agrega comportamiento opcional al caso base en un punto de extensión, solo cuando se cumple una condición; el caso base se completa por sí mismo sin la extensión y no depende de ella. CU-03 extiende a CU-01 en el punto PE-01: la búsqueda concluye sin consulta de equivalencias, y solo cuando el producto identificado está agotado y el vendedor pide opciones se ejecuta CU-03. Por esa razón no se modela como inclusión. Del mismo modo, CU-02 extiende a CU-04 en el punto PE-02, porque la venta no depende de las sugerencias de complementos.
-
-Una \textit{generalización} entre actores indica que el actor específico hereda la participación del actor general. A-02 y A-03 generalizan hacia A-01 porque ambos participan en los mismos casos de mostrador.
-
-El control de acceso por rol (\texttt{AL-8}) es una condición transversal de los casos operativos; por eso no se modela como inclusión de un caso de autenticación en cada uno.
+CU-04 y CU-05 incluyen CU-10 porque requieren precios según la categoría del cliente. CU-03 extiende CU-01 ante agotamiento confirmado y solicitud de opciones (PE-01); CU-02 extiende CU-04 si el personal de mostrador solicita complementos (PE-02). Los casos base tienen sentido sin esas extensiones. A-02 y A-03 se especializan a partir de A-01. La tabla~\ref{tab:relaciones-cu} justifica las relaciones. El control de acceso por rol (AL-8) es transversal y no requiere incluir un caso de autenticación en cada operación.

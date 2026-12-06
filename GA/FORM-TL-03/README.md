@@ -1,33 +1,50 @@
 # FORM-TL-03 — Taller de casos de uso del PFC en herramienta CASE
 
-**Equipo MRS | Ingeniería de Requerimientos (ISR-401) | Cuarto nivel, paralelo B | UTEQ**
+Equipo MRS — Ingeniería de Requerimientos (ISR-401), cuarto nivel, paralelo B, Universidad Técnica Estatal de Quevedo.
 
-## Descripción del avance
+## Propósito y alcance
 
-En este avance incorporamos el fundamento teórico y el modelo de casos de uso de la Plataforma de Ventas con Módulo de Recomendación basado en Inteligencia Artificial (PVIA) para establecimientos eléctricos de Quevedo.
+Documentamos el comportamiento funcional de la Plataforma de Ventas con módulo de recomendación basado en IA (PVIA) para establecimientos eléctricos de Quevedo. El taller comprende el límite del sistema, los actores, diez casos de uso, dos relaciones `include`, dos relaciones `extend`, dos generalizaciones, tres especificaciones y dos historias de usuario.
 
-El modelo elaborado en StarUML comprende diez casos de uso, dos relaciones de inclusión, dos de extensión y dos de generalización entre actores. Se documentan los actores, los requisitos de origen, las condiciones de extensión y la justificación de las relaciones. Además, se seleccionan los casos CU-01, CU-04 y CU-03 para su especificación detallada.
+## Estructura
 
-## Archivos incorporados y actualizados
+```text
+GA/FORM-TL-03/
+├── .gitignore
+├── README.md
+├── main.tex
+├── main.pdf
+├── referencias.bib
+├── secciones/
+│   ├── 00_fundamento.tex
+│   ├── 01_actores_limite.tex
+│   ├── 02_diagrama.tex
+│   ├── 03_especificaciones.tex
+│   ├── 04_historias.tex
+│   └── 05_uso_ia.tex
+├── tablas/
+│   ├── plantilla_cu.tex
+│   ├── cu_espec_1.tex
+│   ├── cu_espec_2.tex
+│   └── cu_espec_3.tex
+├── modelo/pfc_casos_uso.mdj
+├── figuras/cu_general.png
+└── evidencias/MANIFIESTO.md
+```
 
-| Archivo | Contenido |
-|---|---|
-| `secciones/00_fundamento.tex` | Fundamento teórico sobre casos de uso y modelado UML. |
-| `secciones/02_diagrama.tex` | Diagrama, catálogo de casos de uso y justificación de relaciones. |
-| `secciones/03_especificaciones.tex` | Selección de casos de uso e integración de sus especificaciones. |
-| `modelo/pfc_casos_uso.mdj` | Modelo UML editable en StarUML. |
-| `figuras/cu_general.png` | Diagrama general de casos de uso. |
-| `main.tex` | Integración de las secciones del informe. |
-| `main.pdf` | Informe académico compilado. |
-| `README.md` | Descripción del avance y procedimiento de compilación. |
+Los directorios de secciones, tablas, modelo y figuras conservan sus archivos `.gitkeep` originales.
 
-## Herramientas y dependencias
+## Modelo y especificaciones
 
-- StarUML para la edición del modelo UML.
-- TeX Live o MiKTeX con pdfLaTeX, BibTeX y la clase IEEEtran.
-- Paquetes LaTeX: `inputenc`, `fontenc`, `babel` (español), `lmodern`, `microtype`, `booktabs`, `longtable`, `array`, `graphicx`, `amsmath`, `tikz` (PGF), `placeins` e `hyperref`.
+El modelo editable de StarUML se encuentra en `modelo/pfc_casos_uso.mdj` y su representación gráfica en `figuras/cu_general.png`. Las relaciones y los puntos de activación se explican en `secciones/02_diagrama.tex` y en las especificaciones. Los archivos individuales corresponden a CU-01 (Buscar producto), CU-04 (Registrar venta en mostrador) y CU-03 (Consultar equivalencias técnicas y opción de pedido), en ese orden. `secciones/04_historias.tex` contiene HU-04 y HU-03, sus criterios de aceptación, la valoración INVEST y la matriz de trazabilidad. El fundamento se encuentra en `secciones/00_fundamento.tex` y el registro del apoyo de IA en `secciones/05_uso_ia.tex`.
 
-## Compilación del informe
+## Dependencias
+
+- StarUML (edición del modelo `.mdj`).
+- TeX Live o MiKTeX con pdfLaTeX, BibTeX, formato LaTeX2e de 2020-10-01 o posterior y clase IEEEtran.
+- Paquetes: inputenc, fontenc, babel (español, `es-tabla`), lmodern, microtype, booktabs, longtable, array, graphicx, amsmath, tikz (PGF), placeins e hyperref.
+
+## Compilación
 
 Desde la raíz del repositorio:
 
@@ -39,4 +56,8 @@ pdflatex main.tex
 pdflatex main.tex
 ```
 
-El proceso genera `main.pdf` e integra las secciones disponibles, la figura UML y las referencias bibliográficas citadas. Los archivos auxiliares de compilación se excluyen mediante `.gitignore`.
+El informe resultante es `main.pdf`. La bibliografía contiene las obras citadas. Los auxiliares de compilación se excluyen mediante `.gitignore`.
+
+## Evidencias
+
+El modelo se apoya en el alcance y las evidencias de TA-PFC-E1 y en el registro de evidencias de GA-PE-02. `evidencias/MANIFIESTO.md` documenta la procedencia y la integridad de los artefactos. No publicamos datos personales de participantes ni documentos de consentimiento en este directorio.
