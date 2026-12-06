@@ -3,7 +3,7 @@
 % Uso: copiar la tabla en la sección de especificaciones y sustituir cada
 % campo por el contenido verificado del PFC. No completar con datos supuestos.
 
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.70\textwidth}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
 \caption{Plantilla de especificación de caso de uso}
 \label{tab:plantilla-cu}\\
 \toprule
@@ -40,11 +40,11 @@ Precondiciones & Estado o condiciones que deben cumplirse antes del disparador p
 \addlinespace
 Disparador & Evento o acción concreta que inicia el caso de uso. \\
 \addlinespace
-Flujo principal & Secuencia numerada de pasos que va desde el disparador hasta la postcondición de éxito. Cada paso debe indicar quién actúa y qué hace. \\
+Flujo principal & Secuencia numerada de pasos que va desde el disparador hasta la postcondición de éxito. Cada paso tiene un solo actor responsable, un sujeto y un verbo en presente, y describe el comportamiento sin detalles de interfaz. \\
 \addlinespace
-Flujos alternativos & Para cada desviación del flujo principal: \textbf{paso de desviación}, \textbf{descripción} de la variante y \textbf{paso de retorno} al flujo principal. \\
+Flujos alternativos & Para cada desviación del flujo principal: \textbf{paso de desviación}, \textbf{condición}, \textbf{acciones} de la variante y \textbf{paso de retorno} al flujo principal, o indicación de que el caso de uso concluye. \\
 \addlinespace
-Flujos de excepción & Situaciones que impiden alcanzar el objetivo y la respuesta que ofrece el sistema ante cada una. \\
+Flujos de excepción & Para cada situación que impide alcanzar el objetivo: \textbf{paso donde se produce}, \textbf{condición} del fallo, \textbf{respuesta del sistema} y \textbf{estado resultante}, con el paso de retorno cuando exista. \\
 \addlinespace
 Postcondiciones & Estado del sistema y de la información tras el éxito del caso de uso y, cuando corresponda, tras una excepción. \\
 \addlinespace
