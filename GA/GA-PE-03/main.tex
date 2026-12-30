@@ -1,0 +1,74 @@
+\documentclass[12pt,onecolumn]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{pdftitle={GA-PE-03 | Especificación de requisitos de software del PFC},pdfauthor={Equipo MRS}}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\Large\bfseries Universidad Técnica Estatal de Quevedo\par}
+\medskip
+{\large Facultad de Ciencias de la Computación\par}
+{\large Carrera de Ingeniería de Software\par}
+\vfill
+{\large\bfseries GA-PE-03 -- Práctica experimental de la unidad III\par}
+\bigskip
+{\Large\bfseries Especificación de requisitos de software (ERS) del PFC\par}
+\bigskip
+{\large Plataforma de ventas con módulo de recomendación por inteligencia artificial para locales eléctricos de Quevedo (PVIA)\par}
+\vfill
+\textbf{Asignatura}\enspace Ingeniería de Requisitos (ISR-401)\par
+\textbf{Nivel y paralelo}\enspace 4.º nivel, paralelo B\par
+\bigskip
+\textbf{Equipo MRS}\par
+Mendoza Palma Allan Jeremy\par
+Rochina Rochina Freddy David\par
+Sánchez Centeno Roselyn Andreina\par
+\bigskip
+\textbf{Docente}\enspace Gleiston Cicerón Guerrero Ulloa, PhD\par
+\vfill
+\textbf{Período académico}\enspace SPA 2026--2027\par
+\textbf{Fecha de entrega}\enspace 2 de enero de 2027\par
+\end{center}
+\clearpage
+\tableofcontents
+\clearpage
+
+\IfFileExists{secciones/00_fundamento.tex}{\input{secciones/00_fundamento}}{}
+\IfFileExists{secciones/01_introduccion.tex}{\input{secciones/01_introduccion}}{}
+\IfFileExists{secciones/02_descripcion_general.tex}{\input{secciones/02_descripcion_general}}{}
+\IfFileExists{secciones/03_requisitos_funcionales.tex}{\input{secciones/03_requisitos_funcionales}}{}
+\IfFileExists{secciones/04_requisitos_no_funcionales.tex}{\input{secciones/04_requisitos_no_funcionales}}{}
+\IfFileExists{secciones/05_atributos_calidad.tex}{\input{secciones/05_atributos_calidad}}{}
+\IfFileExists{secciones/06_informacion_soporte.tex}{\input{secciones/06_informacion_soporte}}{}
+\IfFileExists{secciones/07_modelo_datos.tex}{\input{secciones/07_modelo_datos}}{}
+\IfFileExists{secciones/08_modelo_funcional.tex}{\input{secciones/08_modelo_funcional}}{}
+\IfFileExists{secciones/09_modelo_comportamiento.tex}{\input{secciones/09_modelo_comportamiento}}{}
+\IfFileExists{secciones/10_coherencia.tex}{\input{secciones/10_coherencia}}{}
+\IfFileExists{secciones/11_conclusiones.tex}{\input{secciones/11_conclusiones}}{}
+
+\clearpage
+\renewcommand{\appendixname}{Anexo}
+\appendices
+\IfFileExists{anexos/A_atributos.tex}{\input{anexos/A_atributos}}{}
+\IfFileExists{anexos/B_defectos.tex}{\input{anexos/B_defectos}}{}
+\IfFileExists{anexos/C_diagramas.tex}{\input{anexos/C_diagramas}}{}
+\IfFileExists{anexos/D_referencias_uso_ia.tex}{\input{anexos/D_referencias_uso_ia}}{}
+
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+\end{document}
