@@ -1,1 +1,177 @@
 \section{Descripción general}
+\label{sec:ers-descripcion}
+En esta sección describimos el entorno en que funcionará el módulo de asesoría y venta en mostrador y los factores que condicionan sus requisitos. El contenido se mantiene en un nivel general; los enunciados verificables corresponden a los capítulos de requisitos funcionales y no funcionales. Indicamos la fuente de cada afirmación mediante los códigos de la tabla~\ref{tab:ers-siglas}.
+
+\subsection{Perspectiva del producto}
+\label{subsec:ers-perspectiva}
+La PVIA es un producto nuevo que se incorpora a un negocio en funcionamiento. El establecimiento ya cuenta con un sistema contable y de facturación, que la cajera considera completo aunque poco amigable (ACTA-ELI-CAJ-01), y con una impresora de oficina. La plataforma no los reemplaza: convive con el primero y utiliza la segunda.
+
+La figura~\ref{fig:ers-contexto} muestra la posición del módulo. El personal de mostrador es el único que lo opera directamente. El cliente aparece fuera de los intercambios con el sistema porque comunica su necesidad al vendedor.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,
+ caja/.style={draw,align=center,inner sep=4pt},
+ flujo/.style={latex-latex,semithick}]
+\draw[thick,rounded corners=3pt] (3.6,-3.5) rectangle (9.4,3.1);
+\node[font=\footnotesize\bfseries] at (6.5,2.75) {PVIA};
+\node[caja,very thick,text width=4.4cm,minimum height=1.9cm] (mod) at (6.5,1.05) {\textbf{Módulo de asesoría y venta en mostrador}\\ CU-01 a CU-05 y CU-10};
+\node[caja,dashed,text width=4.4cm] (inv) at (6.5,-1.5) {Catálogo y existencias\\ CU-06 y CU-07};
+\node[caja,dashed,text width=4.4cm] (rep) at (6.5,-2.8) {Reportes: CU-08 y CU-09};
+\node[caja,text width=2.0cm] (per) at (0.9,1.05) {Personal de mostrador\\ (A-01)};
+\node[caja,dotted,text width=2.0cm] (cli) at (0.9,-1.5) {Cliente\\ (sin acceso al sistema)};
+\node[caja,text width=2.6cm] (ia) at (13.6,2.5) {Servicio de inferencia de IA\\ (A-07)};
+\node[caja,text width=2.6cm] (con) at (13.6,0.4) {Sistema contable y de facturación\\ (A-08)};
+\node[caja,text width=2.6cm] (imp) at (13.6,-1.9) {Impresora\\ (A-09)};
+\draw[flujo] (per) -- (mod);
+\draw[dotted,semithick] (cli) -- (per);
+\draw[flujo] (mod) -- node[right,align=left]{datos de\\ consulta; salida\\ por venta} (inv);
+\draw[flujo] (mod.east|-ia) ++(0,-0.75) -- (ia.west);
+\draw[flujo] (mod.east|-con) -- (con.west);
+\draw[-latex,semithick] (mod.east) ++(0,-0.85) -- (imp.west);
+\node[fill=white,align=center,inner sep=1pt] at (10.75,2.62) {atributos /\\ propuestas};
+\node[fill=white,align=center,inner sep=1pt] at (10.75,0.42) {precios /\\ venta};
+\node[fill=white,align=center,inner sep=1pt] at (10.75,-1.0) {documentos};
+\end{tikzpicture}
+\caption{Contexto del módulo especificado. Las líneas discontinuas señalan funciones de la PVIA que no se especifican en esta ERS.}
+\label{fig:ers-contexto}
+\end{figure}
+
+\subsubsection{Sistema contable y de facturación actual (A-08)}
+Es la relación externa que más condiciona la venta. En CU-10, la PVIA obtiene de este sistema el precio vigente según la categoría del cliente; en CU-04, le comunica la venta registrada para su facturación. TA-PFC-E1 prevé que también entregue datos de clientes (EXT-02, RE-01). Si no hay precio o el sistema no responde, la venta no puede confirmarse. Si falla la comunicación posterior al registro, la operación queda pendiente y no se emite el comprobante. La documentación establece qué información se intercambia, pero no cómo se hará: el mecanismo sigue abierto (ZG-02) y por eso no especificamos interfaz, formato ni protocolo.
+
+\subsubsection{Servicio de inferencia de IA (A-07)}
+Es un servicio externo que interviene solo cuando el vendedor pide complementos (CU-02) o equivalencias ante un artículo agotado (CU-03). En la consulta de equivalencias recibe atributos técnicos del catálogo, sin datos personales del cliente, y devuelve propuestas con su justificación técnica (EXT-01). Su participación es de apoyo. Si no está disponible, el vendedor conserva la búsqueda, la opción de pedido y el registro de la venta.
+
+\subsubsection{Impresora (A-09)}
+La PVIA debe utilizar la impresora de oficina disponible en el local para entregar comprobantes y proformas en papel (RU-11, EXT-04). Una falla de impresión no anula la venta: el comprobante se conserva para imprimirlo después (CU-04).
+
+\subsubsection{Otras partes de la plataforma}
+Las búsquedas dependen del catálogo y de los sinónimos locales registrados en CU-06, y la disponibilidad depende de las existencias controladas en CU-07. En sentido contrario, la venta confirmada descuenta existencias una sola vez (CU-04). TA-PFC-E1 descartó, tras las entrevistas, el lector óptico, la impresora térmica y la pasarela de tarjetas que se habían supuesto al inicio. Tampoco asigna a la PVIA la emisión ante el SRI, que hoy se realiza desde el sistema contable (EXT-03). No consideramos estos elementos parte del entorno del módulo.
+
+\subsection{Funciones del producto}
+\label{subsec:ers-funciones}
+La tabla~\ref{tab:ers-funciones} agrupa los requisitos seleccionados en siete funciones, ordenadas según la atención al cliente: localizar, asesorar y registrar. Incluye el requisito equivalente del SRS parcial, para que pueda seguirse la evolución de cada uno.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}@{}}
+\caption{Funciones principales del módulo y su origen}\label{tab:ers-funciones}\\
+\toprule Función & Descripción & Requisitos & RF del SRS parcial & Casos de uso \\
+\midrule\endfirsthead
+\toprule Función & Descripción & Requisitos & RF del SRS parcial & Casos de uso \\
+\midrule\endhead
+\bottomrule\endfoot
+Localizar productos & Busca por código, explora por sección o categoría y formula preguntas para precisar la opción cuando un término coloquial corresponde a varios artículos. & RU-01, RU-02, RU-04 & RF-01, RF-02, RF-03 & CU-01 \\
+Consultar ficha y disponibilidad & Muestra modelo, potencia, dimensiones y demás atributos registrados, junto con la existencia por unidad de despacho. & RU-13, RU-15 & RF-05, RF-14 & CU-01 \\
+Apoyar la asesoría sobre bombas & Solicita y registra fuente de succión, altura, distribución, consumo, volumen de agua y HP para contrastarlos con la ficha. & RU-05 & RF-04 & CU-01 \\
+Atender un artículo agotado & Presenta equivalencias técnicas con carácter informativo y permite registrar el pedido del producto exacto, con entrega estimada de 24 a 48 horas. & RU-07, RU-08, RU-14 & RF-08, RF-09, RF-10 & CU-03 \\
+Sugerir complementos & Propone productos necesarios para el funcionamiento o la durabilidad del artículo principal; el vendedor los acepta o los descarta. & RU-09, RU-22 & RF-07, RF-20 & CU-02 \\
+Registrar ventas & Aplica el precio de la categoría del cliente, registra la operación, descuenta las existencias y genera el comprobante. & RU-11, RU-16, RU-17, RU-25 & RF-11, RF-13, RF-15 & CU-04, CU-10 \\
+Registrar proformas & Calcula los importes con la misma regla de precios y genera el documento, sin confirmar una venta ni afectar el inventario. & RU-11, RU-17, RU-25 & RF-12, RF-13 & CU-05, CU-10 \\
+\end{longtable}
+\endgroup
+
+Las funciones no tienen la misma obligatoriedad dentro de la atención. La búsqueda, la venta y la proforma son procesos que el vendedor inicia. Los complementos y las equivalencias son extensiones: se activan cuando el vendedor las solicita y el proceso base puede terminar sin ellas. RU-22 se aplica también a las equivalencias, porque en ambos casos la decisión permanece en el vendedor.
+
+Los requisitos RU-03, RU-10, RU-12, RU-23 y RU-26 no aparecen en la tabla porque no añaden funciones. Establecen condiciones de claridad, rapidez, operación por teclado, acceso y protección de datos sobre las funciones anteriores, y se desarrollan como requisitos no funcionales. El SRS parcial formuló el acceso por rol como requisito funcional (RF-18); aquí conservamos la clasificación de la base, que asocia RU-23 con la seguridad.
+
+\subsection{Características de los usuarios}
+\label{subsec:ers-usuarios}
+Mantenemos separados tres conceptos. Los \emph{actores} A-01 a A-09 son los roles externos del modelo de casos de uso. Los \emph{usuarios} son los actores humanos que operan la plataforma, es decir, A-02 a A-06; A-01 es una generalización y no un cargo. Las \emph{partes interesadas} SH-01 a SH-12 abarcan a quienes influyen en el sistema o resultan afectados por él, aunque nunca lo operen.
+
+\subsubsection{Usuarios directos del módulo}
+Los dos usuarios del módulo heredan de A-01 las mismas interacciones con CU-01, CU-04 y CU-05. Difieren en su conocimiento del negocio, y esa diferencia explica varios requisitos.
+
+\textbf{Cajera-vendedora con experiencia (A-02, SH-01).} Atiende entre las 08:00 y las 18:00, asesora, registra ventas y factura. Conoce muchos precios de memoria, localiza los productos por código o por sección de percha y sabe qué preguntar ante un nombre como «automático». Entre las 11:00 y las 15:00 atiende filas de dos a tres personas. Necesita, por tanto, una respuesta rápida y una interfaz clara más que instrucciones sobre los productos (ACTA-ELI-CAJ-01; RU-01, RU-03 y RU-10).
+
+\textbf{Vendedor nuevo (A-03, SH-04).} Todavía no domina el catálogo ni los términos locales, consulta catálogos de marcas y recibe ayuda de una compañera con experiencia. Refiere entre 5 y 10 minutos para resolver dudas técnicas, según la explicación del cliente. Prefiere trabajar con el teclado y pide ver modelos, HP y dimensiones en pantalla (ACTA-ELI-CAJ-02; RU-12, RU-13 y RU-14).
+
+La descripción procede de una entrevista por perfil, complementada con cuestionarios de dos cajeros. No la generalizamos a todos los locales de Quevedo. Las fuentes tampoco recogen el nivel educativo ni la formación informática de estos usuarios, por lo que no establecemos supuestos al respecto.
+
+\subsubsection{Correspondencia entre actores y partes interesadas}
+La tabla~\ref{tab:ers-actores} relaciona los nueve actores con las partes interesadas y con el módulo. Los usuarios A-04 a A-06 operan otras funciones de la PVIA; los actores A-07 a A-09 son sistemas o dispositivos y no usuarios.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}@{}}
+\caption{Actores de la PVIA y su relación con el módulo}\label{tab:ers-actores}\\
+\toprule Actor & Clase & Parte interesada & Relación con el módulo \\
+\midrule\endfirsthead
+\toprule Actor & Clase & Parte interesada & Relación con el módulo \\
+\midrule\endhead
+\bottomrule\endfoot
+A-01 Personal de mostrador & Rol general & SH-01, SH-04 & Agrupa a A-02 y A-03. \\
+A-02 Cajera-vendedora con experiencia & Usuario & SH-01 & Uso directo: CU-01 a CU-05. \\
+A-03 Vendedor nuevo & Usuario & SH-04 & Uso directo: CU-01 a CU-05. \\
+A-04 Digitador de inventario & Usuario & SH-05 & Indirecta: mantiene el catálogo, los sinónimos y las existencias (CU-06, CU-07). \\
+A-05 Gerente o administradora & Usuario & SH-02 & Fuera del módulo: consulta la rotación (CU-08). \\
+A-06 Propietario & Usuario & SH-03 & Fuera del módulo: consulta reportes (CU-08, CU-09). Decide sobre precios, recursos y límites de la IA. \\
+A-07 Servicio de inferencia de IA & Sistema externo & --- & Propone complementos y equivalencias (CU-02, CU-03). \\
+A-08 Sistema contable y de facturación & Sistema externo & SH-10 & Provee precios y recibe datos de venta (CU-10, CU-04). \\
+A-09 Impresora & Dispositivo & --- & Imprime comprobantes y proformas (CU-04, CU-05). \\
+\end{longtable}
+\endgroup
+
+El caso de A-08 ilustra la diferencia entre los conceptos: el actor es el sistema contable, mientras que la parte interesada SH-10 es el proveedor que lo mantiene y actualiza.
+
+\subsubsection{Partes interesadas que no operan la plataforma}
+Los clientes integrador (SH-06), final (SH-07) y corporativo con crédito (SH-08) reciben la atención, los precios y los documentos, pero su contacto con la PVIA es a través del personal de mostrador. El crédito de SH-08 queda fuera del alcance. El técnico de campo (SH-09) no tiene acceso, por decisión del propietario (RU-23). El proveedor del sistema contable (SH-10) influye en la compatibilidad y el SRI (SH-11), en las condiciones fiscales; ninguno de los dos fue consultado directamente. Los proveedores de materiales (SH-12) participan en la reposición y en los pedidos por medio de la administración.
+
+\subsection{Restricciones}
+\label{subsec:ers-restricciones}
+La tabla~\ref{tab:ers-restricciones} contiene las condiciones que limitan las decisiones de diseño o de uso. Proceden de las restricciones RE-01 a RE-05 de TA-PFC-E1 y de los requisitos seleccionados. No incluimos RE-06, sobre el plazo académico, porque condiciona el proyecto y no el comportamiento del módulo.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}@{}}
+\caption{Restricciones aplicables al módulo}\label{tab:ers-restricciones}\\
+\toprule Restricción & Consecuencia para el módulo & Fuente \\
+\midrule\endfirsthead
+\toprule Restricción & Consecuencia para el módulo & Fuente \\
+\midrule\endhead
+\bottomrule\endfoot
+Convivencia con el sistema contable & El módulo no asume contabilidad, crédito ni rectificación de facturas y debe ser compatible con el sistema existente. & RE-01, EXT-02, FA-1; RU-25 \\
+Decisión humana & Ninguna sugerencia modifica por sí sola el detalle de la venta. No se sugiere un sustituto de forma automática si no está confirmada la factibilidad de adaptación o instalación. & RE-02, FA-2; RU-07, RU-22 \\
+Datos personales & Las consultas al servicio de IA excluyen los datos personales del cliente, cuyo tratamiento debe cumplir la Ley Orgánica de Protección de Datos Personales. & RE-03, EXT-01; RU-26 \\
+Equipos existentes & El módulo debe funcionar en la computadora de uso comercial del local y con la impresora que ya utiliza. & RE-04, EXT-04; RU-11 \\
+Acceso por función & Solo opera el módulo el personal autenticado con permiso de mostrador o de venta; el técnico de campo queda excluido. & AL-8; RU-23 \\
+Regla de precios & Se aplican tres categorías (cliente final, integrador y cliente especial) y se respetan los precios sugeridos. & AL-3; RU-17 \\
+Rapidez de búsqueda & La consulta debe responder de forma inmediata durante la atención. Las fuentes aún no fijan un valor en segundos. & RE-05; RU-10 \\
+\end{longtable}
+\endgroup
+
+RU-26 se registró a partir de una propuesta interna (BRAIN-12) y no de una petición de los entrevistados. Lo mantenemos porque coincide con una obligación legal ya reconocida en RE-03 y porque el módulo registra operaciones de clientes y se comunica con un servicio externo.
+
+No registramos como restricción ninguna tecnología de implementación. El informe GA-SUM-01 mencionó una aplicación web con PostgreSQL y el servicio Groq como decisiones preliminares sujetas a confirmación, y los documentos posteriores que usamos como fuente no las ratifican.
+
+\subsection{Supuestos y dependencias}
+\label{subsec:ers-supuestos}
+Un supuesto es una condición que damos por cierta sin haberla comprobado; una dependencia es un elemento externo al módulo del que este necesita información o un servicio. La tabla~\ref{tab:ers-supuestos} recoge ambos e indica qué ocurre cuando no se cumplen. Los códigos E1 a E5 identifican los flujos de excepción según la numeración de FORM-TL-03.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}@{}}
+\caption{Supuestos y dependencias del módulo}\label{tab:ers-supuestos}\\
+\toprule Condición & Efecto si no se cumple & Fuente \\
+\midrule\endfirsthead
+\toprule Condición & Efecto si no se cumple & Fuente \\
+\midrule\endhead
+\bottomrule\endfoot
+\multicolumn{3}{@{}l}{\textit{Supuestos}}\\
+El catálogo contiene los productos activos, sus atributos y los sinónimos locales. & La búsqueda no encuentra el artículo o muestra una ficha incompleta. Sin atributos suficientes no se consultan equivalencias. & CU-01, CU-03; AL-1 \\
+La existencia registrada refleja la que hay en percha. & El vendedor debe verificarla físicamente. El propietario ya señaló diferencias entre ambas. & CU-01; ACTA-ELI-ADM-01, RC-029 \\
+La categoría de precio del cliente puede determinarse antes de confirmar. & No es posible calcular correctamente los importes de la venta. & CU-04; AL-3 \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Dependencias}}\\
+Mantenimiento del catálogo y de las existencias por el digitador (A-04). & Se debilitan los dos primeros supuestos, porque el módulo consulta esos datos y no los corrige. & CU-06, CU-07 \\
+Disponibilidad del sistema contable (A-08). & Sin consulta de precios, la venta no se confirma. Sin confirmación del envío, queda pendiente y sin comprobante. & CU-04 (E2 a E4), CU-10 \\
+Disponibilidad del servicio de IA (A-07). & No se presentan equivalencias, pero continúan disponibles el pedido y la búsqueda. La venta no depende de las sugerencias. & CU-03 (E1), CU-04 \\
+Funcionamiento de la impresora (A-09). & La venta se conserva con la impresión pendiente. & CU-04 (E5) \\
+\end{longtable}
+\endgroup
+
+La dependencia de A-08 merece atención especial porque la cajera informó de interrupciones de 5 a 10 minutos en el sistema actual cuando se actualiza por cambios del SRI, con aviso previo (ACTA-ELI-CAJ-01). Si coinciden con una venta, el módulo no podrá obtener precios ni cerrar la operación con normalidad.
+
+Quedan tres aspectos que el establecimiento debe confirmar y que pueden modificar esta descripción:
+\begin{itemize}
+\item \textbf{Integración contable y emisión ante el SRI.} Son las zonas grises ZG-02 y ZG-01 de TA-PFC-E1. Falta decidir cómo se sincronizan precios, clientes y existencias sin duplicarlos y qué sistema emite el comprobante electrónico. La decisión afectaría a CU-04, CU-05 y CU-10.
+\item \textbf{Tratamiento de equivalencias.} RU-14 permite consultarlas y RU-07 limita su sugerencia. Adoptamos el modo informativo, que el SRS parcial recoge como resolución del conflicto CF-01. El acta de negociación de GA-PE-02, sin embargo, sigue pendiente de validación con el propietario y el personal de mostrador.
+\item \textbf{Anticipo del pedido.} RU-08, y también RF-10 del SRS parcial, admiten un anticipo opcional del 50\,\%, respaldado por una sola respuesta al cuestionario (CJ01, Q-CJ11). Falta definir si el módulo solo registra que el cliente eligió esa opción o también el valor recibido.
+\end{itemize}
