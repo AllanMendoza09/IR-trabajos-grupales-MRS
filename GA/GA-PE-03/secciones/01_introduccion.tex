@@ -1,1 +1,160 @@
 \section{Introducción}
+\label{sec:ers-introduccion}
+Con esta sección comienza la especificación de requisitos de software (ERS) de la plataforma de ventas con módulo de recomendación por inteligencia artificial para locales eléctricos de Quevedo (PVIA), el sistema del Proyecto Fin de Curso (PFC). La especificación consta de seis capítulos, que en la numeración del informe aparecen a continuación del fundamento teórico. Tomamos como referencia la norma ISO/IEC/IEEE 29148:2018~\cite{iso29148} para definir qué información debe reunir el documento y la distribuimos según los seis capítulos establecidos para la práctica.
+
+\subsection{Propósito}
+\label{subsec:ers-proposito}
+El propósito de esta ERS es dejar por escrito, de forma que se pueda revisar y comprobar, qué debe hacer la PVIA cuando el personal de un local eléctrico atiende a un cliente en el mostrador. No abarca toda la plataforma: especifica el módulo que denominamos \emph{asesoría y venta en mostrador}, desde que el vendedor busca un artículo hasta que registra una venta, una proforma o un pedido.
+
+Documentamos estos requisitos por tres razones. La primera es resolver diferencias entre las personas consultadas. Por ejemplo, la cajera con experiencia prefiere no ofrecer sustitutos si desconoce la capacidad técnica de quien instala, mientras que el vendedor nuevo considera útil ver alternativas de iguales características (ACTA-ELI-CAJ-01 y ACTA-ELI-CAJ-02). La segunda es fijar una base común para los modelos de datos, funcional y de comportamiento que acompañan a la especificación. La tercera es conservar el camino entre cada requisito y su fuente, de modo que un cambio posterior pueda evaluarse con la evidencia que le dio origen.
+
+El documento se dirige al equipo de desarrollo, que lo usará para diseñar y probar el módulo; al docente de la asignatura, que lo evaluará; y al propietario y al personal del establecimiento, con quienes todavía deben validarse los acuerdos que identificamos como pendientes.
+
+\subsection{Alcance}
+\label{subsec:ers-alcance}
+Conviene separar dos alcances. El \emph{alcance del producto} corresponde a la PVIA completa: lo definen los ítems AL-1 a AL-8 de TA-PFC-E1 y los diez casos de uso de FORM-TL-03. El \emph{alcance de esta especificación} es menor y se limita a los requisitos seleccionados en \texttt{datos/requisitos\_base.csv}: 20 de los 27 requisitos únicos obtenidos en GA-PE-02. De ellos, 11 son funcionales, 5 no funcionales, 2 restricciones y 2 reglas de dominio; 15 tienen prioridad \emph{Must} y 5, \emph{Should}.
+
+El PFC cuenta ya con un antecedente, el SRS parcial de la segunda entrega (TA-PFC-02), que formula veinte requisitos funcionales candidatos a partir de los mismos requisitos únicos. Dieciséis corresponden a requisitos de nuestra selección. Los otros cuatro (RF-06, RF-16, RF-17 y RF-19 de ese documento) tratan el calibre de cable, la conciliación física, los reportes y los respaldos, que excluimos de este módulo. A la inversa, RU-03, RU-10, RU-12 y RU-26 expresan condiciones de calidad y no tienen un RF en el SRS parcial; esta ERS los incorpora.
+
+\subsubsection{Funcionalidades comprendidas}
+El módulo cubre la atención en mostrador descrita por los casos de uso CU-01 a CU-05 y por CU-10, que se incluye en la venta y en la proforma:
+\begin{itemize}
+\item búsqueda de productos por código, por sección o categoría y por términos coloquiales (RU-01, RU-02 y RU-04);
+\item consulta de atributos técnicos y de existencias por unidad de despacho (RU-13 y RU-15);
+\item registro de los parámetros necesarios para asesorar sobre bombas (RU-05);
+\item consulta de equivalencias técnicas ante un artículo agotado y pedido del producto exacto (RU-07, RU-08 y RU-14);
+\item sugerencia de complementos durante la venta (RU-09);
+\item registro de ventas y proformas con el precio de la categoría del cliente, y salida de inventario por venta (RU-16, RU-17 y RU-25).
+\end{itemize}
+A estas funciones se aplican condiciones que afectan a todo el módulo: interfaz comprensible, respuesta rápida, operación por teclado, uso de la impresora disponible, decisión final del vendedor, acceso según el rol y protección de los datos personales (RU-03, RU-10, RU-12, RU-11, RU-22, RU-23 y RU-26).
+
+Dos requisitos se incorporan solo en parte. De RU-15 tomamos la consulta de disponibilidad y dejamos fuera la rotación y la planificación estacional. De RU-16 tomamos la salida de productos por venta y no el ingreso de mercadería.
+
+\subsubsection{Funcionalidades excluidas}
+La tabla~\ref{tab:ers-exclusiones} distingue lo que pertenece a la PVIA, aunque no se especifica aquí, de lo que está fuera de la propia plataforma. Esta diferencia es importante porque una función del primer grupo puede especificarse en otra entrega sin cambiar el alcance del producto.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}@{}}
+\caption{Funcionalidades excluidas de esta especificación}\label{tab:ers-exclusiones}\\
+\toprule Funcionalidad & Origen & Motivo \\
+\midrule\endfirsthead
+\toprule Funcionalidad & Origen & Motivo \\
+\midrule\endhead
+\bottomrule\endfoot
+\multicolumn{3}{@{}l}{\textit{Pertenece a la PVIA, pero no a este módulo}}\\
+Gestión del catálogo técnico y de los sinónimos locales & CU-06; AL-1 & La realiza el digitador; el módulo solo consulta sus datos. \\
+Ingreso de mercadería y control de existencias & CU-07; parte de RU-15 y RU-16 & Es una operación de inventario; el módulo consulta el saldo y registra la salida por venta. \\
+Conciliación con la existencia física en percha & RU-24 & Es una actividad de bodega. \\
+Historial de compras y reportes de ventas y rotación & CU-08, CU-09; RU-20 & Apoyan la gestión administrativa, no la atención en curso. \\
+Respaldo periódico de la información & RU-21 & Es \emph{Must} para la plataforma, pero su verificación abarca el conjunto de los datos. \\
+Recomendación según presupuesto o decisión compartida & RU-06 & Excede la comparación técnica de CU-03. \\
+Aclaración del calibre de cable & RU-27 & La asesoría técnica elegida se centra en bombas. \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Fuera del alcance inicial de la PVIA}}\\
+Cobros a crédito y cupos de clientes & RU-18; FA-4 & Prioridad \emph{Won't} en GA-PE-02. \\
+Corrección o anulación de facturas & RU-19 & Prioridad \emph{Won't} en GA-PE-02. \\
+Contabilidad general, declaraciones tributarias y nómina & FA-1 & No forman parte de la plataforma. \\
+Sustitución automática de productos & FA-2 & La decisión corresponde al vendedor. \\
+Publicidad en redes sociales; instalación, perforación de pozos y armado de tableros & FA-3; FA-5 & Actividades ajenas a la plataforma. \\
+\end{longtable}
+\endgroup
+
+La emisión directa de comprobantes electrónicos ante el Servicio de Rentas Internas (SRI) figura en TA-PFC-E1 como zona gris del alcance (ZG-01), con la indicación de no especificar requisitos al respecto hasta que decida el propietario. Esta ERS respeta ese criterio.
+
+\subsubsection{Relación con el resto de la plataforma}
+El módulo depende de información que se mantiene en otras partes de la PVIA. Lee el catálogo y los sinónimos que gestiona CU-06 y las existencias que controla CU-07; al confirmar una venta, registra la salida correspondiente. Las funciones de rotación y ventas por cliente (CU-08 y CU-09) quedan en el área de gestión. La sección~\ref{subsec:ers-perspectiva} desarrolla estas relaciones y las que existen con sistemas externos.
+
+\subsection{Definiciones, acrónimos y abreviaturas}
+\label{subsec:ers-definiciones}
+La tabla~\ref{tab:ers-definiciones} reúne los términos del negocio y del análisis que empleamos con un significado concreto. La tabla~\ref{tab:ers-siglas} contiene las siglas y los identificadores.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.71\linewidth}@{}}
+\caption{Definiciones utilizadas en la ERS}\label{tab:ers-definiciones}\\
+\toprule Término & Significado en este documento \\
+\midrule\endfirsthead
+\toprule Término & Significado en este documento \\
+\midrule\endhead
+\bottomrule\endfoot
+Actor & Rol externo que intercambia información o servicios con la PVIA. Puede ser una persona, un sistema o un dispositivo. \\
+Usuario & Persona que opera la PVIA. Todo usuario se representa mediante un actor, pero un actor como la impresora no es un usuario. \\
+Parte interesada & Persona u organización que influye en el sistema o resulta afectada por él, lo opere o no. \\
+Agotado & Artículo identificado en el catálogo cuya falta de existencia confirma la PVIA. \\
+Categoría de precio & Clasificación que determina el precio aplicable: cliente final, integrador o cliente especial. \\
+Integrador & Categoría que RU-17 denomina «intermedio o integrador». Usamos solo «integrador», como en FORM-TL-03. \\
+Complemento & Producto que acompaña al artículo principal para que funcione bien o dure más. \\
+Equivalencia técnica & Artículo con características técnicas comparables a las del producto agotado. Se presenta como información y no certifica compatibilidad. \\
+Sustitución automática & Reemplazo de un producto por otro sin decisión del vendedor. La PVIA no la realiza. \\
+Sinónimo local & Nombre coloquial con que se pide un producto en el mostrador, asociado a uno o varios artículos del catálogo; por ejemplo, «automático». \\
+Percha & Estantería del local, organizada por secciones, donde se ubica físicamente el producto. \\
+Unidad de despacho & Unidad establecida por el negocio para entregar un producto. \\
+Proforma & Documento con los artículos y sus importes según la categoría aplicable. No constituye una venta confirmada. \\
+Comprobante & Documento que la PVIA genera a partir de una venta registrada. En esta ERS no equivale a un comprobante electrónico emitido ante el SRI. \\
+Pedido & Solicitud del producto exacto que está agotado, con entrega estimada de 24 a 48 horas. \\
+\end{longtable}
+\endgroup
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.71\linewidth}@{}}
+\caption{Siglas, abreviaturas e identificadores}\label{tab:ers-siglas}\\
+\toprule Sigla o código & Significado \\
+\midrule\endfirsthead
+\toprule Sigla o código & Significado \\
+\midrule\endhead
+\bottomrule\endfoot
+EARS & \emph{Easy Approach to Requirements Syntax}, conjunto de patrones con que se redactan los enunciados de los requisitos. \\
+ERS / SRS & Especificación de requisitos de software / \emph{Software Requirements Specification}. \\
+HP & Caballos de fuerza (\emph{horsepower}), unidad con que se expresa la potencia de las bombas. \\
+IA & Inteligencia artificial. \\
+MoSCoW & Técnica de priorización \emph{Must}, \emph{Should}, \emph{Could} y \emph{Won't}. \\
+PFC & Proyecto Fin de Curso. \\
+PVIA & Plataforma de ventas con módulo de recomendación por inteligencia artificial. \\
+SRI & Servicio de Rentas Internas. \\
+A-nn, CU-nn & Actor y caso de uso de FORM-TL-03. \\
+AL-n, FA-n & Ítem dentro del alcance y fuera del alcance de TA-PFC-E1. \\
+RE-nn, EXT-nn, ZG-nn & Restricción, entidad externa y zona gris de TA-PFC-E1. \\
+CF-nn & Conflicto entre requisitos documentado en TA-PFC-02. \\
+RC-nnn, RU-nn & Requisito crudo y requisito único de GA-PE-02. \\
+RF-nn, RNF-nn & Requisito funcional y requisito no funcional de esta ERS. Los RF de TA-PFC-02 tienen numeración propia y los citamos siempre como «del SRS parcial». \\
+SH-nn & Parte interesada (\emph{stakeholder}). \\
+ACTA-ELI-\ldots & Acta de elicitación. CAJ-01 corresponde a la cajera-vendedora experimentada, CAJ-02 al vendedor nuevo y ADM-01 al propietario. \\
+CJ01, Q-CJ11 & Participante y pregunta del cuestionario aplicado a cajeros en GA-PE-02. \\
+BRAIN-nn & Propuesta de la sesión interna de lluvia de ideas del equipo. \\
+\end{longtable}
+\endgroup
+
+\subsection{Referencias}
+\label{subsec:ers-referencias}
+Como marco normativo utilizamos ISO/IEC/IEEE 29148:2018~\cite{iso29148}, para el contenido de la especificación, e ISO/IEC 25010:2023~\cite{iso25010}, para las características de calidad. Sus datos completos constan en la bibliografía del informe. Para el tratamiento de datos personales consideramos la Ley Orgánica de Protección de Datos Personales, publicada en el Registro Oficial, Quinto Suplemento No. 459, de 26 de mayo de 2021. La tabla~\ref{tab:ers-fuentes} identifica los documentos del proyecto que sustentan el contenido; las rutas parten de la carpeta \texttt{GA/} del repositorio del equipo MRS, salvo las de los dos documentos del PFC, que pertenecen al repositorio \texttt{ISR401-PVIA}.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.39\linewidth}@{}}
+\caption{Documentos del proyecto utilizados como fuente}\label{tab:ers-fuentes}\\
+\toprule Documento & Ubicación & Información que aporta \\
+\midrule\endfirsthead
+\toprule Documento & Ubicación & Información que aporta \\
+\midrule\endhead
+\bottomrule\endfoot
+TA-PFC-E1 & \path{PFC/E1/secciones/} & Alcance (AL y FA), restricciones (RE), entidades externas (EXT) y zonas grises (ZG). \\
+TA-PFC-02, SRS parcial & \path{PFC/E2/secciones/} & Requisitos funcionales candidatos RF-01 a RF-20, conflictos CF-01 a CF-03 y resumen de los casos de uso. \\
+FORM-TL-03 & \path{FORM-TL-03/secciones/} y \path{FORM-TL-03/tablas/} & Límite del sistema, actores A-01 a A-09, casos de uso CU-01 a CU-10 y especificaciones de CU-01, CU-03 y CU-04. \\
+GA-PE-02, partes interesadas & \path{GA-PE-02/secciones/03b_partes_interesadas.tex} & Partes interesadas SH-01 a SH-12, con su interés y su evidencia. \\
+GA-PE-02, requisitos & \path{GA-PE-02/datos/} & Requisitos crudos, requisitos únicos y prioridades MoSCoW. \\
+GA-PE-02, actas & \path{GA-PE-02/anexos/A_actas.tex} & Resúmenes anonimizados de las tres entrevistas del 19 de noviembre de 2026. \\
+GA-SUM-01 & \path{GA-SUM-01_PE-U1_Proceso-de-Requisitos/} & Descripción inicial del sistema y decisiones tecnológicas preliminares. \\
+Base de requisitos & \path{GA-PE-03/datos/requisitos_base.csv} & Selección de los 20 requisitos y justificación de las siete exclusiones. \\
+\end{longtable}
+\endgroup
+
+\subsection{Descripción general del documento}
+\label{subsec:ers-organizacion}
+La ERS avanza desde el contexto hasta el detalle verificable:
+\begin{enumerate}
+\item \textbf{Introducción.} Presenta el propósito, el alcance, el vocabulario, las referencias y la organización de la especificación.
+\item \textbf{Descripción general} (sección~\ref{sec:ers-descripcion}). Sitúa el módulo en su entorno y resume sus funciones, sus usuarios, las restricciones, los supuestos y las dependencias.
+\item \textbf{Requisitos funcionales.} Especifica el comportamiento del módulo mediante requisitos RF-nn que conservan su RU de origen.
+\item \textbf{Requisitos no funcionales.} Especifica las condiciones de calidad RNF-nn y la forma de comprobarlas.
+\item \textbf{Atributos de calidad.} Relaciona las condiciones anteriores con las características del modelo ISO/IEC 25010:2023.
+\item \textbf{Información de soporte.} Reúne la información complementaria necesaria para consultar y rastrear los requisitos.
+\end{enumerate}
+Quien necesite conocer el contexto del negocio puede limitarse a los dos primeros capítulos; quien vaya a diseñar o probar el módulo encontrará los enunciados verificables en el tercero y el cuarto. Después de la ERS, el informe presenta los modelos de datos, funcional y de comportamiento, junto con la revisión de coherencia entre ellos.
