@@ -1,2 +1,88 @@
 \section{Atributos de los requisitos}
 \label{anx:atributos}
+La tabla~\ref{tab:atributos} reúne los atributos de los 24 requisitos derivados de los 20 RU seleccionados. La prioridad MoSCoW se hereda del RU de origen.
+
+\textbf{Tipo:} F, funcional; NF, no funcional; R, restricción; D, regla de dominio (se conserva la clasificación de la base). \textbf{Estabilidad:} Alta, respaldada por una entrevista y sin detalles abiertos; Media, comportamiento respaldado con un detalle por precisar o procedente en parte de una propuesta; Baja, depende de un valor propuesto, de una definición ausente o de evidencia única. \textbf{Estado:} ningún requisito se declara aprobado mientras no lo valide el establecimiento. \textbf{Verificable:} S si el enunciado permite una prueba objetiva tal como está escrito, aunque su valor esté pendiente de validación; N en caso contrario.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}c>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}c@{}}
+\caption{Tabla de atributos de requisitos}\label{tab:atributos}\\
+\toprule ID & Descripción & Tipo & MoSCoW & Fuente & Estab. & Estado & Ver. \\
+\midrule\endfirsthead
+\toprule ID & Descripción & Tipo & MoSCoW & Fuente & Estab. & Estado & Ver. \\
+\midrule\endhead
+\bottomrule\endfoot
+RF-01\newline RU-01 & Búsqueda por código & F & Must & RC-001; CAJ-01 & Alta & Propuesto & S \\
+\addlinespace
+RF-02\newline RU-02 & Filtro por sección o categoría & F & Must & RC-002; CAJ-01 & Alta & Propuesto & S \\
+\addlinespace
+RF-03\newline RU-04 & Precisión de términos coloquiales & F & Must & RC-004; CAJ-01 & Alta & Propuesto & S \\
+\addlinespace
+RF-04\newline RU-05 & Solicitud de parámetros de bombas & F & Should & RC-005; CAJ-01 & Media & Pendiente: unidades & S \\
+\addlinespace
+RF-05\newline RU-05 & Registro de parámetros de bombas & F & Should & RC-005; CAJ-01 & Media & Propuesto & S \\
+\addlinespace
+RF-06\newline RU-13 & Atributos técnicos en pantalla & F & Must & RC-013, RC-014; CAJ-02 & Alta & Propuesto & S \\
+\addlinespace
+RF-07\newline RU-15 & Existencia por unidad de despacho & F & Must & RC-017, RC-019; ADM-01; BRAIN-03 & Alta & Propuesto & S \\
+\addlinespace
+RF-08\newline RU-14 & Consulta de equivalencias & F & Should & RC-015; CAJ-02 & Baja & Pendiente: atributos & N \\
+\addlinespace
+RF-09\newline RU-07 & Bloqueo de sustitutos automáticos & R & Must & RC-007; CAJ-01 & Media & Pendiente: quién confirma & S \\
+\addlinespace
+RF-10\newline RU-08 & Pedido de producto agotado & F & Must & RC-008; CAJ-01 & Alta & Propuesto & S \\
+\addlinespace
+RF-11\newline RU-08 & Anticipo opcional del 50\,\% & F & Must & RC-034; Q-CJ11 & Baja & Pendiente: base de cálculo & S \\
+\addlinespace
+RF-12\newline RU-09 & Consulta de complementos & F & Should & RC-009, RC-016; CAJ-01, CAJ-02 & Media & Propuesto & S \\
+\addlinespace
+RF-13\newline RU-22 & Decisión final del vendedor & D & Must & RC-027; ADM-01 & Alta & Propuesto & S \\
+\addlinespace
+RF-14\newline RU-17 & Precio según categoría & D & Must & RC-021; ADM-01 & Alta & Propuesto & S \\
+\addlinespace
+RF-15\newline RU-17 & Precios sugeridos sin cambios & D & Must & RC-035; Q-CJ12 & Media & Pendiente: excepciones & S \\
+\addlinespace
+RF-16\newline RU-25 & Registro de venta & F & Must & RC-039; BRAIN-09 & Media & Propuesto & S \\
+\addlinespace
+RF-17\newline RU-25 & Emisión de proformas & F & Must & RC-039; BRAIN-09 & Media & Propuesto & S \\
+\addlinespace
+RF-18\newline RU-16 & Salida de inventario por venta & F & Must & RC-022; ADM-01 & Media & Pendiente: datos asociados & S \\
+\addlinespace
+RF-19\newline RU-11 & Impresión en equipo existente & R & Must & RC-011; CAJ-01 & Media & Pendiente: modelo & S \\
+\addlinespace
+RNF-01\newline RU-03 & Claridad de la interfaz & NF & Should & RC-003; CAJ-01 & Baja & Pendiente: umbral & S \\
+\addlinespace
+RNF-02\newline RU-10 & Tiempo de búsqueda & NF & Must & RC-010; CAJ-01 & Baja & Pendiente: umbral & S \\
+\addlinespace
+RNF-03\newline RU-12 & Operación por teclado & NF & Should & RC-012; CAJ-02 & Alta & Propuesto & S \\
+\addlinespace
+RNF-04\newline RU-23 & Acceso por rol & NF & Must & RC-028; ADM-01 & Alta & Propuesto & S \\
+\addlinespace
+RNF-05\newline RU-26 & Datos personales fuera de la IA & NF & Must & RC-040; BRAIN-12 & Baja & Pendiente: validación LOPDP & S \\
+\addlinespace
+\end{longtable}
+\endgroup
+
+\subsection{Enunciados no funcionales propuestos}
+La tabla~\ref{tab:rnf-ears} fija la redacción en EARS de los requisitos no funcionales. Los valores de 80\,\%, 15 minutos, 2 segundos, 95\,\% y 100 consultas son propuestas nuestras para hacer medible cada condición; no proceden de las entrevistas.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.79\linewidth}@{}}
+\caption{Requisitos no funcionales en EARS}\label{tab:rnf-ears}\\
+\toprule ID y origen & Enunciado \\
+\midrule\endfirsthead
+\toprule ID y origen & Enunciado \\
+\midrule\endhead
+\bottomrule\endfoot
+\textbf{RNF-01}\newline RU-03 & El sistema deberá permitir que al menos el 80\,\% de las tareas de búsqueda, consulta de ficha y registro de venta de una prueba con personal de mostrador se completen sin ayuda, después de una inducción máxima de 15 minutos. \\
+\addlinespace
+\textbf{RNF-02}\newline RU-10 & Mientras el catálogo de prueba acordado esté cargado, el sistema deberá mostrar el resultado de una búsqueda por código en un máximo de 2 segundos en al menos el 95\,\% de 100 consultas. \\
+\addlinespace
+\textbf{RNF-03}\newline RU-12 & Mientras el personal de mostrador realice una consulta o una venta, el sistema deberá permitir completar todos sus pasos usando únicamente el teclado. \\
+\addlinespace
+\textbf{RNF-04}\newline RU-23 & Mientras la sesión no corresponda a un usuario autenticado con rol de caja, facturación o ventas, el sistema deberá denegar el acceso a las funciones del módulo de asesoría y venta en mostrador. \\
+\addlinespace
+\textbf{RNF-05}\newline RU-26 & Mientras prepare una solicitud al servicio de IA, el sistema deberá excluir de ella el nombre, la identificación, el contacto y el historial de compras del cliente. \\
+\addlinespace
+\end{longtable}
+\endgroup

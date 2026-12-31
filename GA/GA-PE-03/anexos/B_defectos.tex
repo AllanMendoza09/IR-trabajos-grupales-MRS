@@ -1,2 +1,161 @@
 \section{Defectos de formulación detectados en la base}
 \label{anx:defectos}
+
+\subsection{Procedimiento de revisión}
+Revisamos uno por uno los 20 requisitos marcados con S en \texttt{datos/requisitos\_base.csv} frente a las nueve características del numeral 5.2.5 y los criterios de lenguaje del 5.2.7 de ISO/IEC/IEEE 29148:2018~\cite{iso29148}, y contrastamos cada uno con su requisito crudo de GA-PE-02. La característica \emph{factible} es un juicio preliminar, sin estudio de viabilidad, y \emph{correcto} se evalúa frente a la fuente escrita, no mediante validación con el establecimiento.
+
+Los 20 enunciados comparten un defecto de conformidad: empiezan con un infinitivo, no declaran el sujeto ni el verbo de obligación y no siguen la plantilla EARS acordada (numerales 5.2.4 y 5.2.5). Lo registramos una sola vez, como D-00, y no lo contamos entre los defectos particulares.
+
+\subsection{Matriz de cumplimiento}
+En la tabla~\ref{tab:matriz-calidad}, C significa cumple, I incumple y ND no determinable con la evidencia disponible. Las columnas son Necesario, Apropiado, No ambiguo, Completo, Singular, Factible, Verificable, Correcto y Conforme.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}lccccccccc@{}}
+\caption{Cumplimiento de las características de calidad}\label{tab:matriz-calidad}\\
+\toprule RU & Nec & Apr & NoA & Com & Sin & Fac & Ver & Cor & Cnf \\
+\midrule\endfirsthead
+\toprule RU & Nec & Apr & NoA & Com & Sin & Fac & Ver & Cor & Cnf \\
+\midrule\endhead
+\bottomrule\endfoot
+RU-01 & C & C & C & I & C & C & C & C & I \\
+\addlinespace
+RU-02 & C & C & I & C & I & C & C & C & I \\
+\addlinespace
+RU-03 & C & C & I & I & I & C & I & C & I \\
+\addlinespace
+RU-04 & C & C & I & I & C & C & I & C & I \\
+\addlinespace
+RU-05 & C & C & C & I & I & C & C & C & I \\
+\addlinespace
+RU-07 & C & C & I & I & C & C & I & C & I \\
+\addlinespace
+RU-08 & C & C & C & I & I & C & C & C & I \\
+\addlinespace
+RU-09 & C & C & I & I & C & C & I & C & I \\
+\addlinespace
+RU-10 & C & C & I & I & C & ND & I & C & I \\
+\addlinespace
+RU-11 & C & C & C & C & C & C & C & C & I \\
+\addlinespace
+RU-12 & C & C & I & C & C & C & I & C & I \\
+\addlinespace
+RU-13 & C & C & I & C & I & C & I & C & I \\
+\addlinespace
+RU-14 & C & C & I & I & C & C & I & C & I \\
+\addlinespace
+RU-15 & C & C & I & C & I & C & I & C & I \\
+\addlinespace
+RU-16 & C & C & I & I & I & C & I & C & I \\
+\addlinespace
+RU-17 & C & C & I & C & I & C & I & C & I \\
+\addlinespace
+RU-22 & C & C & I & C & C & C & I & C & I \\
+\addlinespace
+RU-23 & C & C & I & I & C & C & I & C & I \\
+\addlinespace
+RU-25 & C & C & I & I & I & ND & I & ND & I \\
+\addlinespace
+RU-26 & C & C & I & I & C & C & I & ND & I \\
+\addlinespace
+\end{longtable}
+\endgroup
+
+\subsection{Revisión individual}
+La tabla~\ref{tab:revision} cita entre comillas el fragmento original que evidencia cada incumplimiento. Todas las filas incumplen además D-00.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
+\caption{Evidencia, justificación y mejora por requisito}\label{tab:revision}\\
+\toprule RU & Fragmento original & Incumplimiento & Mejora \\
+\midrule\endfirsthead
+\toprule RU & Fragmento original & Incumplimiento & Mejora \\
+\midrule\endhead
+\bottomrule\endfoot
+RU-01 & «tecleando su código en el sistema» & Completo: no indica qué se obtiene ni qué ocurre si el código no existe. & Declarar la respuesta para ambos casos (RF-01). \\
+\addlinespace
+RU-02 & «explorar y filtrar»; «sección o categoría» & Singular: dos acciones. No ambiguo: no aclara si sección y categoría son lo mismo. & Especificar el filtro sobre la clasificación registrada (RF-02). \\
+\addlinespace
+RU-03 & «comprensible e intuitiva» & No ambiguo y verificable: lenguaje subjetivo. Completo y singular: une dos cualidades sin medida ni condiciones. & Medir tareas completadas sin ayuda (RNF-01). \\
+\addlinespace
+RU-04 & «Guiar la consulta»; «(como automático)» & No ambiguo y verificable: «guiar» no fija una respuesta. Completo: un ejemplo no define qué términos activan la guía. & Activarla por términos registrados con varios artículos (RF-03). \\
+\addlinespace
+RU-05 & «Registrar y solicitar»; «altura, \ldots\ volumen de agua» & Singular: dos acciones. Completo: no indica unidades. & Separar solicitud y registro (RF-04, RF-05); acordar unidades. \\
+\addlinespace
+RU-07 & «Evitar sugerir»; «no se confirme la factibilidad» & Completo y no ambiguo: no dice quién confirma ni dónde consta. Verificable: sin ese registro no hay condición comprobable. Además está en forma negativa (5.2.4). & Condicionar a una confirmación registrada (RF-09). \\
+\addlinespace
+RU-08 & «incluyendo opción de anticipo del 50\%» & Singular: pedido y anticipo. Completo: no define la base del porcentaje. & Separar en dos requisitos (RF-10, RF-11). \\
+\addlinespace
+RU-09 & «complementarios necesarios»; «accesibles» & No ambiguo y verificable: «necesarios» no tiene criterio. Completo: no indica de dónde salen las relaciones. & Usar complementos registrados, consultables durante la venta (RF-12). \\
+\addlinespace
+RU-10 & «de forma inmediata» & No ambiguo, completo y verificable: sin tiempo máximo, carga ni muestra. Factibilidad no determinable. & Fijar umbral y condiciones de medición (RNF-02). \\
+\addlinespace
+RU-11 & Sin fragmento defectuoso particular & Cumple las características examinadas salvo conforme (D-00). El modelo de la impresora es un dato de diseño aún no documentado. & Adaptar a EARS (RF-19). \\
+\addlinespace
+RU-12 & «operación ágil» & No ambiguo y verificable: «ágil» es subjetivo; la parte «sin depender del ratón» sí es comprobable. & Exigir completar los pasos solo con teclado (RNF-03). \\
+\addlinespace
+RU-13 & «atributos técnicos y catálogos»; «especificaciones» & Singular: ficha y catálogos. No ambiguo y verificable: lista abierta. & Limitar a los atributos registrados en el catálogo (RF-06). \\
+\addlinespace
+RU-14 & «características técnicas equivalentes» & No ambiguo, completo y verificable: no define qué atributos determinan la equivalencia. & Definir atributos por categoría (RF-08). \\
+\addlinespace
+RU-15 & «Gestionar el inventario y consultar»; «considerando rotación» & Singular: mezcla gestión y consulta. No ambiguo y verificable: «considerando» no produce un resultado observable. & Conservar solo la existencia por unidad de despacho (RF-07). \\
+\addlinespace
+RU-16 & «ingreso y salida»; «los datos correspondientes» & Singular: dos movimientos. Completo, no ambiguo y verificable: no enumera los datos. & Especificar la salida por venta y sus datos (RF-18). \\
+\addlinespace
+RU-17 & «intermedio o integrador»; «respetando los precios sugeridos» & Singular: categoría y precio sugerido. No ambiguo y verificable: «o» y «respetando» admiten lecturas distintas. & Unificar «integrador» y separar (RF-14, RF-15). \\
+\addlinespace
+RU-22 & «como apoyo al criterio»; «sin reemplazar su decisión» & No ambiguo y verificable: expresa una intención, sin comportamiento observable. & Exigir aceptación expresa antes de modificar la venta (RF-13). \\
+\addlinespace
+RU-23 & «acceso directo»; «perfiles no habilitados como» & Completo: no enumera los roles habilitados. No ambiguo y verificable: ejemplo abierto y alcance de «directo» indefinido. & Enumerar roles y denegar al resto (RNF-04). \\
+\addlinespace
+RU-25 & «Facilitar»; «configurabilidad»; «compatibilidad» & Singular: venta, proforma, configuración e integración. No ambiguo, completo y verificable: no define parámetros ni interfaz. Corrección y factibilidad no determinables. & Separar venta y proforma (RF-16, RF-17) y dejar abiertas las otras dos. \\
+\addlinespace
+RU-26 & «Proteger»; «la normativa aplicable» & No ambiguo y verificable: no define la protección. Completo: referencia incompleta (5.2.7). Sin evidencia de usuarios que confirme su corrección. & Citar la LOPDP y especificar controles comprobables (RNF-05 cubre uno). \\
+\addlinespace
+\end{longtable}
+\endgroup
+
+\subsection{Registro de defectos y correcciones}
+La tabla~\ref{tab:defectos} detalla diez defectos particulares, además del transversal.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.49\linewidth}@{}}
+\caption{Defectos, tipo y corrección propuesta en EARS}\label{tab:defectos}\\
+\toprule ID & Defecto & Tipo & Corrección propuesta en EARS \\
+\midrule\endfirsthead
+\toprule ID & Defecto & Tipo & Corrección propuesta en EARS \\
+\midrule\endhead
+\bottomrule\endfoot
+D-00 / los 20 & Infinitivo sin sujeto ni obligación. & Conformidad & Redacción universal o dependiente de estado; ver capítulo~\ref{sec:ers-rf} y tabla~\ref{tab:rnf-ears}. \\
+\addlinespace
+D-01 / RU-10 & «Inmediata» no fija un tiempo. & Verificabilidad & \textbf{RNF-02.} Mientras el catálogo de prueba acordado esté cargado, el sistema deberá mostrar el resultado de una búsqueda por código en un máximo de 2 segundos en al menos el 95\,\% de 100 consultas. \\
+\addlinespace
+D-02 / RU-03 & «Comprensible e intuitiva» es subjetivo. & Ambigüedad & \textbf{RNF-01.} El sistema deberá permitir que al menos el 80\,\% de las tareas de búsqueda, consulta de ficha y registro de venta de una prueba con personal de mostrador se completen sin ayuda, después de una inducción máxima de 15 minutos. \\
+\addlinespace
+D-03 / RU-15 & Mezcla gestión, consulta y factores sin resultado observable. & No singular & \textbf{RF-07.} El sistema deberá mostrar la existencia disponible del producto consultado, expresada en su unidad de despacho establecida. \\
+\addlinespace
+D-04 / RU-16 & «Datos correspondientes» no se enumeran; une ingreso y salida. & Incompletitud & \textbf{RF-18.} Mientras una venta esté confirmada, el sistema deberá conservar una única salida de inventario asociada con el identificador de venta, el código, la cantidad, la unidad de despacho, la fecha y la hora. \\
+\addlinespace
+D-05 / RU-25 & Agrupa capacidades y usa términos abiertos. & No singular y ambigüedad & \textbf{RF-16.} Mientras el vendedor tenga una venta abierta, el sistema deberá permitir registrar en ella el cliente, los productos y sus cantidades.\par\smallskip \textbf{RF-17.} Mientras una operación esté marcada como proforma, el sistema deberá generar el documento con artículos, cantidades e importes sin modificar las existencias. \\
+\addlinespace
+D-06 / RU-23 & No define los roles habilitados. & Incompletitud & \textbf{RNF-04.} Mientras la sesión no corresponda a un usuario autenticado con rol de caja, facturación o ventas, el sistema deberá denegar el acceso a las funciones del módulo de asesoría y venta en mostrador. \\
+\addlinespace
+D-07 / RU-07 & No define cómo se confirma la factibilidad; redacción negativa. & Incompletitud & \textbf{RF-09.} Mientras no exista una confirmación registrada de que es factible adaptar o instalar el sistema, el sistema deberá mantener ocultas las sugerencias automáticas de productos sustitutos. \\
+\addlinespace
+D-08 / RU-22 & Declara una intención sin respuesta observable. & No verificable & \textbf{RF-13.} Mientras una sugerencia del módulo de IA no haya sido aceptada expresamente por el vendedor, el sistema deberá mantener sin cambios el detalle de la venta. \\
+\addlinespace
+D-09 / RU-17 & «Respetando» y «intermedio o integrador»; dos reglas unidas. & Ambigüedad & \textbf{RF-14.} Mientras una venta o proforma tenga asignada la categoría cliente final, integrador o cliente especial, el sistema deberá calcular los importes con el precio de esa categoría.\par\smallskip \textbf{RF-15.} El sistema deberá aplicar en ventas y proformas los precios sugeridos registrados, sin modificar su valor. \\
+\addlinespace
+D-10 / RU-26 & «Normativa aplicable» sin identificar ni controles. & Referencia incompleta & \textbf{RNF-05.} Mientras prepare una solicitud al servicio de IA, el sistema deberá excluir de ella el nombre, la identificación, el contacto y el historial de compras del cliente. \\
+\addlinespace
+\end{longtable}
+\endgroup
+
+Las correcciones de D-05, D-09 y D-10 no agotan el requisito original: la configurabilidad y la integración contable de RU-25 siguen abiertas; las excepciones a los precios sugeridos deben confirmarse; y RNF-05 protege únicamente el intercambio con el servicio de IA, no todas las obligaciones de la LOPDP.
+
+\subsection{Observaciones sobre el conjunto}
+Al revisar los requisitos en conjunto~\cite[cl.~5.2.6]{iso29148} encontramos tres asuntos que no se resuelven corrigiendo una sola frase:
+\begin{enumerate}
+\item RU-07 limita la sugerencia de sustitutos y RU-14 permite consultar equivalentes. Los compatibilizamos separando la sugerencia automática (RF-09) de la consulta pedida por el vendedor (RF-08), en línea con la resolución CF-01 del SRS parcial; falta validarlo.
+\item RU-22 menciona al «técnico» como destinatario del apoyo y RU-23 excluye el acceso de los técnicos de campo. Debe aclararse a qué técnico se refiere RU-22.
+\item La lista de secciones de RU-02 omite los cables, que sí aparecen en RF-02 del SRS parcial. Por ello RF-02 de esta ERS usa las secciones registradas en el catálogo en lugar de una lista cerrada.
+\end{enumerate}
