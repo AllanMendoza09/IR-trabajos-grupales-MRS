@@ -1,1 +1,86 @@
 \section{Requisitos funcionales}
+\label{sec:ers-rf}
+Este capítulo especifica el comportamiento del módulo de asesoría y venta en mostrador. Los 19 requisitos RF proceden de 15 de los 20 requisitos seleccionados: once funcionales, dos restricciones (RU-07 y RU-11) y dos reglas de dominio (RU-17 y RU-22), que se manifiestan como comportamientos observables. Los cinco restantes (RU-03, RU-10, RU-12, RU-23 y RU-26) son condiciones de calidad y se desarrollan como RNF-01 a RNF-05.
+
+Empleamos los patrones EARS universal y dependiente de estado~\cite{mavin2009}. La numeración RF es propia de esta ERS y no coincide con la del SRS parcial. Las fuentes CAJ-01, CAJ-02 y ADM-01 abrevian las actas de elicitación ACTA-ELI. La prioridad y el estado de cada requisito constan en el anexo~\ref{anx:atributos}; un estado «Pendiente» indica que el enunciado contiene una decisión que el establecimiento aún debe validar.
+
+\subsection{Localización y consulta de productos}
+\label{subsec:rf-localizar}
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.74\linewidth}@{}}
+\caption{Requisitos de localización y consulta de productos}\label{tab:rf-localizar}\\
+\toprule ID, origen y fuente & Enunciado EARS y criterio de verificación \\
+\midrule\endfirsthead
+\toprule ID, origen y fuente & Enunciado EARS y criterio de verificación \\
+\midrule\endhead
+\bottomrule\endfoot
+\textbf{RF-01}\newline RU-01\newline RC-001; CAJ-01 & El sistema deberá mostrar la ficha del producto cuyo código coincida con el código tecleado por el vendedor, o el mensaje «Código no encontrado» si no existe coincidencia.\par\smallskip\textit{Verificación:} Probar un código existente y uno inexistente. \\
+\addlinespace
+\textbf{RF-02}\newline RU-02\newline RC-002; CAJ-01 & Mientras el vendedor tenga seleccionada una sección o categoría del catálogo, el sistema deberá mostrar únicamente los productos registrados en ella.\par\smallskip\textit{Verificación:} Seleccionar cada sección y contrastar la lista con el catálogo de prueba. \\
+\addlinespace
+\textbf{RF-03}\newline RU-04\newline RC-004; CAJ-01 & Mientras la consulta contenga un término registrado como asociado a más de un artículo, el sistema deberá solicitar el uso previsto y la ubicación del equipo antes de presentar las opciones asociadas.\par\smallskip\textit{Verificación:} Consultar «automático» con dos o más artículos asociados. \\
+\addlinespace
+\textbf{RF-04}\newline RU-05\newline RC-005; CAJ-01 & Mientras una asesoría sobre bombas esté abierta, el sistema deberá solicitar fuente de succión, altura, distribución, consumo, volumen de agua y potencia en HP.\par\smallskip\textit{Verificación:} Abrir una asesoría y comprobar los seis campos. \\
+\addlinespace
+\textbf{RF-05}\newline RU-05\newline RC-005; CAJ-01 & Mientras una asesoría sobre bombas esté abierta, el sistema deberá conservar en el registro de la consulta los valores de parámetros ingresados por el vendedor.\par\smallskip\textit{Verificación:} Ingresar los seis valores y recuperarlos sin cambios. \\
+\addlinespace
+\textbf{RF-06}\newline RU-13\newline RC-013, RC-014; CAJ-02 & Mientras la ficha de un producto esté abierta, el sistema deberá mostrar el modelo, la potencia en HP, las dimensiones y las especificaciones registradas en el catálogo para ese producto, indicando «No registrado» en el atributo sin dato.\par\smallskip\textit{Verificación:} Comparar la ficha con un producto completo y otro incompleto. \\
+\addlinespace
+\textbf{RF-07}\newline RU-15\newline RC-017, RC-019; ADM-01; BRAIN-03 & El sistema deberá mostrar la existencia disponible del producto consultado, expresada en su unidad de despacho establecida.\par\smallskip\textit{Verificación:} Contrastar cantidad y unidad con datos de prueba. \\
+\addlinespace
+\end{longtable}
+\endgroup
+
+\subsection{Asesoría, sustitutos, pedidos y complementos}
+\label{subsec:rf-asesorar}
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.74\linewidth}@{}}
+\caption{Requisitos de asesoría, sustitutos, pedidos y complementos}\label{tab:rf-asesorar}\\
+\toprule ID, origen y fuente & Enunciado EARS y criterio de verificación \\
+\midrule\endfirsthead
+\toprule ID, origen y fuente & Enunciado EARS y criterio de verificación \\
+\midrule\endhead
+\bottomrule\endfoot
+\textbf{RF-08}\newline RU-14\newline RC-015; CAJ-02 & Mientras la existencia del artículo solicitado sea cero, el sistema deberá permitir al vendedor consultar los productos disponibles que coincidan en los atributos de equivalencia definidos para su categoría, identificándolos como información sin certificación de compatibilidad.\par\smallskip\textit{Verificación:} No ejecutable hasta definir los atributos de equivalencia por categoría. \\
+\addlinespace
+\textbf{RF-09}\newline RU-07\newline RC-007; CAJ-01 & Mientras no exista una confirmación registrada de que es factible adaptar o instalar el sistema, el sistema deberá mantener ocultas las sugerencias automáticas de productos sustitutos.\par\smallskip\textit{Verificación:} Sin confirmación, comprobar que no aparece ningún sustituto no solicitado. \\
+\addlinespace
+\textbf{RF-10}\newline RU-08\newline RC-008; CAJ-01 & Mientras la existencia del producto exacto sea cero, el sistema deberá permitir registrar su pedido con una entrega estimada de entre 24 y 48 horas.\par\smallskip\textit{Verificación:} Registrar el pedido de un producto agotado y revisar el plazo. \\
+\addlinespace
+\textbf{RF-11}\newline RU-08\newline RC-034; Q-CJ11 & Mientras un pedido tenga seleccionada la opción de anticipo solicitada por el cliente, el sistema deberá registrar en el pedido un anticipo igual al 50\,\% de su importe.\par\smallskip\textit{Verificación:} Pedido de USD 100,00 con anticipo: debe registrar USD 50,00. \\
+\addlinespace
+\textbf{RF-12}\newline RU-09\newline RC-009, RC-016; CAJ-01, CAJ-02 & Mientras una venta esté en registro, el sistema deberá permitir al vendedor consultar los productos registrados como complementos del artículo principal seleccionado.\par\smallskip\textit{Verificación:} Consultar complementos de un artículo con relaciones conocidas. \\
+\addlinespace
+\textbf{RF-13}\newline RU-22\newline RC-027; ADM-01 & Mientras una sugerencia del módulo de IA no haya sido aceptada expresamente por el vendedor, el sistema deberá mantener sin cambios el detalle de la venta.\par\smallskip\textit{Verificación:} Mostrar, ignorar y descartar sugerencias; el detalle no cambia. \\
+\addlinespace
+\end{longtable}
+\endgroup
+
+\subsection{Precios, ventas, proformas e inventario}
+\label{subsec:rf-registrar}
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.74\linewidth}@{}}
+\caption{Requisitos de precios, ventas, proformas e inventario}\label{tab:rf-registrar}\\
+\toprule ID, origen y fuente & Enunciado EARS y criterio de verificación \\
+\midrule\endfirsthead
+\toprule ID, origen y fuente & Enunciado EARS y criterio de verificación \\
+\midrule\endhead
+\bottomrule\endfoot
+\textbf{RF-14}\newline RU-17\newline RC-021; ADM-01 & Mientras una venta o proforma tenga asignada la categoría cliente final, integrador o cliente especial, el sistema deberá calcular los importes con el precio de esa categoría.\par\smallskip\textit{Verificación:} Calcular el mismo detalle en las tres categorías. \\
+\addlinespace
+\textbf{RF-15}\newline RU-17\newline RC-035; Q-CJ12 & El sistema deberá aplicar en ventas y proformas los precios sugeridos registrados, sin modificar su valor.\par\smallskip\textit{Verificación:} Comparar precios aplicados y registrados. \\
+\addlinespace
+\textbf{RF-16}\newline RU-25\newline RC-039; BRAIN-09 & Mientras el vendedor tenga una venta abierta, el sistema deberá permitir registrar en ella el cliente, los productos y sus cantidades.\par\smallskip\textit{Verificación:} Registrar una venta con dos productos y recuperar sus datos. \\
+\addlinespace
+\textbf{RF-17}\newline RU-25\newline RC-039; BRAIN-09 & Mientras una operación esté marcada como proforma, el sistema deberá generar el documento con artículos, cantidades e importes sin modificar las existencias.\par\smallskip\textit{Verificación:} Generar una proforma y comparar existencias antes y después. \\
+\addlinespace
+\textbf{RF-18}\newline RU-16\newline RC-022; ADM-01 & Mientras una venta esté confirmada, el sistema deberá conservar una única salida de inventario asociada con el identificador de venta, el código, la cantidad, la unidad de despacho, la fecha y la hora.\par\smallskip\textit{Verificación:} Confirmar dos veces la misma venta: existe una sola salida con los seis datos. \\
+\addlinespace
+\textbf{RF-19}\newline RU-11\newline RC-011; CAJ-01 & El sistema deberá imprimir comprobantes y proformas en la impresora de oficina instalada en el local.\par\smallskip\textit{Verificación:} Imprimir un documento de cada tipo en el equipo del local. \\
+\addlinespace
+\end{longtable}
+\endgroup
+
+\subsection{Condiciones abiertas}
+\label{subsec:rf-pendientes}
+RU-25 pedía además configurabilidad y compatibilidad con el sistema contable actual. No formulamos esas dos capacidades como RF porque las fuentes no indican qué se configura ni qué datos, formato o protocolo se intercambian (zona gris ZG-02). Quedan registradas como pendientes, junto con los atributos de equivalencia de RF-08; mientras no se resuelvan, no consideramos completo el conjunto de requisitos~\cite[cl.~5.2.6]{iso29148}.
