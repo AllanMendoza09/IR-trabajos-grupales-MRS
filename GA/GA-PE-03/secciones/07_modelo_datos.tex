@@ -1,1 +1,268 @@
 \section{Modelo de datos}
+\label{sec:modelo-datos}
+\subsection{Alcance del modelo entidad--relación}
+\label{subsec:er-alcance}
+Modelamos el módulo de asesoría y venta en mostrador a partir de los 20 RU seleccionados. Usamos los 19 identificadores funcionales de la sección~\ref{sec:ers-rf} y sus correspondencias del anexo~\ref{anx:atributos}. Las consultas, los pedidos y los documentos se distinguen por sus efectos sobre las existencias. Consultar una alternativa, pedir el artículo original o emitir una proforma conserva el saldo. Una venta confirmada genera una sola salida.
+
+Distinguimos los datos de la operación de aquellos que administra otro componente. El catálogo y la existencia provienen de CU-06 y CU-07. En CU-10 el sistema contable suministra el precio vigente. Representamos estos datos para explicar su uso, sin introducir mantenimiento de tarifas, reposición o facturación fiscal en el módulo.
+
+\textbf{Decisiones de diseño.} Proponemos identificadores internos para las consultas, los pedidos y los documentos, claves compartidas para las extensiones de una única ocurrencia y claves compuestas para los vínculos. La referencia del cliente es un identificador externo opaco. No incluimos nombres, documentos de identidad ni información de contacto en el modelo. La referencia queda sujeta a control de acceso y se excluye del intercambio con el servicio de IA.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.088\linewidth}>{\raggedright\arraybackslash}p{0.295\linewidth}>{\raggedright\arraybackslash}p{0.57\linewidth}@{}}
+\caption{Entidades y responsabilidad dentro del módulo}\label{tab:er-entidades}\\
+\toprule \textbf{ID} & \textbf{Entidad} & \textbf{Función} \\\midrule
+\endfirsthead
+\toprule \textbf{ID} & \textbf{Entidad} & \textbf{Función} \\\midrule
+\endhead
+\bottomrule\endfoot
+EN-01 & CategoriaProducto & Agrupa los artículos para el filtro del catálogo. \\
+EN-02 & Producto & Identifica el artículo, su ficha y el saldo consultado en CU-07. \\
+EN-03 & TerminoLocal & Conserva la expresión coloquial reconocida en la búsqueda. \\
+EN-04 & ProductoTermino & Asocia cada expresión con sus posibles artículos. \\
+EN-05 & Complemento & Relaciona un artículo principal con sus complementos registrados. \\
+EN-06 & Consulta & Reúne el contexto de búsqueda y la decisión de asesoría. \\
+EN-07 & AsesoriaBomba & Conserva los seis parámetros de la consulta sobre bombas. \\
+EN-08 & ConfirmacionFactibilidad & Registra la evaluación que condiciona la sugerencia automática. \\
+EN-09 & Pedido & Registra el artículo original agotado que el cliente solicita. \\
+EN-10 & CategoriaCliente & Identifica la categoría comercial usada para cotizar. \\
+EN-11 & PrecioCategoria & Expone el precio vigente proporcionado por el sistema contable. \\
+EN-12 & Documento & Distingue la venta de la proforma y conserva su estado. \\
+EN-13 & DetalleDocumento & Conserva las líneas incorporadas al documento y sus valores históricos. \\
+EN-14 & SalidaInventario & Identifica el único descuento de existencias de una venta. \\
+\end{longtable}
+\endgroup
+
+La figura~\ref{fig:er-pvia} muestra las 14 entidades. Cada código R permite consultar los extremos y la participación de un vínculo en la tabla~\ref{tab:er-relaciones}. La figura representa el estado general, incluidos los documentos en edición.
+
+\begin{figure}[!p]
+\centering
+\includegraphics[width=\linewidth,height=.89\textheight,keepaspectratio]{figuras/er.png}
+\caption{Modelo ER del módulo de asesoría y venta en mostrador. Elaboración del equipo MRS a partir de GA-PE-02, FORM-TL-03 y la ERS de GA-PE-03.}
+\label{fig:er-pvia}
+\end{figure}
+\FloatBarrier
+
+\subsection{Diccionario de atributos y claves}
+\label{subsec:er-atributos}
+En la tabla~\ref{tab:er-atributos}, el signo de interrogación indica un atributo que admite nulo y la letra D identifica una decisión de diseño. Los demás atributos proceden del requisito o del caso de uso indicado. En cada entidad, todos los campos marcados PK integran una sola clave primaria. La columna de clave indica también la entidad de destino de cada FK. Todas las referencias apuntan a su PK.
+
+Proponemos tipos lógicos sin fijar longitudes ni escalas que el establecimiento no ha definido. Usamos \texttt{TEXT} para códigos y descripciones, \texttt{INTEGER} y \texttt{BIGINT} para identificadores internos, \texttt{NUMERIC} para valores decimales, \texttt{BOOLEAN} para decisiones y \texttt{TIMESTAMP} para fecha y hora. La nulabilidad durante la captura se distingue de los datos exigibles para cerrar una operación.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.076\linewidth}>{\raggedright\arraybackslash}p{0.202\linewidth}>{\raggedright\arraybackslash}p{0.127\linewidth}>{\raggedright\arraybackslash}p{0.111\linewidth}>{\raggedright\arraybackslash}p{0.424\linewidth}@{}}
+\caption{Atributos, tipos, claves, restricciones y origen funcional}\label{tab:er-atributos}\\
+\toprule \textbf{Entidad} & \textbf{Atributo} & \textbf{Tipo} & \textbf{Clave} & \textbf{Regla y fuente} \\\midrule
+\endfirsthead
+\toprule \textbf{Entidad} & \textbf{Atributo} & \textbf{Tipo} & \textbf{Clave} & \textbf{Regla y fuente} \\\midrule
+\endhead
+\bottomrule\endfoot
+EN-01 & id\_\allowbreak{}categoria & \texttt{INTEGER} & PK & \textbf{D.} Identificador de la categoría del catálogo. \emph{(RF-02)} \\
+EN-01 & nombre & \texttt{TEXT} & --- & Nombre de la sección o categoría. \emph{(RF-02)} \\
+EN-02 & codigo & \texttt{TEXT} & PK & Código único del artículo. Conserva ceros iniciales. \emph{(RF-01, RF-18)} \\
+EN-02 & nombre & \texttt{TEXT} & --- & Denominación técnica usada en CU-01. \emph{(RF-01, RF-03)} \\
+EN-02 & id\_\allowbreak{}categoria & \texttt{INTEGER} & FK EN-01 & \textbf{D.} Categoría que rige el filtro y la comparación técnica. \emph{(RF-02, RF-08)} \\
+EN-02 & marca ? & \texttt{TEXT} & --- & Dato de la ficha según CU-01, paso 3. \emph{(RF-01)} \\
+EN-02 & percha ? & \texttt{TEXT} & --- & Ubicación de catálogo según CU-01, paso 3. \emph{(RF-01)} \\
+EN-02 & modelo ? & \texttt{TEXT} & --- & Sin dato se muestra «No registrado». \emph{(RF-06)} \\
+EN-02 & potencia\_\allowbreak{}hp ? & \texttt{NUMERIC} & --- & Potencia de catálogo en HP cuando se conozca. \emph{(RF-06, RF-08)} \\
+EN-02 & largo ? & \texttt{NUMERIC} & --- & \textbf{D.} Componente de dimensión cuando conste. \emph{(RF-06)} \\
+EN-02 & ancho ? & \texttt{NUMERIC} & --- & \textbf{D.} Componente de dimensión cuando conste. \emph{(RF-06)} \\
+EN-02 & alto ? & \texttt{NUMERIC} & --- & \textbf{D.} Componente de dimensión cuando conste. \emph{(RF-06)} \\
+EN-02 & unidad\_\allowbreak{}dimension ? & \texttt{TEXT} & --- & \textbf{D.} Unidad compartida por las dimensiones informadas. \emph{(RF-06)} \\
+EN-02 & especificacion ? & \texttt{TEXT} & --- & Descripción técnica de la ficha, sin listas codificadas. \emph{(RF-06, RF-08)} \\
+EN-02 & unidad\_\allowbreak{}despacho & \texttt{TEXT} & --- & Unidad con la que se expresa el saldo. \emph{(RF-07, RF-18)} \\
+EN-02 & existencia & \texttt{NUMERIC} & --- & Saldo vigente consultado en CU-07. Cero identifica un agotado. \emph{(RF-07, RF-08, RF-10)} \\
+EN-03 & id\_\allowbreak{}termino & \texttt{INTEGER} & PK & \textbf{D.} Clave interna independiente de la ortografía. \emph{(RF-03)} \\
+EN-03 & expresion & \texttt{TEXT} & --- & \textbf{D.} Única por coincidencia exacta en el catálogo. \emph{(RF-03)} \\
+EN-04 & codigo & \texttt{TEXT} & PK\newline FK EN-02 & Artículo que admite el término. \emph{(RF-01, RF-03)} \\
+EN-04 & id\_\allowbreak{}termino & \texttt{INTEGER} & PK\newline FK EN-03 & \textbf{D.} Expresión asociada. El par no se repite. \emph{(RF-03)} \\
+EN-05 & cod\_\allowbreak{}principal & \texttt{TEXT} & PK\newline FK EN-02 & \textbf{D.} Artículo principal. La dirección de la relación importa. \emph{(RF-12)} \\
+EN-05 & cod\_\allowbreak{}complemento & \texttt{TEXT} & PK\newline FK EN-02 & \textbf{D.} Producto ofrecido como complemento. Distinto del principal. \emph{(RF-12, RF-13)} \\
+EN-06 & id\_\allowbreak{}consulta & \texttt{BIGINT} & PK & \textbf{D.} Distingue atenciones aunque se repita el producto. \emph{(RF-03, RF-05, RF-08)} \\
+EN-06 & id\_\allowbreak{}termino ? & \texttt{INTEGER} & FK EN-03 & \textbf{D.} Solo si interviene un término registrado. \emph{(RF-03)} \\
+EN-06 & uso\_\allowbreak{}previsto ? & \texttt{TEXT} & --- & Se exige ante ambigüedad antes de presentar opciones. \emph{(RF-03)} \\
+EN-06 & ubicacion\_\allowbreak{}equipo ? & \texttt{TEXT} & --- & Se exige junto con el uso ante ambigüedad. \emph{(RF-03)} \\
+EN-06 & codigo ? & \texttt{TEXT} & FK EN-02 & \textbf{D.} Artículo original. Puede faltar al iniciar la búsqueda. \emph{(RF-01, RF-08, RF-09)} \\
+EN-06 & no\_\allowbreak{}sustituir ? & \texttt{BOOLEAN} & --- & \textbf{D.} Decisión de no sustituir según CU-03, paso 7. Nulo si aún no se decide. \emph{(RF-08, RF-09)} \\
+EN-07 & id\_\allowbreak{}consulta & \texttt{BIGINT} & PK\newline FK EN-06 & \textbf{D.} Una ficha por consulta de bomba. \emph{(RF-04, RF-05)} \\
+EN-07 & fuente\_\allowbreak{}succion ? & \texttt{TEXT} & --- & Fuente indicada durante la asesoría. \emph{(RF-04, RF-05)} \\
+EN-07 & altura ? & \texttt{NUMERIC} & --- & Valor ingresado, sin fijar una unidad no acordada. \emph{(RF-04, RF-05)} \\
+EN-07 & distribucion ? & \texttt{TEXT} & --- & Descripción de la distribución solicitada. \emph{(RF-04, RF-05)} \\
+EN-07 & consumo ? & \texttt{NUMERIC} & --- & Valor comunicado en la consulta. \emph{(RF-04, RF-05)} \\
+EN-07 & volumen\_\allowbreak{}agua ? & \texttt{NUMERIC} & --- & Volumen de agua ingresado. \emph{(RF-04, RF-05)} \\
+EN-07 & potencia\_\allowbreak{}hp ? & \texttt{NUMERIC} & --- & Potencia requerida en HP, distinta de la ficha técnica. \emph{(RF-04, RF-05)} \\
+EN-08 & id\_\allowbreak{}confirmacion & \texttt{BIGINT} & PK & \textbf{D.} Identifica cada evaluación. \emph{(RF-09)} \\
+EN-08 & id\_\allowbreak{}consulta & \texttt{BIGINT} & FK EN-06 & \textbf{D.} Consulta con artículo original identificado. \emph{(RF-09)} \\
+EN-08 & fecha\_\allowbreak{}hora & \texttt{TIMESTAMP} & --- & \textbf{D.} Ordena las evaluaciones de la consulta. \emph{(RF-09)} \\
+EN-08 & factible & \texttt{BOOLEAN} & --- & Resultado explícito. La ausencia de confirmación no autoriza sugerencias. \emph{(RF-09)} \\
+EN-09 & id\_\allowbreak{}pedido & \texttt{BIGINT} & PK & \textbf{D.} Identifica la solicitud de CU-03. \emph{(RF-10, RF-11)} \\
+EN-09 & codigo & \texttt{TEXT} & FK EN-02 & Artículo exacto con existencia cero al solicitarlo. \emph{(RF-10)} \\
+EN-09 & cantidad & \texttt{NUMERIC} & --- & Mayor que cero según CA-03.10. \emph{(RF-10)} \\
+EN-09 & plazo\_\allowbreak{}horas & \texttt{NUMERIC} & --- & Estimación entre 24 y 48 horas, inclusive. \emph{(RF-10)} \\
+EN-09 & importe\_\allowbreak{}base ? & \texttt{NUMERIC} & --- & \textbf{D.} Obligatorio si se registra anticipo. Base por validar. \emph{(RF-11)} \\
+EN-09 & anticipo ? & \texttt{NUMERIC} & --- & Nulo si no se solicita. Si existe, equivale al 50 \,\% del importe base. \emph{(RF-11)} \\
+EN-10 & id\_\allowbreak{}categoria\_\allowbreak{}cliente & \texttt{INTEGER} & PK & \textbf{D.} Clave de la categoría comercial. \emph{(RF-14)} \\
+EN-10 & nombre & \texttt{TEXT} & --- & Único entre cliente final, integrador y cliente especial. \emph{(RF-14)} \\
+EN-11 & codigo & \texttt{TEXT} & PK\newline FK EN-02 & Artículo cotizado en CU-10. \emph{(RF-14, RF-15)} \\
+EN-11 & id\_\allowbreak{}categoria\_\allowbreak{}cliente & \texttt{INTEGER} & PK\newline FK EN-10 & \textbf{D.} Categoría aplicada al precio vigente. \emph{(RF-14, RF-15)} \\
+EN-11 & precio\_\allowbreak{}vigente & \texttt{NUMERIC} & --- & Precio sugerido de la fuente contable. Sin tarifa se impide el cierre. \emph{(RF-14, RF-15)} \\
+EN-12 & id\_\allowbreak{}documento & \texttt{BIGINT} & PK & \textbf{D.} Identificador único. Se conserva en cada reintento de CU-04. \emph{(RF-16, RF-17, RF-18)} \\
+EN-12 & tipo & \texttt{TEXT} & --- & Venta o proforma. Solo una venta puede generar salida. \emph{(RF-16, RF-17)} \\
+EN-12 & fecha\_\allowbreak{}hora & \texttt{TIMESTAMP} & --- & \textbf{D.} Momento de registro del documento. \emph{(RF-16, RF-17, RF-19)} \\
+EN-12 & id\_\allowbreak{}categoria\_\allowbreak{}cliente ? & \texttt{INTEGER} & FK EN-10 & \textbf{D.} Obligatoria al fijar importes. Puede faltar al abrir. \emph{(RF-14, RF-15)} \\
+EN-12 & ref\_\allowbreak{}cliente ? & \texttt{TEXT} & --- & \textbf{D.} Referencia opaca externa, exigida al confirmar la venta. \emph{(RF-16)} \\
+EN-12 & estado & \texttt{TEXT} & --- & \textbf{D.} Distingue el avance de la operación, incluida la espera de respuesta contable. \emph{(RF-16, RF-17, RF-18, RF-19)} \\
+EN-13 & id\_\allowbreak{}documento & \texttt{BIGINT} & PK\newline FK EN-12 & \textbf{D.} Cabecera propietaria de la línea. \emph{(RF-16, RF-17, RF-18)} \\
+EN-13 & numero\_\allowbreak{}linea & \texttt{INTEGER} & PK & \textbf{D.} Ordinal positivo único dentro del documento. \emph{(RF-16, RF-17)} \\
+EN-13 & codigo & \texttt{TEXT} & FK EN-02 & Artículo incluido. La sugerencia requiere aceptación antes de incorporarse. \emph{(RF-13, RF-16, RF-17, RF-18)} \\
+EN-13 & cantidad & \texttt{NUMERIC} & --- & \textbf{D.} Positiva. En venta se contrasta con la disponibilidad al confirmar. \emph{(RF-16, RF-17, RF-18)} \\
+EN-13 & unidad\_\allowbreak{}aplicada & \texttt{TEXT} & --- & \textbf{D.} Unidad de despacho de la línea al registrar la operación. \emph{(RF-07, RF-18)} \\
+EN-13 & precio\_\allowbreak{}aplicado ? & \texttt{NUMERIC} & --- & Valor unitario obtenido en CU-10. Obligatorio en el documento emitido. \emph{(RF-14, RF-15, RF-17)} \\
+EN-14 & id\_\allowbreak{}documento & \texttt{BIGINT} & PK\newline FK EN-12 & PK y FK compartida. Solo una salida por venta confirmada. \emph{(RF-18)} \\
+EN-14 & fecha\_\allowbreak{}hora & \texttt{TIMESTAMP} & --- & Momento del descuento, independiente de la hora de apertura. \emph{(RF-18)} \\
+\end{longtable}
+\endgroup
+
+\textbf{Reglas durante la atención.} En una consulta por código podemos prescindir del término coloquial. Si el término tiene varias coincidencias en EN-04, el uso y la ubicación se vuelven necesarios antes de presentar opciones. En EN-07 admitimos valores parciales mientras se ingresan los seis parámetros. La unidad de potencia es HP. Las unidades de altura, consumo y volumen deben acordarse antes de comparar mediciones.
+
+\textbf{Pedidos y anticipos.} El pedido refiere el artículo exacto, no una sugerencia. Interpretamos el plazo como una estimación en horas dentro del intervalo de RF-10. Si se solicita el anticipo, exigimos una base y verificamos que el importe registrado sea la mitad de ella. Registramos la opción mediante la presencia del valor. La base comercial y el criterio de redondeo aún requieren validación. El modelo no ejecuta cobros.
+
+\subsection{Relaciones, cardinalidades y participación}
+\label{subsec:er-relaciones}
+Leemos cada relación desde la entidad referenciada hacia la que contiene la FK. Los límites junto al origen indican cuántos orígenes admite un destino. Los del destino indican cuántos destinos admite un origen. El mínimo cero permite que la instancia del extremo opuesto no participe. Por ejemplo, en R-08 una asesoría pertenece a una sola consulta y una consulta admite a lo sumo una ficha de bomba.
+
+En el CSV indicamos además la participación de cada entidad desde su propia perspectiva. Un vínculo es identificador cuando la FK forma parte de la PK del destino. Los intervalos se refieren a la vida completa de la operación, con las condiciones de cierre precisadas en cada fila.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.066\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.148\linewidth}>{\raggedright\arraybackslash}p{0.092\linewidth}>{\raggedright\arraybackslash}p{0.092\linewidth}>{\raggedright\arraybackslash}p{0.449\linewidth}@{}}
+\caption{Vínculos y multiplicidad de cada extremo en notación de pata de cuervo}\label{tab:er-relaciones}\\
+\toprule \textbf{ID} & \textbf{Origen} & \textbf{Verbo} & \textbf{Destino} & \textbf{Tipo} & \textbf{Participación y condición} \\\midrule
+\endfirsthead
+\toprule \textbf{ID} & \textbf{Origen} & \textbf{Verbo} & \textbf{Destino} & \textbf{Tipo} & \textbf{Participación y condición} \\\midrule
+\endhead
+\bottomrule\endfoot
+R-01 & EN-01\newline 1..1 & clasifica & EN-02\newline 0..N & 1:N & Una categoría puede crearse sin artículos. Cada producto usa una categoría para el filtro. \\
+R-02 & EN-03\newline 1..1 & aporta expresión & EN-04\newline 0..N & 1:N\newline MN-01 & Un término puede designar varios productos. Cada vínculo identifica una expresión. \\
+R-03 & EN-02\newline 1..1 & admite término & EN-04\newline 0..N & 1:N\newline MN-01 & Un producto puede localizarse solo por código. Cada asociación refiere un producto. \\
+R-04 & EN-02\newline 1..1 & es principal & EN-05\newline 0..N & 1:N\newline MN-02 & Un artículo puede no tener complementos. Cada par requiere un principal. \\
+R-05 & EN-02\newline 1..1 & es complemento & EN-05\newline 0..N & 1:N\newline MN-02 & Un artículo puede acompañar a varios principales o a ninguno. \\
+R-06 & EN-03\newline 0..1 & motiva búsqueda & EN-06\newline 0..N & 1:N & La búsqueda por código prescinde del término. Cada consulta utiliza a lo sumo un término de entrada. \\
+R-07 & EN-02\newline 0..1 & es objeto de & EN-06\newline 0..N & 1:N & Al inicio puede faltar el producto. La búsqueda identifica a lo sumo un original. \\
+R-08 & EN-06\newline 1..1 & detalla bomba & EN-07\newline 0..1 & 1:1 & Solo las asesorías de bombas usan esta extensión. Su clave compartida impide duplicarla. \\
+R-09 & EN-06\newline 1..1 & recibe evaluación & EN-08\newline 0..N & 1:N & Se admiten revisiones sucesivas. La regla de vigencia requiere acuerdo del equipo. \\
+R-10 & EN-02\newline 1..1 & se solicita en & EN-09\newline 0..N & 1:N & Cada pedido de CU-03 corresponde a un artículo exacto, que puede solicitarse varias veces. \\
+R-11 & EN-02\newline 1..1 & tiene tarifa & EN-11\newline 0..N & 1:N\newline MN-03 & Puede faltar una tarifa vigente. Cada precio corresponde a un solo artículo. \\
+R-12 & EN-10\newline 1..1 & determina tarifa & EN-11\newline 0..N & 1:N\newline MN-03 & Una categoría se aplica a varios productos. No exigimos cobertura total de la fuente externa. \\
+R-13 & EN-10\newline 0..1 & rige importes & EN-12\newline 0..N & 1:N & Un borrador puede carecer de categoría. Al cotizar debe tener exactamente una. \\
+R-14 & EN-02\newline 1..1 & figura en & EN-13\newline 0..N & 1:N\newline MN-04 & Una línea requiere un producto. El producto puede existir sin haberse vendido. \\
+R-15 & EN-12\newline 1..1 & contiene línea & EN-13\newline 0..N & 1:N\newline MN-04 & Un documento abierto admite cero líneas. Al emitirlo o confirmarlo exigimos una o más. \\
+R-16 & EN-12\newline 1..1 & origina salida & EN-14\newline 0..1 & 1:1 & La proforma genera cero salidas. La venta confirmada genera exactamente una. \\
+\end{longtable}
+\endgroup
+
+\subsection{Resolución de las relaciones M:N}
+\label{subsec:er-asociativas}
+\textbf{MN-01. Productos y términos locales (R-02 y R-03).} Un mismo artículo puede tener distintas denominaciones locales y «automático» puede referirse a más de un artículo. En EN-04 usamos la pareja de claves de producto y término. La PK compuesta evita repetir el par y permite contar las coincidencias de RF-03.
+
+\textbf{MN-02. Productos y complementos (R-04 y R-05).} En EN-05 las dos FK apuntan a EN-02 con papeles distintos. La pareja ordenada identifica el vínculo. Que un accesorio complemente un producto no obliga a que el producto sea, a su vez, un complemento del accesorio. Proponemos excluir los pares de un artículo consigo mismo.
+
+\textbf{MN-03. Productos y categorías comerciales (R-11 y R-12).} En EN-11 identificamos la tarifa vigente con el código y la categoría del cliente. Así se puede consultar un producto en las tres categorías sin agregar una columna por tarifa. Si el sistema contable no proporciona el precio, no se sustituye por cero ni se confirma la venta.
+
+\textbf{MN-04. Documentos y productos (R-14 y R-15).} EN-13 enlaza el documento con el producto mediante dos FK. Elegimos como PK el documento y el número de línea. La fuente no prohíbe repetir el artículo en el mismo documento. Esta clave distingue las apariciones y mantiene el precio, la unidad y la cantidad de cada una.
+
+\subsection{Dependencias funcionales y normalización}
+\label{subsec:er-normalizacion}
+En la tabla~\ref{tab:er-formas} identificamos los determinantes propuestos. El examen se refiere al esquema lógico y a las reglas disponibles. Las claves internas son decisiones de diseño. Una muestra de datos por sí sola no demostraría las dependencias.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.077\linewidth}>{\raggedright\arraybackslash}p{0.222\linewidth}>{\raggedright\arraybackslash}p{0.155\linewidth}>{\raggedright\arraybackslash}p{0.148\linewidth}>{\raggedright\arraybackslash}p{0.335\linewidth}@{}}
+\caption{Verificación por entidad bajo las dependencias propuestas}\label{tab:er-formas}\\
+\toprule \textbf{ID} & \textbf{Dependencia o clave} & \textbf{1FN} & \textbf{2FN} & \textbf{3FN y separación de hechos} \\\midrule
+\endfirsthead
+\toprule \textbf{ID} & \textbf{Dependencia o clave} & \textbf{1FN} & \textbf{2FN} & \textbf{3FN y separación de hechos} \\\midrule
+\endhead
+\bottomrule\endfoot
+EN-01 & id\_\allowbreak{}categoria $\rightarrow$ nombre & Un nombre por fila. & Clave simple. & El nombre describe la categoría. Se evita repetirlo al registrar cada artículo. \\
+EN-02 & codigo $\rightarrow$ ficha, id\_\allowbreak{}categoria, unidad\_\allowbreak{}despacho, existencia & Dimensiones en tres campos. & Clave simple. & La ficha pertenece al código. La categoría se referencia por clave. La existencia proviene del inventario compartido y no se reconstruye solo con ventas. \\
+EN-03 & id\_\allowbreak{}termino $\leftrightarrow$ expresion & Una expresión por fila. & Clave simple. & Ambos identifican un término. Las diferentes acepciones se resuelven mediante EN-04. \\
+EN-04 & (codigo, id\_\allowbreak{}termino) es toda la fila & Un artículo y un término por par. & Solo atributos de clave. & No hay atributos ajenos a la clave. No repetimos la expresión ni la ficha. \\
+EN-05 & (cod\_\allowbreak{}principal, cod\_\allowbreak{}complemento) es toda la fila & Un vínculo dirigido por par. & Solo atributos de clave. & Los dos códigos identifican el vínculo dirigido. La relación inversa no se deduce automáticamente. \\
+EN-06 & id\_\allowbreak{}consulta $\rightarrow$ término, uso, ubicación, código, decisión & Uso y ubicación separados. & Clave simple. & El contexto depende de la atención concreta. Consultar dos veces el mismo término puede dar decisiones distintas. \\
+EN-07 & id\_\allowbreak{}consulta $\rightarrow$ seis parámetros de asesoría & Seis campos individuales. & Clave simple. & La clave compartida identifica un conjunto de necesidades, separado de la ficha del producto y de los datos comunes de la consulta. \\
+EN-08 & id\_\allowbreak{}confirmacion $\rightarrow$ id\_\allowbreak{}consulta, fecha\_\allowbreak{}hora, factible & Un resultado por evento. & Clave simple. & Una consulta admite evaluaciones sucesivas. El resultado pertenece al evento y no es una propiedad permanente del artículo. \\
+EN-09 & id\_\allowbreak{}pedido $\rightarrow$ código, cantidad, plazo, base, anticipo & Un artículo por pedido. & Clave simple. & Dos pedidos del mismo importe pueden diferir en la elección del anticipo. Su presencia registra la opción, sin otro indicador de solicitud. \\
+EN-10 & id\_\allowbreak{}categoria\_\allowbreak{}cliente $\leftrightarrow$ nombre & Una denominación por fila. & Clave simple. & La denominación comercial identifica una categoría. No se copia a tarifas ni a documentos. \\
+EN-11 & (codigo, id\_\allowbreak{}categoria\_\allowbreak{}cliente) $\rightarrow$ precio\_\allowbreak{}vigente & Un importe por par. & Precio por el par completo. & La tarifa depende del par completo. Un producto admite distintas categorías y una categoría cubre varios artículos. No guardamos aquí precios históricos. \\
+EN-12 & id\_\allowbreak{}documento $\rightarrow$ tipo, fecha, categoría, referencia, estado & Una cabecera por documento. & Clave simple. & La categoría aplicada es la de la operación. Una referencia externa no determina todas sus categorías históricas. Omitimos nombres y datos de contacto. \\
+EN-13 & (id\_\allowbreak{}documento, numero\_\allowbreak{}linea) $\rightarrow$ código, cantidad, unidad, precio & Un artículo por línea. & Se necesita el documento y el ordinal. & El ordinal solo identifica una línea dentro del documento. Precio y unidad se conservan como hechos de la operación. La tarifa actual no determina los valores históricos. \\
+EN-14 & id\_\allowbreak{}documento $\rightarrow$ fecha\_\allowbreak{}hora de salida & Un instante por salida. & Clave simple. & La clave de la venta impide una segunda cabecera de salida. Su detalle se obtiene de EN-13 sin duplicar líneas. \\
+\end{longtable}
+\endgroup
+
+\textbf{Primera forma normal.} En EN-02 tratamos la especificación como una descripción individual. No codificamos listas de propiedades dentro del texto para calcular equivalencias. Los términos, complementos y líneas tienen filas propias. Si una categoría exige nuevas propiedades comparables, sus atributos y dominios deberán validarse con el personal antes de incorporarlos.
+
+\textbf{Segunda forma normal.} Las claves simples no tienen componentes que puedan determinar por separado un atributo no primo. EN-04 y EN-05 contienen solo las dos claves que forman cada vínculo. En EN-11 el código sin categoría no determina el precio y la categoría por sí sola tampoco identifica el producto. En EN-13, el número de línea puede repetirse entre documentos y la cabecera admite varios artículos.
+
+\textbf{Tercera forma normal.} Los nombres de las categorías se consultan en EN-01 y EN-10. La expresión local se obtiene de EN-03. En EN-12 modelamos la categoría comercial aplicada a la operación, sin suponer que la referencia de cliente determine una categoría invariable. En EN-13 la unidad y el precio corresponden al instante de la operación. Si el equipo establece que la unidad nunca cambia para un código, la dependencia adicional obligaría a obtenerla de EN-02 y a retirar la unidad repetida de EN-13. Con las dependencias declaradas, no identificamos una dependencia transitiva de atributos no primos.
+
+\subsection{Valores calculados e integridad de la operación}
+\label{subsec:er-integridad}
+Para cada línea $i$ calculamos $s_i=q_i p_i$, donde $q_i$ es la cantidad y $p_i$ el precio unitario aplicado. El total de las líneas es $\sum_i s_i$. No almacenamos subtotales ni totales redundantes. El importe base de un pedido no se deduce del precio vigente de una venta. Dos pedidos con la misma base pueden diferir en la solicitud de anticipo. Cuando se registra el anticipo, verificamos la proporción de RF-11 sin guardar un segundo indicador de selección.
+
+En CU-04, el registro local y la respuesta del sistema contable son eventos diferentes. Al confirmar localmente verificamos el saldo, fijamos el detalle y vinculamos la salida mediante la PK compartida de EN-14. La fecha y la hora proceden de EN-14. El código, la cantidad y la unidad se recuperan de EN-13 mediante el identificador de venta. Para evitar un doble descuento proponemos guardar la salida y aplicar sus líneas en una operación indivisible. La clave única impide duplicar la cabecera, pero por sí sola no impide repetir una actualización del saldo.
+
+Si la respuesta contable se demora, conservamos la identidad de la venta pendiente y retenemos el comprobante. Un reintento reutiliza el identificador. Según la excepción E4 de CU-04, la anulación exige verificar primero el resultado externo. Si procede revertir, proponemos conservar la salida original y condicionar la restitución a una sola transición al estado cancelado. El registro de una proforma no genera salida. Reimprimir un comprobante tampoco afecta al inventario.
+
+\subsection{Correspondencia con los requisitos seleccionados}
+\label{subsec:er-trazabilidad}
+La tabla~\ref{tab:er-traza} relaciona los RF de esta ERS con los datos que permiten observar su cumplimiento. Los códigos RF corresponden al capítulo funcional de MRS. En los casos en que un comportamiento no exige persistencia, indicamos el dato que se protege o consulta.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.099\linewidth}>{\raggedright\arraybackslash}p{0.095\linewidth}>{\raggedright\arraybackslash}p{0.238\linewidth}>{\raggedright\arraybackslash}p{0.514\linewidth}@{}}
+\caption{Trazabilidad de los requisitos funcionales con el modelo ER}\label{tab:er-traza}\\
+\toprule \textbf{ERS} & \textbf{Origen} & \textbf{Entidades} & \textbf{Uso de los datos} \\\midrule
+\endfirsthead
+\toprule \textbf{ERS} & \textbf{Origen} & \textbf{Entidades} & \textbf{Uso de los datos} \\\midrule
+\endhead
+\bottomrule\endfoot
+RF-01 & RU-01 & EN-02 & CU-01. Buscar el artículo por su código. \\
+RF-02 & RU-02 & EN-01, EN-02 & CU-01. Filtrar los productos por categoría. \\
+RF-03 & RU-04 & EN-02, EN-03, EN-04, EN-06 & CU-01. Desambiguar el término por uso y ubicación. \\
+RF-04 & RU-05 & EN-06, EN-07 & CU-01. Solicitar los parámetros técnicos de la bomba. \\
+RF-05 & RU-05 & EN-06, EN-07 & CU-01. Recuperar lo ingresado en esa asesoría. \\
+RF-06 & RU-13 & EN-02 & CU-01. Mostrar la ficha y distinguir los datos ausentes. \\
+RF-07 & RU-15 & EN-02 & CU-01 y CU-07. Presentar saldo y unidad de despacho. \\
+RF-08 & RU-14 & EN-01, EN-02, EN-06 & CU-03. Comparar candidatos del catálogo ante un agotado. \\
+RF-09 & RU-07 & EN-06, EN-08 & CU-03. Restringir sugerencias automáticas sin confirmación. \\
+RF-10 & RU-08 & EN-02, EN-09 & CU-03. Registrar el artículo agotado y el plazo estimado. \\
+RF-11 & RU-08 & EN-09 & CU-03. Verificar el anticipo cuando se elige la opción. \\
+RF-12 & RU-09 & EN-02, EN-05 & CU-02. Consultar vínculos del artículo principal. \\
+RF-13 & RU-22 & EN-05, EN-13 & CU-02 y CU-04. Una sugerencia ignorada deja intactas las líneas. \\
+RF-14 & RU-17 & EN-10, EN-11, EN-12, EN-13 & CU-10. Aplicar la tarifa de la categoría comercial. \\
+RF-15 & RU-17 & EN-11, EN-13 & CU-10. Conservar el valor obtenido sin editarlo. \\
+RF-16 & RU-25 & EN-12, EN-13 & CU-04. Asociar la referencia del cliente y los artículos. \\
+RF-17 & RU-25 & EN-12, EN-13, EN-14 & CU-05. Emitir la oferta sin generar una salida. \\
+RF-18 & RU-16 & EN-02, EN-12, EN-13, EN-14 & CU-04. Registrar un descuento por venta, con todas sus líneas. \\
+RF-19 & RU-11 & EN-12, EN-13 & CU-04 y CU-05. Imprimir a partir del documento y sus líneas. \\
+\end{longtable}
+\endgroup
+
+Los cinco RU de calidad completan la selección. RU-03 y RU-12 condicionan la comprensión de la ficha y el uso del teclado. RU-10 afecta el tiempo de consulta por código. RU-23 restringe el acceso por rol y RU-26 limita los datos que se envían al servicio de IA. Estas condiciones no requieren guardar pulsaciones, tiempos individuales, perfiles de clientes ni conversaciones en el modelo de mostrador. La autorización se considera una condición de acceso externa al registro de la operación.
+
+\textbf{Alcance de la validación.} En RF-08, la consulta solicitada por el vendedor se distingue de la sugerencia automática de RF-09. No inferimos compatibilidad a partir del nombre. Quedan por acordar los atributos de comparación por categoría, la persona facultada para confirmar la instalación y la vigencia de esa decisión. Tampoco damos por definida la interfaz con el sistema contable. Estas cuestiones afectan a la aplicación de las reglas, aunque las claves permitan representar los hechos del módulo.

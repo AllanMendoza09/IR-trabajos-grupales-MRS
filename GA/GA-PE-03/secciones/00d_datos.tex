@@ -1,2 +1,9 @@
 \subsection{Modelado de datos}
 \label{sec:datos}
+En la atención de mostrador distinguimos lo que el local ofrece de lo que solicita el cliente. Por ejemplo, la potencia indicada en la ficha de una bomba describe el producto. La potencia requerida durante una asesoría describe una necesidad. Aunque ambas se expresan en HP, sustituir un dato por el otro impediría comparar la solicitud con la oferta.
+
+Para representar esta diferencia empleamos el modelo entidad--relación (ER). Identificamos cada ocurrencia mediante una clave primaria (PK) y la vinculamos con otras mediante claves foráneas (FK). En la notación de pata de cuervo, el círculo indica un mínimo de cero, la barra representa uno y la ramificación expresa muchos. Una relación de muchos a muchos (M:N) se resuelve mediante una entidad asociativa. Así, cada línea vincula un documento con un producto y conserva la cantidad solicitada.
+
+Una dependencia funcional $X\rightarrow Y$ significa que, al fijar el valor de $X$, queda determinado el de $Y$. Para revisar la primera forma normal (1FN) evitamos listas y grupos repetidos en una celda. En la segunda (2FN) comprobamos que los atributos no primos dependan de la totalidad de cada clave candidata. Para la tercera (3FN) revisamos que, en cada dependencia no trivial, el determinante sea una superclave o el atributo determinado forme parte de una clave candidata.
+
+Aplicamos estos criterios en la sección~\ref{sec:modelo-datos}. Por ejemplo, el precio vigente depende del producto y de la categoría comercial. El precio aplicado a una venta pertenece a la línea registrada. Esta distinción permite reconstruir el importe de una operación después de un cambio de tarifa.
