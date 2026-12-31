@@ -1,2 +1,41 @@
 \subsection{Marco normativo}
 \label{sec:normativo}
+
+\subsubsection{ISO/IEC/IEEE 29148 y la ingeniería de requisitos}
+La norma ISO/IEC/IEEE 29148:2018 trata de forma conjunta los procesos de ingeniería de requisitos y los elementos de información que estos producen; además, orienta la aplicación de los procesos relacionados de ISO/IEC/IEEE 15288 e ISO/IEC/IEEE 12207~\cite[cl.~1]{iso29148}. Define el requisito como un enunciado que traduce o expresa una necesidad junto con sus restricciones y condiciones~\cite[cl.~3.1.19]{iso29148}. De esa definición tomamos una consecuencia práctica: una frase recogida en una entrevista todavía no es un requisito bien formado y debe analizarse y transformarse antes de especificarse~\cite[cl.~5.2.3]{iso29148}.
+
+Un requisito bien formado declara su sujeto y la acción o restricción exigida~\cite[cl.~5.2.4]{iso29148}. Para evaluarlo utilizamos las nueve características individuales de la tabla~\ref{tab:criterios-29148}~\cite[cl.~5.2.5]{iso29148}.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.76\linewidth}@{}}
+\caption{Características de un requisito individual según ISO/IEC/IEEE 29148:2018}\label{tab:criterios-29148}\\
+\toprule Característica & Pregunta de revisión que aplicamos \\
+\midrule\endfirsthead
+\toprule Característica & Pregunta de revisión que aplicamos \\
+\midrule\endhead
+\bottomrule\endfoot
+Necesario & ¿Su ausencia dejaría una carencia que otros requisitos no cubren? \\
+Apropiado & ¿Su nivel de detalle corresponde al software y evita imponer diseño sin necesidad? \\
+No ambiguo & ¿Admite una sola interpretación? \\
+Completo & ¿Se entiende sin recurrir a información que no contiene o no referencia? \\
+Singular & ¿Expresa una sola capacidad, característica, restricción o factor de calidad? \\
+Factible & ¿Puede realizarse dentro de las restricciones del sistema con un riesgo aceptable? \\
+Verificable & ¿Puede demostrarse objetivamente que se ha cumplido? \\
+Correcto & ¿Representa fielmente la necesidad de la que procede? \\
+Conforme & ¿Respeta la plantilla de redacción acordada? \\
+\end{longtable}
+\endgroup
+
+La norma distingue estas propiedades de las que se exigen al conjunto: completo, consistente, factible, comprensible y susceptible de validación~\cite[cl.~5.2.6]{iso29148}. También fija criterios de lenguaje: pide evitar expresiones subjetivas, términos ambiguos, formulaciones abiertas y referencias incompletas, entre otras~\cite[cl.~5.2.7]{iso29148}.
+
+En cuanto a los procesos, la norma 15288:2023 de ISO/IEC/IEEE se aplica al ciclo de vida de los sistemas y la norma 12207 al del software; en ambas, los numerales 6.4.2 y 6.4.3 corresponden a la definición de necesidades y requisitos de las partes interesadas y a la definición de requisitos del sistema o software~\cite{iso15288,iso12207}. La edición 2018 de ISO/IEC/IEEE 29148 referencia las ediciones 15288:2015 y 12207:2017~\cite[cl.~2]{iso29148}. Trabajamos con 15288:2023 y 12207:2017; de esta última existe una edición de 2026 que no hemos utilizado.
+
+\subsubsection{Relación entre ISO/IEC/IEEE 29148 e ISO/IEC 25010}
+Las dos normas responden preguntas distintas. ISO/IEC/IEEE 29148 indica cómo debe estar construido y documentado un requisito; ISO/IEC 25010:2023 ofrece un modelo de calidad del \emph{producto}, con nueve características que sirven de referencia para especificar, medir y evaluar dicha calidad~\cite{iso25010}. La propia 29148 remite a la familia SQuaRE, y en particular a ISO/IEC 25010, como orientación para los requisitos de calidad~\cite[cl.~5.2.8]{iso29148}.
+
+Las nueve características de la edición 2023 son adecuación funcional, eficiencia de desempeño, compatibilidad, capacidad de interacción, fiabilidad, seguridad, mantenibilidad, flexibilidad y protección (\emph{safety})~\cite{iso25010}. La base de requisitos conserva el término «Usabilidad», propio del modelo anterior; en esta especificación lo hacemos corresponder con \emph{capacidad de interacción}. Así, una condición como la respuesta de la búsqueda se clasifica con 25010 en eficiencia de desempeño y se redacta, con una medida comprobable, según los criterios de 29148.
+
+\subsubsection{Importancia de los criterios de calidad}
+Los criterios permiten que la revisión no dependa del gusto de quien redacta. Un enunciado como «responder de forma inmediata» parece razonable en una conversación, pero dos evaluadores pueden aceptar tiempos distintos; el criterio de verificabilidad hace visible el problema y obliga a fijar una medida. La verificabilidad mejora cuando el requisito es medible~\cite[cl.~5.2.5]{iso29148}.
+
+Conviene separar dos comprobaciones. La verificación de requisitos examina si están bien formados, mientras que su validación confirma que definen el sistema que las partes interesadas pretenden~\cite[cl.~3.1.25 y 3.1.26]{iso29148}. Por ello un enunciado puede superar la revisión de redacción y seguir pendiente de validación, como ocurre en nuestro proyecto con los umbrales que propusimos y que el establecimiento aún no ha aceptado.

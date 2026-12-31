@@ -1,2 +1,27 @@
 \subsection{Documentación de requisitos}
 \label{sec:documentacion}
+
+\subsubsection{Finalidad}
+En el marco de Pohl, la documentación es una de las tres actividades centrales de la ingeniería de requisitos, junto con la elicitación y la negociación; la validación y la gestión las acompañan como actividades transversales~\cite[cap.~8]{pohl2025}. Documentar no consiste solo en transcribir lo que se oyó, sino en registrar los requisitos, la información de contexto y las decisiones de forma que distintas personas puedan consultarlos~\cite[cap.~21]{pohl2025}. En la PVIA esto es necesario porque las fuentes difieren: la cajera con experiencia evita ofrecer sustitutos cuando no conoce la capacidad de quien instala, mientras el vendedor nuevo considera útil ver alternativas. Sin una redacción acordada, cada desarrollador podría implementar una de las dos posturas.
+
+\subsubsection{Requisitos claros, consistentes, trazables y verificables}
+Las cuatro propiedades cumplen funciones complementarias:
+\begin{itemize}
+\item \textbf{Claridad.} Cada enunciado debe admitir una sola interpretación~\cite[cl.~5.2.5]{iso29148}; la ambigüedad del lenguaje natural es un riesgo que requiere técnicas específicas para reducirlo~\cite[cap.~25]{pohl2025}.
+\item \textbf{Consistencia.} Los requisitos del conjunto no deben contradecirse ni solaparse, y un mismo término debe significar siempre lo mismo~\cite[cl.~5.2.6]{iso29148}.
+\item \textbf{Trazabilidad.} Permite identificar de qué deriva un requisito y hacia dónde se asigna~\cite[cl.~3.1.23]{iso29148}. Nosotros conservamos la cadena fuente $\rightarrow$ RC $\rightarrow$ RU $\rightarrow$ RF o RNF.
+\item \textbf{Verificabilidad.} La realización del requisito debe poder demostrarse~\cite[cl.~5.2.5]{iso29148}; por eso acompañamos cada enunciado funcional con un criterio de comprobación.
+\end{itemize}
+
+\subsubsection{Relación con el análisis, la validación y la gestión}
+Durante el análisis, escribir los requisitos expone condiciones ausentes, funciones mezcladas y conflictos. En la validación, el texto es el artefacto que las partes interesadas revisan, por ejemplo mediante inspecciones, recorridos o prototipos~\cite[cap.~46]{pohl2025}. En la gestión, los identificadores y atributos permiten priorizar, seguir el estado y evaluar el efecto de un cambio~\cite[cl.~5.2.8]{iso29148},~\cite[cap.~48]{pohl2025}. Los atributos que registramos en el anexo~\ref{anx:atributos} responden a este propósito: identificación, tipo, prioridad, fuente, estabilidad, estado y verificabilidad.
+
+\subsubsection{Estándares que respaldan la documentación}
+Usamos ISO/IEC/IEEE 29148 para la construcción de los enunciados, sus atributos y el contenido de la especificación~\cite{iso29148}; ISO/IEC 25010 para clasificar las condiciones de calidad~\cite{iso25010}; e ISO/IEC/IEEE 15288 e ISO/IEC/IEEE 12207 para situar la definición de requisitos dentro del ciclo de vida~\cite{iso15288,iso12207}.
+
+Para la sintaxis adoptamos EARS (\emph{Easy Approach to Requirements Syntax}), propuesto por Mavin et al. para restringir de manera ligera el lenguaje natural con patrones definidos~\cite{mavin2009}. EARS no es una norma ISO ni IEEE: es la plantilla que el equipo acordó y, por tanto, la referencia con la que evaluamos la característica \emph{conforme}. En esta práctica empleamos dos patrones:
+\begin{itemize}
+\item \textbf{Universal}, para comportamientos sin precondición: «El sistema deberá [respuesta]».
+\item \textbf{Dependiente de estado}, activo mientras se mantiene una condición: «Mientras [estado], el sistema deberá [respuesta]».
+\end{itemize}
+EARS incluye además patrones para eventos, comportamientos no deseados y características opcionales~\cite{mavin2009}. No los utilizamos aquí porque la guía de la práctica nos pide los dos anteriores; los sucesos relevantes se expresan como estados observables del sistema.

@@ -1,2 +1,30 @@
 \subsection{Especificación de requisitos de software}
 \label{sec:ers}
+
+\subsubsection{Concepto, propósito y utilidad}
+La norma ISO/IEC/IEEE 29148 define la especificación de requisitos de software como una colección estructurada de los requisitos esenciales del software y de sus interfaces externas, incluidas funciones, desempeño, restricciones de diseño y atributos~\cite[cl.~3.1.27]{iso29148}. Su propósito es ofrecer un acuerdo comprensible entre las partes interesadas, que haya sido validado frente a necesidades reales y que sirva de referencia para verificar el diseño y la solución~\cite[cl.~5.2.1]{iso29148}.
+
+En nuestro caso la ERS cumple tres usos: permite al establecimiento confirmar o corregir lo que entendimos, orienta el diseño de los modelos de datos, funcional y de comportamiento, y proporciona los criterios con los que se probará el módulo de asesoría y venta en mostrador.
+
+\subsubsection{Estructura en seis capítulos}
+La norma describe el contenido esperado de una SRS en su numeral 9.6 y presenta un esquema de ejemplo en el 8.5.2~\cite{iso29148}. Nuestra ERS adopta los seis capítulos establecidos para la práctica, que constituyen una adaptación y no el índice literal de la norma. La tabla~\ref{tab:ers-mapeo} muestra la correspondencia.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}@{}}
+\caption{Capítulos de la ERS y contenidos relacionados del numeral 9.6}\label{tab:ers-mapeo}\\
+\toprule Capítulo & Contenido en este proyecto & Numerales de 29148 \\
+\midrule\endfirsthead
+\toprule Capítulo & Contenido en este proyecto & Numerales de 29148 \\
+\midrule\endhead
+\bottomrule\endfoot
+1. Introducción & Propósito, alcance, definiciones, referencias y organización. & 9.6.2 y 9.6.3; 9.2.3 a 9.2.5. \\
+2. Descripción general & Perspectiva, funciones, usuarios, restricciones, supuestos y dependencias. & 9.6.4 a 9.6.8 y 9.6.11. \\
+3. Requisitos funcionales & Comportamientos RF en EARS, con fuente y criterio de verificación. & 9.6.10, 9.6.12 y 9.6.19. \\
+4. Requisitos no funcionales & Condiciones RNF medibles. & 9.6.13, 9.6.14 y 9.6.18. \\
+5. Atributos de calidad & Relación de los RNF con ISO/IEC 25010:2023. & 9.6.18. \\
+6. Información de soporte & Información para consultar y rastrear los requisitos. & 9.6.20. \\
+\end{longtable}
+\endgroup
+
+\subsubsection{Organización de los requisitos del proyecto}
+La estructura separa el contexto del detalle verificable. Los capítulos 1 y 2 delimitan el módulo; el 3 reúne las funciones, incluidas las restricciones y reglas de dominio que se manifiestan como comportamientos observables; el 4 reúne las condiciones de calidad; y los capítulos 5 y 6 las relacionan y documentan. Cada requisito tiene un identificador RF-nn o RNF-nn y conserva su RU de origen. Cuando un RU mezclaba varias capacidades, lo dividimos en varios RF sin perder ese vínculo. Los atributos se consolidan en el anexo~\ref{anx:atributos} y la revisión que justifica cada cambio, en el anexo~\ref{anx:defectos}.
