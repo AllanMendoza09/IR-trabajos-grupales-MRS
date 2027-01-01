@@ -1,1 +1,21 @@
 requisito,entidad_er,proceso_dfd,observacion
+RF-01,EN-02,P1,Comparamos el código tecleado con la clave de producto. Un código exacto conserva sus ceros iniciales.
+RF-02,"EN-01, EN-02",P1,La categoría seleccionada limita los artículos que devolvemos en E02.
+RF-03,"EN-02, EN-03, EN-04, EN-06",P1,"Contamos los artículos por término. Si hay varios, pedimos uso y ubicación antes de mostrar opciones."
+RF-04,"EN-06, EN-07",P1,Asociamos a la consulta los seis valores de la bomba. Contrastamos I02 con I03 para recuperarlos sin cambios.
+RF-05,"EN-02, EN-09",P3,"I07 identifica el original agotado. Registramos el plazo de 24 a 48 horas y, si se solicita, un anticipo del 50 % del importe base de EN-09."
+RF-06,"EN-02, EN-05",P4,P4 presenta los complementos registrados durante la venta. El vendedor activa la consulta a la IA por E07 y decide qué artículos incorpora por I12 (INC-03).
+RF-07,EN-02,P1,"En E02 mostramos modelo, potencia en HP, dimensiones y especificaciones de la ficha disponible."
+RF-08,"EN-01, EN-02, EN-06",P2,"Contrastamos las propuestas justificadas con las fichas. La ERS permite consultar alternativas, pero no fija criterios de equivalencia por categoría."
+RF-09,"EN-02, EN-13","P1, P5",En P1 mostramos el saldo con su unidad de despacho. P5 conserva esa unidad en la línea como dato de apoyo.
+RF-10,"EN-02, EN-12, EN-13, EN-14","P5, P6","Vinculamos la salida a la venta y aplicamos las líneas una sola vez. Al reintentar, consultamos la salida existente."
+RF-11,"EN-12, EN-13",P5,"Registramos tipo, productos y cantidades. Una proforma guarda sus líneas sin generar salida."
+RNF-01,"EN-02, EN-12, EN-13","P1, P5","Tras una inducción de hasta 15 minutos, al menos el 80 % de las tareas de búsqueda, ficha y venta se completa sin ayuda. Usamos las entidades como datos de prueba."
+RNF-02,EN-02,P1,Medimos la búsqueda por código en el catálogo acordado. Al menos 95 de 100 resultados deben aparecer en 2 segundos o menos. El tiempo se mide fuera del ER.
+RNF-03,"EN-02, EN-06, EN-12, EN-13","P1, P2, P3, P4, P5","Verificamos con teclado todos los pasos de consulta y venta que opera el vendedor, incluidas las opciones que elija. Las entidades identifican datos de prueba, no pulsaciones."
+RNF-04,"EN-06, EN-09, EN-12, EN-13","P1, P2, P3, P4, P5, P6","Son ejemplos de datos protegidos. Exigimos sesión autenticada con rol de caja, facturación o ventas. El ER del módulo carece de una entidad de autenticación."
+RNF-05,"EN-02, EN-05, EN-12","P2, P4","En E11 y E13 excluimos nombre, identificación, contacto e historial de compras. La referencia de EN-12 tampoco se envía. Inspeccionamos las solicitudes."
+restricción RU-07,"EN-06, EN-08",P2,Consultamos la factibilidad. Sin confirmación favorable ocultamos sustitutos automáticos y distinguimos la consulta informativa.
+restricción RU-11,"EN-12, EN-13",P5,E19 lleva el comprobante o la proforma a la impresora instalada. Reimprimir conserva el saldo.
+restricción RU-17,"EN-10, EN-11, EN-12, EN-13",P5,"Aplicamos sin cambios la tarifa de cliente final, integrador o cliente especial que se obtiene en CU-10."
+restricción RU-22,"EN-05, EN-06, EN-13","P2, P4, P5",Respetamos la decisión del vendedor. Descartar un equivalente o complemento deja intactas las líneas de venta.

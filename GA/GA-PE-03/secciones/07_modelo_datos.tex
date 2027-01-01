@@ -2,7 +2,7 @@
 \label{sec:modelo-datos}
 \subsection{Alcance del modelo entidad--relación}
 \label{subsec:er-alcance}
-Modelamos el módulo de asesoría y venta en mostrador a partir de los 20 RU seleccionados. Usamos los 19 identificadores funcionales de la sección~\ref{sec:ers-rf} y sus correspondencias del anexo~\ref{anx:atributos}. Las consultas, los pedidos y los documentos se distinguen por sus efectos sobre las existencias. Consultar una alternativa, pedir el artículo original o emitir una proforma conserva el saldo. Una venta confirmada genera una sola salida.
+Modelamos el módulo de asesoría y venta en mostrador a partir de los 20 RU seleccionados. Vinculamos los once RF de la sección~\ref{sec:ers-rf} y los cinco RNF de la sección~\ref{sec:ers-rnf} con su RU de origen. Conservamos además dos restricciones y dos reglas de dominio del anexo~\ref{anx:atributos}. Las consultas, los pedidos y los documentos se distinguen por sus efectos sobre las existencias. Consultar una alternativa, pedir el artículo original o emitir una proforma conserva el saldo. Una venta confirmada genera una sola salida.
 
 Distinguimos los datos de la operación de aquellos que administra otro componente. El catálogo y la existencia provienen de CU-06 y CU-07. En CU-10 el sistema contable suministra el precio vigente. Representamos estos datos para explicar su uso, sin introducir mantenimiento de tarifas, reposición o facturación fiscal en el módulo.
 
@@ -65,74 +65,74 @@ Proponemos tipos lógicos sin fijar longitudes ni escalas que el establecimiento
 \bottomrule\endfoot
 EN-01 & id\_\allowbreak{}categoria & \texttt{INTEGER} & PK & \textbf{D.} Identificador de la categoría del catálogo. \emph{(RF-02)} \\
 EN-01 & nombre & \texttt{TEXT} & --- & Nombre de la sección o categoría. \emph{(RF-02)} \\
-EN-02 & codigo & \texttt{TEXT} & PK & Código único del artículo. Conserva ceros iniciales. \emph{(RF-01, RF-18)} \\
+EN-02 & codigo & \texttt{TEXT} & PK & Código único del artículo. Conserva ceros iniciales. \emph{(RF-01, RF-10)} \\
 EN-02 & nombre & \texttt{TEXT} & --- & Denominación técnica usada en CU-01. \emph{(RF-01, RF-03)} \\
 EN-02 & id\_\allowbreak{}categoria & \texttt{INTEGER} & FK EN-01 & \textbf{D.} Categoría que rige el filtro y la comparación técnica. \emph{(RF-02, RF-08)} \\
 EN-02 & marca ? & \texttt{TEXT} & --- & Dato de la ficha según CU-01, paso 3. \emph{(RF-01)} \\
 EN-02 & percha ? & \texttt{TEXT} & --- & Ubicación de catálogo según CU-01, paso 3. \emph{(RF-01)} \\
-EN-02 & modelo ? & \texttt{TEXT} & --- & Sin dato se muestra «No registrado». \emph{(RF-06)} \\
-EN-02 & potencia\_\allowbreak{}hp ? & \texttt{NUMERIC} & --- & Potencia de catálogo en HP cuando se conozca. \emph{(RF-06, RF-08)} \\
-EN-02 & largo ? & \texttt{NUMERIC} & --- & \textbf{D.} Componente de dimensión cuando conste. \emph{(RF-06)} \\
-EN-02 & ancho ? & \texttt{NUMERIC} & --- & \textbf{D.} Componente de dimensión cuando conste. \emph{(RF-06)} \\
-EN-02 & alto ? & \texttt{NUMERIC} & --- & \textbf{D.} Componente de dimensión cuando conste. \emph{(RF-06)} \\
-EN-02 & unidad\_\allowbreak{}dimension ? & \texttt{TEXT} & --- & \textbf{D.} Unidad compartida por las dimensiones informadas. \emph{(RF-06)} \\
-EN-02 & especificacion ? & \texttt{TEXT} & --- & Descripción técnica de la ficha, sin listas codificadas. \emph{(RF-06, RF-08)} \\
-EN-02 & unidad\_\allowbreak{}despacho & \texttt{TEXT} & --- & Unidad con la que se expresa el saldo. \emph{(RF-07, RF-18)} \\
-EN-02 & existencia & \texttt{NUMERIC} & --- & Saldo vigente consultado en CU-07. Cero identifica un agotado. \emph{(RF-07, RF-08, RF-10)} \\
+EN-02 & modelo ? & \texttt{TEXT} & --- & Sin dato se muestra «No registrado». \emph{(RF-07)} \\
+EN-02 & potencia\_\allowbreak{}hp ? & \texttt{NUMERIC} & --- & Potencia de catálogo en HP cuando se conozca. \emph{(RF-07, RF-08)} \\
+EN-02 & largo ? & \texttt{NUMERIC} & --- & \textbf{D.} Componente de dimensión cuando conste. \emph{(RF-07)} \\
+EN-02 & ancho ? & \texttt{NUMERIC} & --- & \textbf{D.} Componente de dimensión cuando conste. \emph{(RF-07)} \\
+EN-02 & alto ? & \texttt{NUMERIC} & --- & \textbf{D.} Componente de dimensión cuando conste. \emph{(RF-07)} \\
+EN-02 & unidad\_\allowbreak{}dimension ? & \texttt{TEXT} & --- & \textbf{D.} Unidad compartida por las dimensiones informadas. \emph{(RF-07)} \\
+EN-02 & especificacion ? & \texttt{TEXT} & --- & Descripción técnica de la ficha, sin listas codificadas. \emph{(RF-07, RF-08)} \\
+EN-02 & unidad\_\allowbreak{}despacho & \texttt{TEXT} & --- & Unidad con la que se expresa el saldo. \emph{(RF-09, RF-10)} \\
+EN-02 & existencia & \texttt{NUMERIC} & --- & Saldo vigente consultado en CU-07. Cero identifica un agotado. \emph{(RF-05, RF-08, RF-09)} \\
 EN-03 & id\_\allowbreak{}termino & \texttt{INTEGER} & PK & \textbf{D.} Clave interna independiente de la ortografía. \emph{(RF-03)} \\
 EN-03 & expresion & \texttt{TEXT} & --- & \textbf{D.} Única por coincidencia exacta en el catálogo. \emph{(RF-03)} \\
 EN-04 & codigo & \texttt{TEXT} & PK\newline FK EN-02 & Artículo que admite el término. \emph{(RF-01, RF-03)} \\
 EN-04 & id\_\allowbreak{}termino & \texttt{INTEGER} & PK\newline FK EN-03 & \textbf{D.} Expresión asociada. El par no se repite. \emph{(RF-03)} \\
-EN-05 & cod\_\allowbreak{}principal & \texttt{TEXT} & PK\newline FK EN-02 & \textbf{D.} Artículo principal. La dirección de la relación importa. \emph{(RF-12)} \\
-EN-05 & cod\_\allowbreak{}complemento & \texttt{TEXT} & PK\newline FK EN-02 & \textbf{D.} Producto ofrecido como complemento. Distinto del principal. \emph{(RF-12, RF-13)} \\
-EN-06 & id\_\allowbreak{}consulta & \texttt{BIGINT} & PK & \textbf{D.} Distingue atenciones aunque se repita el producto. \emph{(RF-03, RF-05, RF-08)} \\
+EN-05 & cod\_\allowbreak{}principal & \texttt{TEXT} & PK\newline FK EN-02 & \textbf{D.} Artículo principal. La dirección de la relación importa. \emph{(RF-06)} \\
+EN-05 & cod\_\allowbreak{}complemento & \texttt{TEXT} & PK\newline FK EN-02 & \textbf{D.} Producto ofrecido como complemento. Distinto del principal. \emph{(RF-06, restricción RU-22)} \\
+EN-06 & id\_\allowbreak{}consulta & \texttt{BIGINT} & PK & \textbf{D.} Distingue atenciones aunque se repita el producto. \emph{(RF-03, RF-04, RF-08)} \\
 EN-06 & id\_\allowbreak{}termino ? & \texttt{INTEGER} & FK EN-03 & \textbf{D.} Solo si interviene un término registrado. \emph{(RF-03)} \\
 EN-06 & uso\_\allowbreak{}previsto ? & \texttt{TEXT} & --- & Se exige ante ambigüedad antes de presentar opciones. \emph{(RF-03)} \\
 EN-06 & ubicacion\_\allowbreak{}equipo ? & \texttt{TEXT} & --- & Se exige junto con el uso ante ambigüedad. \emph{(RF-03)} \\
-EN-06 & codigo ? & \texttt{TEXT} & FK EN-02 & \textbf{D.} Artículo original. Puede faltar al iniciar la búsqueda. \emph{(RF-01, RF-08, RF-09)} \\
-EN-06 & no\_\allowbreak{}sustituir ? & \texttt{BOOLEAN} & --- & \textbf{D.} Decisión de no sustituir según CU-03, paso 7. Nulo si aún no se decide. \emph{(RF-08, RF-09)} \\
-EN-07 & id\_\allowbreak{}consulta & \texttt{BIGINT} & PK\newline FK EN-06 & \textbf{D.} Una ficha por consulta de bomba. \emph{(RF-04, RF-05)} \\
-EN-07 & fuente\_\allowbreak{}succion ? & \texttt{TEXT} & --- & Fuente indicada durante la asesoría. \emph{(RF-04, RF-05)} \\
-EN-07 & altura ? & \texttt{NUMERIC} & --- & Valor ingresado, sin fijar una unidad no acordada. \emph{(RF-04, RF-05)} \\
-EN-07 & distribucion ? & \texttt{TEXT} & --- & Descripción de la distribución solicitada. \emph{(RF-04, RF-05)} \\
-EN-07 & consumo ? & \texttt{NUMERIC} & --- & Valor comunicado en la consulta. \emph{(RF-04, RF-05)} \\
-EN-07 & volumen\_\allowbreak{}agua ? & \texttt{NUMERIC} & --- & Volumen de agua ingresado. \emph{(RF-04, RF-05)} \\
-EN-07 & potencia\_\allowbreak{}hp ? & \texttt{NUMERIC} & --- & Potencia requerida en HP, distinta de la ficha técnica. \emph{(RF-04, RF-05)} \\
-EN-08 & id\_\allowbreak{}confirmacion & \texttt{BIGINT} & PK & \textbf{D.} Identifica cada evaluación. \emph{(RF-09)} \\
-EN-08 & id\_\allowbreak{}consulta & \texttt{BIGINT} & FK EN-06 & \textbf{D.} Consulta con artículo original identificado. \emph{(RF-09)} \\
-EN-08 & fecha\_\allowbreak{}hora & \texttt{TIMESTAMP} & --- & \textbf{D.} Ordena las evaluaciones de la consulta. \emph{(RF-09)} \\
-EN-08 & factible & \texttt{BOOLEAN} & --- & Resultado explícito. La ausencia de confirmación no autoriza sugerencias. \emph{(RF-09)} \\
-EN-09 & id\_\allowbreak{}pedido & \texttt{BIGINT} & PK & \textbf{D.} Identifica la solicitud de CU-03. \emph{(RF-10, RF-11)} \\
-EN-09 & codigo & \texttt{TEXT} & FK EN-02 & Artículo exacto con existencia cero al solicitarlo. \emph{(RF-10)} \\
-EN-09 & cantidad & \texttt{NUMERIC} & --- & Mayor que cero según CA-03.10. \emph{(RF-10)} \\
-EN-09 & plazo\_\allowbreak{}horas & \texttt{NUMERIC} & --- & Estimación entre 24 y 48 horas, inclusive. \emph{(RF-10)} \\
-EN-09 & importe\_\allowbreak{}base ? & \texttt{NUMERIC} & --- & \textbf{D.} Obligatorio si se registra anticipo. Base por validar. \emph{(RF-11)} \\
-EN-09 & anticipo ? & \texttt{NUMERIC} & --- & Nulo si no se solicita. Si existe, equivale al 50 \,\% del importe base. \emph{(RF-11)} \\
-EN-10 & id\_\allowbreak{}categoria\_\allowbreak{}cliente & \texttt{INTEGER} & PK & \textbf{D.} Clave de la categoría comercial. \emph{(RF-14)} \\
-EN-10 & nombre & \texttt{TEXT} & --- & Único entre cliente final, integrador y cliente especial. \emph{(RF-14)} \\
-EN-11 & codigo & \texttt{TEXT} & PK\newline FK EN-02 & Artículo cotizado en CU-10. \emph{(RF-14, RF-15)} \\
-EN-11 & id\_\allowbreak{}categoria\_\allowbreak{}cliente & \texttt{INTEGER} & PK\newline FK EN-10 & \textbf{D.} Categoría aplicada al precio vigente. \emph{(RF-14, RF-15)} \\
-EN-11 & precio\_\allowbreak{}vigente & \texttt{NUMERIC} & --- & Precio sugerido de la fuente contable. Sin tarifa se impide el cierre. \emph{(RF-14, RF-15)} \\
-EN-12 & id\_\allowbreak{}documento & \texttt{BIGINT} & PK & \textbf{D.} Identificador único. Se conserva en cada reintento de CU-04. \emph{(RF-16, RF-17, RF-18)} \\
-EN-12 & tipo & \texttt{TEXT} & --- & Venta o proforma. Solo una venta puede generar salida. \emph{(RF-16, RF-17)} \\
-EN-12 & fecha\_\allowbreak{}hora & \texttt{TIMESTAMP} & --- & \textbf{D.} Momento de registro del documento. \emph{(RF-16, RF-17, RF-19)} \\
-EN-12 & id\_\allowbreak{}categoria\_\allowbreak{}cliente ? & \texttt{INTEGER} & FK EN-10 & \textbf{D.} Obligatoria al fijar importes. Puede faltar al abrir. \emph{(RF-14, RF-15)} \\
-EN-12 & ref\_\allowbreak{}cliente ? & \texttt{TEXT} & --- & \textbf{D.} Referencia opaca externa, exigida al confirmar la venta. \emph{(RF-16)} \\
-EN-12 & estado & \texttt{TEXT} & --- & \textbf{D.} Distingue el avance de la operación, incluida la espera de respuesta contable. \emph{(RF-16, RF-17, RF-18, RF-19)} \\
-EN-13 & id\_\allowbreak{}documento & \texttt{BIGINT} & PK\newline FK EN-12 & \textbf{D.} Cabecera propietaria de la línea. \emph{(RF-16, RF-17, RF-18)} \\
-EN-13 & numero\_\allowbreak{}linea & \texttt{INTEGER} & PK & \textbf{D.} Ordinal positivo único dentro del documento. \emph{(RF-16, RF-17)} \\
-EN-13 & codigo & \texttt{TEXT} & FK EN-02 & Artículo incluido. La sugerencia requiere aceptación antes de incorporarse. \emph{(RF-13, RF-16, RF-17, RF-18)} \\
-EN-13 & cantidad & \texttt{NUMERIC} & --- & \textbf{D.} Positiva. En venta se contrasta con la disponibilidad al confirmar. \emph{(RF-16, RF-17, RF-18)} \\
-EN-13 & unidad\_\allowbreak{}aplicada & \texttt{TEXT} & --- & \textbf{D.} Unidad de despacho de la línea al registrar la operación. \emph{(RF-07, RF-18)} \\
-EN-13 & precio\_\allowbreak{}aplicado ? & \texttt{NUMERIC} & --- & Valor unitario obtenido en CU-10. Obligatorio en el documento emitido. \emph{(RF-14, RF-15, RF-17)} \\
-EN-14 & id\_\allowbreak{}documento & \texttt{BIGINT} & PK\newline FK EN-12 & PK y FK compartida. Solo una salida por venta confirmada. \emph{(RF-18)} \\
-EN-14 & fecha\_\allowbreak{}hora & \texttt{TIMESTAMP} & --- & Momento del descuento, independiente de la hora de apertura. \emph{(RF-18)} \\
+EN-06 & codigo ? & \texttt{TEXT} & FK EN-02 & \textbf{D.} Artículo original. Puede faltar al iniciar la búsqueda. \emph{(RF-01, restricción RU-07, RF-08)} \\
+EN-06 & no\_\allowbreak{}sustituir ? & \texttt{BOOLEAN} & --- & \textbf{D.} Decisión de no sustituir según CU-03, paso 7. Nulo si aún no se decide. \emph{(restricción RU-07, RF-08)} \\
+EN-07 & id\_\allowbreak{}consulta & \texttt{BIGINT} & PK\newline FK EN-06 & \textbf{D.} Una ficha por consulta de bomba. \emph{(RF-04)} \\
+EN-07 & fuente\_\allowbreak{}succion ? & \texttt{TEXT} & --- & Fuente indicada durante la asesoría. \emph{(RF-04)} \\
+EN-07 & altura ? & \texttt{NUMERIC} & --- & Valor ingresado, sin fijar una unidad no acordada. \emph{(RF-04)} \\
+EN-07 & distribucion ? & \texttt{TEXT} & --- & Descripción de la distribución solicitada. \emph{(RF-04)} \\
+EN-07 & consumo ? & \texttt{NUMERIC} & --- & Valor comunicado en la consulta. \emph{(RF-04)} \\
+EN-07 & volumen\_\allowbreak{}agua ? & \texttt{NUMERIC} & --- & Volumen de agua ingresado. \emph{(RF-04)} \\
+EN-07 & potencia\_\allowbreak{}hp ? & \texttt{NUMERIC} & --- & Potencia requerida en HP, distinta de la ficha técnica. \emph{(RF-04)} \\
+EN-08 & id\_\allowbreak{}confirmacion & \texttt{BIGINT} & PK & \textbf{D.} Identifica cada evaluación. \emph{(restricción RU-07)} \\
+EN-08 & id\_\allowbreak{}consulta & \texttt{BIGINT} & FK EN-06 & \textbf{D.} Consulta con artículo original identificado. \emph{(restricción RU-07)} \\
+EN-08 & fecha\_\allowbreak{}hora & \texttt{TIMESTAMP} & --- & \textbf{D.} Ordena las evaluaciones de la consulta. \emph{(restricción RU-07)} \\
+EN-08 & factible & \texttt{BOOLEAN} & --- & Resultado explícito. La ausencia de confirmación no autoriza sugerencias. \emph{(restricción RU-07)} \\
+EN-09 & id\_\allowbreak{}pedido & \texttt{BIGINT} & PK & \textbf{D.} Identifica la solicitud de CU-03. \emph{(RF-05)} \\
+EN-09 & codigo & \texttt{TEXT} & FK EN-02 & Artículo exacto con existencia cero al solicitarlo. \emph{(RF-05)} \\
+EN-09 & cantidad & \texttt{NUMERIC} & --- & Mayor que cero según CA-03.10. \emph{(RF-05)} \\
+EN-09 & plazo\_\allowbreak{}horas & \texttt{NUMERIC} & --- & Estimación entre 24 y 48 horas, inclusive. \emph{(RF-05)} \\
+EN-09 & importe\_\allowbreak{}base ? & \texttt{NUMERIC} & --- & \textbf{D.} Obligatorio si se registra anticipo. Corresponde al importe base del pedido. \emph{(RF-05)} \\
+EN-09 & anticipo ? & \texttt{NUMERIC} & --- & Nulo si no se solicita. Si existe, equivale al 50 \,\% del importe base. \emph{(RF-05)} \\
+EN-10 & id\_\allowbreak{}categoria\_\allowbreak{}cliente & \texttt{INTEGER} & PK & \textbf{D.} Clave de la categoría comercial. \emph{(restricción RU-17)} \\
+EN-10 & nombre & \texttt{TEXT} & --- & Único entre cliente final, integrador y cliente especial. \emph{(restricción RU-17)} \\
+EN-11 & codigo & \texttt{TEXT} & PK\newline FK EN-02 & Artículo cotizado en CU-10. \emph{(restricción RU-17)} \\
+EN-11 & id\_\allowbreak{}categoria\_\allowbreak{}cliente & \texttt{INTEGER} & PK\newline FK EN-10 & \textbf{D.} Categoría aplicada al precio vigente. \emph{(restricción RU-17)} \\
+EN-11 & precio\_\allowbreak{}vigente & \texttt{NUMERIC} & --- & Precio sugerido de la fuente contable. Sin tarifa se impide el cierre. \emph{(restricción RU-17)} \\
+EN-12 & id\_\allowbreak{}documento & \texttt{BIGINT} & PK & \textbf{D.} Identificador único. Se conserva en cada reintento de CU-04. \emph{(RF-10, RF-11)} \\
+EN-12 & tipo & \texttt{TEXT} & --- & Venta o proforma. Solo una venta puede generar salida. \emph{(RF-11)} \\
+EN-12 & fecha\_\allowbreak{}hora & \texttt{TIMESTAMP} & --- & \textbf{D.} Momento de registro del documento. \emph{(restricción RU-11, RF-11)} \\
+EN-12 & id\_\allowbreak{}categoria\_\allowbreak{}cliente ? & \texttt{INTEGER} & FK EN-10 & \textbf{D.} Obligatoria al fijar importes. Puede faltar al abrir. \emph{(restricción RU-17)} \\
+EN-12 & ref\_\allowbreak{}cliente ? & \texttt{TEXT} & --- & \textbf{D.} Referencia opaca externa, exigida al confirmar la venta. \emph{(RF-11)} \\
+EN-12 & estado & \texttt{TEXT} & --- & \textbf{D.} Distingue el avance de la operación, incluida la espera de respuesta contable. \emph{(restricción RU-11, RF-10, RF-11)} \\
+EN-13 & id\_\allowbreak{}documento & \texttt{BIGINT} & PK\newline FK EN-12 & \textbf{D.} Cabecera propietaria de la línea. \emph{(RF-10, RF-11)} \\
+EN-13 & numero\_\allowbreak{}linea & \texttt{INTEGER} & PK & \textbf{D.} Ordinal positivo único dentro del documento. \emph{(RF-11)} \\
+EN-13 & codigo & \texttt{TEXT} & FK EN-02 & Artículo incluido. La sugerencia requiere aceptación antes de incorporarse. \emph{(RF-10, restricción RU-22, RF-11)} \\
+EN-13 & cantidad & \texttt{NUMERIC} & --- & \textbf{D.} Positiva. En venta se contrasta con la disponibilidad al confirmar. \emph{(RF-10, RF-11)} \\
+EN-13 & unidad\_\allowbreak{}aplicada & \texttt{TEXT} & --- & \textbf{D.} Unidad de despacho de la línea al registrar la operación. \emph{(RF-09, RF-10)} \\
+EN-13 & precio\_\allowbreak{}aplicado ? & \texttt{NUMERIC} & --- & Valor unitario obtenido en CU-10. Obligatorio en el documento emitido. \emph{(restricción RU-17, RF-11)} \\
+EN-14 & id\_\allowbreak{}documento & \texttt{BIGINT} & PK\newline FK EN-12 & PK y FK compartida. Solo una salida por venta confirmada. \emph{(RF-10)} \\
+EN-14 & fecha\_\allowbreak{}hora & \texttt{TIMESTAMP} & --- & Momento del descuento, independiente de la hora de apertura. \emph{(RF-10)} \\
 \end{longtable}
 \endgroup
 
-\textbf{Reglas durante la atención.} En una consulta por código podemos prescindir del término coloquial. Si el término tiene varias coincidencias en EN-04, el uso y la ubicación se vuelven necesarios antes de presentar opciones. En EN-07 admitimos valores parciales mientras se ingresan los seis parámetros. La unidad de potencia es HP. Las unidades de altura, consumo y volumen deben acordarse antes de comparar mediciones.
+\textbf{Reglas durante la atención.} En una consulta por código podemos prescindir del término coloquial. Si el término tiene varias coincidencias en EN-04, el uso y la ubicación se vuelven necesarios antes de presentar opciones. En EN-07 admitimos valores parciales mientras se ingresan los seis parámetros. La unidad de potencia es HP. La ERS no fija las unidades de altura, consumo y volumen. Por ello, evitamos comparar valores cuya unidad desconocemos.
 
-\textbf{Pedidos y anticipos.} El pedido refiere el artículo exacto, no una sugerencia. Interpretamos el plazo como una estimación en horas dentro del intervalo de RF-10. Si se solicita el anticipo, exigimos una base y verificamos que el importe registrado sea la mitad de ella. Registramos la opción mediante la presencia del valor. La base comercial y el criterio de redondeo aún requieren validación. El modelo no ejecuta cobros.
+\textbf{Pedidos y anticipos.} En EN-09 registramos el artículo original agotado y el plazo estimado de 24 a 48 horas (RF-05). Si el cliente solicita un anticipo, exigimos el importe base del pedido y comprobamos que el valor registrado sea la mitad. Si no lo solicita, dejamos nulo el anticipo. El módulo registra la opción sin ejecutar el cobro.
 
 \subsection{Relaciones, cardinalidades y participación}
 \label{subsec:er-relaciones}
@@ -159,7 +159,7 @@ R-05 & EN-02\newline 1..1 & es complemento & EN-05\newline 0..N & 1:N\newline MN
 R-06 & EN-03\newline 0..1 & motiva búsqueda & EN-06\newline 0..N & 1:N & La búsqueda por código prescinde del término. Cada consulta utiliza a lo sumo un término de entrada. \\
 R-07 & EN-02\newline 0..1 & es objeto de & EN-06\newline 0..N & 1:N & Al inicio puede faltar el producto. La búsqueda identifica a lo sumo un original. \\
 R-08 & EN-06\newline 1..1 & detalla bomba & EN-07\newline 0..1 & 1:1 & Solo las asesorías de bombas usan esta extensión. Su clave compartida impide duplicarla. \\
-R-09 & EN-06\newline 1..1 & recibe evaluación & EN-08\newline 0..N & 1:N & Se admiten revisiones sucesivas. La regla de vigencia requiere acuerdo del equipo. \\
+R-09 & EN-06\newline 1..1 & recibe evaluación & EN-08\newline 0..N & 1:N & Cada consulta admite varias evaluaciones. Cada resultado se asocia a la consulta y a la fecha y hora de la evaluación. \\
 R-10 & EN-02\newline 1..1 & se solicita en & EN-09\newline 0..N & 1:N & Cada pedido de CU-03 corresponde a un artículo exacto, que puede solicitarse varias veces. \\
 R-11 & EN-02\newline 1..1 & tiene tarifa & EN-11\newline 0..N & 1:N\newline MN-03 & Puede faltar una tarifa vigente. Cada precio corresponde a un solo artículo. \\
 R-12 & EN-10\newline 1..1 & determina tarifa & EN-11\newline 0..N & 1:N\newline MN-03 & Una categoría se aplica a varios productos. No exigimos cobertura total de la fuente externa. \\
@@ -212,15 +212,15 @@ EN-14 & id\_\allowbreak{}documento $\rightarrow$ fecha\_\allowbreak{}hora de sal
 \end{longtable}
 \endgroup
 
-\textbf{Primera forma normal.} En EN-02 tratamos la especificación como una descripción individual. No codificamos listas de propiedades dentro del texto para calcular equivalencias. Los términos, complementos y líneas tienen filas propias. Si una categoría exige nuevas propiedades comparables, sus atributos y dominios deberán validarse con el personal antes de incorporarlos.
+\textbf{Primera forma normal.} En EN-02 tratamos la especificación como una descripción individual. No codificamos listas de propiedades dentro del texto para calcular equivalencias. Los términos, complementos y líneas tienen filas propias. En EN-02 separamos el modelo, la potencia y las dimensiones para consultar cada dato de la ficha por separado.
 
 \textbf{Segunda forma normal.} Las claves simples no tienen componentes que puedan determinar por separado un atributo no primo. EN-04 y EN-05 contienen solo las dos claves que forman cada vínculo. En EN-11 el código sin categoría no determina el precio y la categoría por sí sola tampoco identifica el producto. En EN-13, el número de línea puede repetirse entre documentos y la cabecera admite varios artículos.
 
-\textbf{Tercera forma normal.} Los nombres de las categorías se consultan en EN-01 y EN-10. La expresión local se obtiene de EN-03. En EN-12 modelamos la categoría comercial aplicada a la operación, sin suponer que la referencia de cliente determine una categoría invariable. En EN-13 la unidad y el precio corresponden al instante de la operación. Si el equipo establece que la unidad nunca cambia para un código, la dependencia adicional obligaría a obtenerla de EN-02 y a retirar la unidad repetida de EN-13. Con las dependencias declaradas, no identificamos una dependencia transitiva de atributos no primos.
+\textbf{Tercera forma normal.} Los nombres de las categorías se consultan en EN-01 y EN-10. La expresión local se obtiene de EN-03. En EN-12 modelamos la categoría comercial aplicada a la operación, sin suponer que la referencia de cliente determine una categoría invariable. En EN-13 conservamos la unidad y el precio aplicados a cada línea en el momento de la operación. Un cambio posterior del catálogo conserva intacto el detalle histórico. Con las dependencias declaradas, no identificamos una dependencia transitiva de atributos no primos.
 
 \subsection{Valores calculados e integridad de la operación}
 \label{subsec:er-integridad}
-Para cada línea $i$ calculamos $s_i=q_i p_i$, donde $q_i$ es la cantidad y $p_i$ el precio unitario aplicado. El total de las líneas es $\sum_i s_i$. No almacenamos subtotales ni totales redundantes. El importe base de un pedido no se deduce del precio vigente de una venta. Dos pedidos con la misma base pueden diferir en la solicitud de anticipo. Cuando se registra el anticipo, verificamos la proporción de RF-11 sin guardar un segundo indicador de selección.
+Para cada línea $i$ calculamos $s_i=q_i p_i$, donde $q_i$ es la cantidad y $p_i$ el precio unitario aplicado. El total de las líneas es $\sum_i s_i$. No almacenamos subtotales ni totales redundantes. El importe base de un pedido no se deduce del precio vigente de una venta. Dos pedidos con la misma base pueden diferir en la solicitud de anticipo. Cuando se registra el anticipo, verificamos la proporción de RF-05 sin guardar un segundo indicador de selección.
 
 En CU-04, el registro local y la respuesta del sistema contable son eventos diferentes. Al confirmar localmente verificamos el saldo, fijamos el detalle y vinculamos la salida mediante la PK compartida de EN-14. La fecha y la hora proceden de EN-14. El código, la cantidad y la unidad se recuperan de EN-13 mediante el identificador de venta. Para evitar un doble descuento proponemos guardar la salida y aplicar sus líneas en una operación indivisible. La clave única impide duplicar la cabecera, pero por sí sola no impide repetir una actualización del saldo.
 
@@ -228,41 +228,39 @@ Si la respuesta contable se demora, conservamos la identidad de la venta pendien
 
 \subsection{Correspondencia con los requisitos seleccionados}
 \label{subsec:er-trazabilidad}
-La tabla~\ref{tab:er-traza} relaciona los RF de esta ERS con los datos que permiten observar su cumplimiento. Los códigos RF corresponden al capítulo funcional de MRS. En los casos en que un comportamiento no exige persistencia, indicamos el dato que se protege o consulta.
+En la tabla~\ref{tab:er-traza} agrupamos las referencias por origen. Cuando varias acciones proceden de un mismo RU, conservamos el identificador que figura en \texttt{requisitos\_ers.csv}. Usamos el rótulo común «restricción RU-nn» para las referencias sin RF. RU-07 y RU-11 son restricciones de operación. RU-17 y RU-22 conservan su clasificación de reglas de dominio.
 
 \begingroup
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.12}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.099\linewidth}>{\raggedright\arraybackslash}p{0.095\linewidth}>{\raggedright\arraybackslash}p{0.238\linewidth}>{\raggedright\arraybackslash}p{0.514\linewidth}@{}}
-\caption{Trazabilidad de los requisitos funcionales con el modelo ER}\label{tab:er-traza}\\
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.152\linewidth}>{\raggedright\arraybackslash}p{0.095\linewidth}>{\raggedright\arraybackslash}p{0.238\linewidth}>{\raggedright\arraybackslash}p{0.458\linewidth}@{}}
+\caption{Correspondencia de los RF, restricciones y reglas con el ER}\label{tab:er-traza}\\
 \toprule \textbf{ERS} & \textbf{Origen} & \textbf{Entidades} & \textbf{Uso de los datos} \\\midrule
 \endfirsthead
 \toprule \textbf{ERS} & \textbf{Origen} & \textbf{Entidades} & \textbf{Uso de los datos} \\\midrule
 \endhead
 \bottomrule\endfoot
-RF-01 & RU-01 & EN-02 & CU-01. Buscar el artículo por su código. \\
-RF-02 & RU-02 & EN-01, EN-02 & CU-01. Filtrar los productos por categoría. \\
-RF-03 & RU-04 & EN-02, EN-03, EN-04, EN-06 & CU-01. Desambiguar el término por uso y ubicación. \\
-RF-04 & RU-05 & EN-06, EN-07 & CU-01. Solicitar los parámetros técnicos de la bomba. \\
-RF-05 & RU-05 & EN-06, EN-07 & CU-01. Recuperar lo ingresado en esa asesoría. \\
-RF-06 & RU-13 & EN-02 & CU-01. Mostrar la ficha y distinguir los datos ausentes. \\
-RF-07 & RU-15 & EN-02 & CU-01 y CU-07. Presentar saldo y unidad de despacho. \\
-RF-08 & RU-14 & EN-01, EN-02, EN-06 & CU-03. Comparar candidatos del catálogo ante un agotado. \\
-RF-09 & RU-07 & EN-06, EN-08 & CU-03. Restringir sugerencias automáticas sin confirmación. \\
-RF-10 & RU-08 & EN-02, EN-09 & CU-03. Registrar el artículo agotado y el plazo estimado. \\
-RF-11 & RU-08 & EN-09 & CU-03. Verificar el anticipo cuando se elige la opción. \\
-RF-12 & RU-09 & EN-02, EN-05 & CU-02. Consultar vínculos del artículo principal. \\
-RF-13 & RU-22 & EN-05, EN-13 & CU-02 y CU-04. Una sugerencia ignorada deja intactas las líneas. \\
-RF-14 & RU-17 & EN-10, EN-11, EN-12, EN-13 & CU-10. Aplicar la tarifa de la categoría comercial. \\
-RF-15 & RU-17 & EN-11, EN-13 & CU-10. Conservar el valor obtenido sin editarlo. \\
-RF-16 & RU-25 & EN-12, EN-13 & CU-04. Asociar la referencia del cliente y los artículos. \\
-RF-17 & RU-25 & EN-12, EN-13, EN-14 & CU-05. Emitir la oferta sin generar una salida. \\
-RF-18 & RU-16 & EN-02, EN-12, EN-13, EN-14 & CU-04. Registrar un descuento por venta, con todas sus líneas. \\
-RF-19 & RU-11 & EN-12, EN-13 & CU-04 y CU-05. Imprimir a partir del documento y sus líneas. \\
+RF-01 & RU-01 & EN-02 & CU-01. Localizar el código exacto. \\
+RF-02 & RU-02 & EN-01, EN-02 & CU-01. Filtrar por sección o categoría. \\
+RF-03 & RU-04 & EN-02, EN-03, EN-04, EN-06 & CU-01. Pedir uso y ubicación ante un término ambiguo. \\
+RF-04 & RU-05 & EN-06, EN-07 & CU-01. Conservar y recuperar los seis parámetros de la bomba. \\
+RF-05 & RU-08 & EN-02, EN-09 & CU-03. Registrar el artículo agotado, el plazo y el anticipo opcional. \\
+RF-06 & RU-09 & EN-02, EN-05 & CU-02. Identificar complementos registrados para el artículo principal. \\
+RF-07 & RU-13 & EN-02 & CU-01. Presentar la ficha técnica del producto. \\
+RF-08 & RU-14 & EN-01, EN-02, EN-06 & CU-03. Comparar candidatos con el artículo agotado. \\
+RF-09 & RU-15 & EN-02, EN-13 & CU-01 y CU-04. Consultar el saldo y conservar la unidad de despacho aplicada. \\
+RF-10 & RU-16 & EN-02, EN-12, EN-13, EN-14 & CU-04. Asociar una única salida a la venta y sus líneas. \\
+RF-11 & RU-25 & EN-12, EN-13 & CU-04 y CU-05. Registrar una venta o una proforma. La proforma conserva el saldo. \\
+restricción RU-07 & RU-07 & EN-06, EN-08 & CU-03. Ocultar sustitutos automáticos sin confirmación favorable. \\
+restricción RU-11 & RU-11 & EN-12, EN-13 & CU-04 y CU-05. Imprimir el documento a partir de sus líneas. \\
+restricción RU-17 & RU-17 & EN-10, EN-11, EN-12, EN-13 & CU-10. Aplicar sin cambios la tarifa de la categoría comercial. \\
+restricción RU-22 & RU-22 & EN-05, EN-06, EN-13 & CU-02 y CU-03. Conservar la decisión humana y excluir de la venta toda sugerencia no aceptada. \\
 \end{longtable}
 \endgroup
 
-Los cinco RU de calidad completan la selección. RU-03 y RU-12 condicionan la comprensión de la ficha y el uso del teclado. RU-10 afecta el tiempo de consulta por código. RU-23 restringe el acceso por rol y RU-26 limita los datos que se envían al servicio de IA. Estas condiciones no requieren guardar pulsaciones, tiempos individuales, perfiles de clientes ni conversaciones en el modelo de mostrador. La autorización se considera una condición de acceso externa al registro de la operación.
+Los cinco RU de calidad completan la selección. RNF-01 (RU-03) y RNF-03 (RU-12) condicionan la comprensión de la ficha y el uso del teclado. RNF-02 (RU-10) afecta el tiempo de consulta por código. RNF-04 (RU-23) restringe el acceso por rol y RNF-05 (RU-26) limita los datos que se envían al servicio de IA. Estas condiciones no requieren guardar pulsaciones, tiempos individuales, perfiles de clientes ni conversaciones en el modelo de mostrador. La autorización se considera una condición de acceso externa al registro de la operación.
 
-\textbf{Alcance de la validación.} En RF-08, la consulta solicitada por el vendedor se distingue de la sugerencia automática de RF-09. No inferimos compatibilidad a partir del nombre. Quedan por acordar los atributos de comparación por categoría, la persona facultada para confirmar la instalación y la vigencia de esa decisión. Tampoco damos por definida la interfaz con el sistema contable. Estas cuestiones afectan a la aplicación de las reglas, aunque las claves permitan representar los hechos del módulo.
+\textbf{Alcance de la comparación técnica.} En RF-08 permitimos consultar alternativas a petición del vendedor. El nombre del producto por sí solo no demuestra compatibilidad. EN-08 conserva el resultado de cada evaluación en el contexto de su consulta. Si no consta una confirmación favorable, aplicamos la restricción RU-07 y ocultamos las sugerencias automáticas de sustitución. La ERS no establece una vigencia temporal para esa confirmación ni un criterio de equivalencia por categoría.
+
+\IfFileExists{secciones/07b_diagrama_clases.tex}{\input{secciones/07b_diagrama_clases}}{}

@@ -1,1 +1,68 @@
 \section{Coherencia y trazabilidad}
+\label{sec:coherencia}
+\subsection{Correspondencia entre requisitos, datos y procesos}
+\label{subsec:coherencia-ers}
+Para cada RU seleccionado seguimos su origen hasta la ERS, las entidades de la sección~\ref{sec:modelo-datos} y los procesos de la sección~\ref{sec:modelo-funcional}. La tabla~\ref{tab:coherencia-pvia} reúne once RF, cinco RNF y cuatro referencias que conservan su código RU. En los RNF identificamos las operaciones y los datos que intervienen en la prueba. Los tiempos, las pulsaciones y las credenciales quedan fuera de las entidades del módulo.
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.155\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.468\linewidth}@{}}
+\caption{Correspondencia de los veinte orígenes seleccionados}\label{tab:coherencia-pvia}\\
+\toprule \textbf{Requisito} & \textbf{Entidad ER} & \textbf{Proceso DFD} & \textbf{Observación} \\\midrule
+\endfirsthead
+\toprule \textbf{Requisito} & \textbf{Entidad ER} & \textbf{Proceso DFD} & \textbf{Observación} \\\midrule
+\endhead
+\bottomrule\endfoot
+RF-01 & EN-02 & P1 & Comparamos el código tecleado con la clave de producto. Un código exacto conserva sus ceros iniciales. \\
+RF-02 & EN-01, EN-02 & P1 & La categoría seleccionada limita los artículos que devolvemos en E02. \\
+\addlinespace[2pt]
+RF-03 & EN-02, EN-03, EN-04, EN-06 & P1 & Contamos los artículos por término. Si hay varios, pedimos uso y ubicación antes de mostrar opciones. \\
+RF-04 & EN-06, EN-07 & P1 & Asociamos a la consulta los seis valores de la bomba. Contrastamos I02 con I03 para recuperarlos sin cambios. \\
+\addlinespace[2pt]
+RF-05 & EN-02, EN-09 & P3 & I07 identifica el original agotado. Registramos el plazo de 24 a 48 horas y, si se solicita, un anticipo del 50 \,\% del importe base de EN-09. \\
+RF-06 & EN-02, EN-05 & P4 & P4 presenta los complementos registrados durante la venta. El vendedor activa la consulta a la IA por E07 y decide qué artículos incorpora por I12 (INC-03). \\
+\addlinespace[2pt]
+RF-07 & EN-02 & P1 & En E02 mostramos modelo, potencia en HP, dimensiones y especificaciones de la ficha disponible. \\
+RF-08 & EN-01, EN-02, EN-06 & P2 & Contrastamos las propuestas justificadas con las fichas. La ERS permite consultar alternativas, pero no fija criterios de equivalencia por categoría. \\
+\addlinespace[2pt]
+RF-09 & EN-02, EN-13 & P1, P5 & En P1 mostramos el saldo con su unidad de despacho. P5 conserva esa unidad en la línea como dato de apoyo. \\
+RF-10 & EN-02, EN-12, EN-13, EN-14 & P5, P6 & Vinculamos la salida a la venta y aplicamos las líneas una sola vez. Al reintentar, consultamos la salida existente. \\
+\addlinespace[2pt]
+RF-11 & EN-12, EN-13 & P5 & Registramos tipo, productos y cantidades. Una proforma guarda sus líneas sin generar salida. \\
+RNF-01 & EN-02, EN-12, EN-13 & P1, P5 & Tras una inducción de hasta 15 minutos, al menos el 80 \,\% de las tareas de búsqueda, ficha y venta se completa sin ayuda. Usamos las entidades como datos de prueba. \\
+\addlinespace[2pt]
+RNF-02 & EN-02 & P1 & Medimos la búsqueda por código en el catálogo acordado. Al menos 95 de 100 resultados deben aparecer en 2 segundos o menos. El tiempo se mide fuera del ER. \\
+RNF-03 & EN-02, EN-06, EN-12, EN-13 & P1, P2, P3, P4, P5 & Verificamos con teclado todos los pasos de consulta y venta que opera el vendedor, incluidas las opciones que elija. Las entidades identifican datos de prueba, no pulsaciones. \\
+\addlinespace[2pt]
+RNF-04 & EN-06, EN-09, EN-12, EN-13 & P1, P2, P3, P4, P5, P6 & Son ejemplos de datos protegidos. Exigimos sesión autenticada con rol de caja, facturación o ventas. El ER del módulo carece de una entidad de autenticación. \\
+RNF-05 & EN-02, EN-05, EN-12 & P2, P4 & En E11 y E13 excluimos nombre, identificación, contacto e historial de compras. La referencia de EN-12 tampoco se envía. Inspeccionamos las solicitudes. \\
+\addlinespace[2pt]
+restricción RU-07 & EN-06, EN-08 & P2 & Consultamos la factibilidad. Sin confirmación favorable ocultamos sustitutos automáticos y distinguimos la consulta informativa. \\
+restricción RU-11 & EN-12, EN-13 & P5 & E19 lleva el comprobante o la proforma a la impresora instalada. Reimprimir conserva el saldo. \\
+\addlinespace[2pt]
+restricción RU-17 & EN-10, EN-11, EN-12, EN-13 & P5 & Aplicamos sin cambios la tarifa de cliente final, integrador o cliente especial que se obtiene en CU-10. \\
+restricción RU-22 & EN-05, EN-06, EN-13 & P2, P4, P5 & Respetamos la decisión del vendedor. Descartar un equivalente o complemento deja intactas las líneas de venta. \\
+\end{longtable}
+\endgroup
+
+\subsection{Inconsistencias y resolución}
+\label{subsec:coherencia-inc}
+Resolvimos las dos primeras discrepancias mediante el RU de origen. En INC-03 distinguimos la presentación de complementos del catálogo, la solicitud de apoyo a la IA y la aceptación del vendedor. Cada acción tiene un efecto distinto sobre la venta.
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.094\linewidth}>{\raggedright\arraybackslash}p{0.267\linewidth}>{\raggedright\arraybackslash}p{0.266\linewidth}>{\raggedright\arraybackslash}p{0.313\linewidth}@{}}
+\caption{Inconsistencias observadas y tratamiento en los modelos}\label{tab:inc-pvia}\\
+\toprule \textbf{ID} & \textbf{Descripción} & \textbf{Elementos} & \textbf{Resolución} \\\midrule
+\endfirsthead
+\toprule \textbf{ID} & \textbf{Descripción} & \textbf{Elementos} & \textbf{Resolución} \\\midrule
+\endhead
+\bottomrule\endfoot
+INC-01 & El ER usaba 19 códigos funcionales provisionales. Coincidían por origen RF-01 a RF-04 y también RF-08 (RU-14). Los otros catorce diferían de la ERS. & datos/\allowbreak{}requisitos\_\allowbreak{}ers.csv, datos/\allowbreak{}entidades.csv, datos/\allowbreak{}relaciones.csv y secciones/\allowbreak{}07\_\allowbreak{}modelo\_\allowbreak{}datos.tex. & Cruzamos ru\_\allowbreak{}origen con origen\_\allowbreak{}ru. Agrupamos, por ejemplo, pedido y anticipo en RF-05 por RU-08. Corregimos el diccionario, los vínculos y la tabla del ER. \\
+INC-02 & El ER asignaba códigos funcionales a dos restricciones y dos reglas de dominio que la ERS conserva sin RF propio. & RU-07, RU-11, RU-17 y RU-22 en anexos/\allowbreak{}A\_\allowbreak{}atributos.tex, datos/\allowbreak{}entidades.csv y datos/\allowbreak{}relaciones.csv. & Usamos la referencia «restricción RU-nn» en el ER y en datos/\allowbreak{}coherencia.csv. Mantenemos el tipo R de RU-07 y RU-11 y el tipo D de RU-17 y RU-22. \\
+\addlinespace[2pt]
+INC-03 & RF-06 sitúa las sugerencias durante la venta. CU-02 se activa a petición del vendedor. La diferencia afecta al momento de consultar a la IA. & secciones/\allowbreak{}03\_\allowbreak{}requisitos\_\allowbreak{}funcionales.tex, secciones/\allowbreak{}02\_\allowbreak{}descripcion\_\allowbreak{}general.tex y FORM-TL-03/\allowbreak{}tablas/\allowbreak{}cu\_\allowbreak{}espec\_\allowbreak{}2.tex, A1. Véase secciones/\allowbreak{}08\_\allowbreak{}modelo\_\allowbreak{}funcional.tex. & En P4 mostramos los complementos del catálogo (I10, E08). Solo consultamos a A-07 si el vendedor lo solicita (E07, E13). Solo los artículos aceptados pasan a P5 por I12 (RU-22). \\
+\end{longtable}
+\endgroup

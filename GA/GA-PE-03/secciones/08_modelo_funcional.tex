@@ -1,1 +1,213 @@
 \section{Modelo funcional}
+\label{sec:modelo-funcional}
+\subsection{Diagrama de contexto del módulo}
+\label{subsec:dfd-contexto}
+En la figura~\ref{fig:dfd0} representamos el módulo de asesoría y venta de la PVIA como P0. Seguimos el límite de la sección~\ref{sec:ers-descripcion} y los casos de uso de FORM-TL-03. A-01 agrupa a la cajera-vendedora (A-02) y al vendedor nuevo (A-03). El cliente comunica su decisión al personal de mostrador. Por eso sus solicitudes llegan a la plataforma por A-01.
+
+A-07 aporta sugerencias, A-08 suministra tarifas y recibe ventas, y A-09 recibe documentos. La comunicación fiscal corresponde al sistema contable. El catálogo y el saldo son datos compartidos dentro de la PVIA. En el nivel 1 mostramos su uso en D-01 sin incorporar la administración del catálogo ni la recepción de mercadería.
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=.89\textheight,keepaspectratio]{figuras/dfd0.png}
+\caption{DFD de contexto del módulo de asesoría y venta en mostrador.}\label{fig:dfd0}
+\end{figure}
+\FloatBarrier
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.073\linewidth}>{\raggedright\arraybackslash}p{0.087\linewidth}>{\raggedright\arraybackslash}p{0.094\linewidth}>{\raggedright\arraybackslash}p{0.535\linewidth}>{\raggedright\arraybackslash}p{0.135\linewidth}@{}}
+\caption{Flujos del nivel 0 y su correspondencia con el nivel 1}\label{tab:dfd-contexto}\\
+\toprule \textbf{ID} & \textbf{Origen} & \textbf{Destino} & \textbf{Flujo y contenido} & \textbf{Nivel 1} \\\midrule
+\endfirsthead
+\toprule \textbf{ID} & \textbf{Origen} & \textbf{Destino} & \textbf{Flujo y contenido} & \textbf{Nivel 1} \\\midrule
+\endhead
+\bottomrule\endfoot
+F01 & A-01 & P0 & Consultas y asesoría. Código, categoría o término, uso, ubicación y parámetros de la bomba. Solicitud de opciones y decisión sobre el agotado. & E01, E03 \\
+F02 & P0 & A-01 & Resultados y opciones. Preguntas de precisión, ficha, saldo con unidad, propuestas justificadas u opción de pedido. & E02, E04 \\
+\addlinespace[2pt]
+F03 & A-01 & P0 & Solicitud de pedido. Artículo original, cantidad, aceptación y opción de anticipo. & E05 \\
+F04 & P0 & A-01 & Resultado del pedido. Registro con estimación y anticipo si procede, o motivo del rechazo. & E06 \\
+\addlinespace[2pt]
+F05 & A-01 & P0 & Selección y decisiones. Artículos, cantidades, categoría, tipo, referencia de cliente cuando procede, solicitud de apoyo, decisión y confirmación. & E07, E09 \\
+F06 & P0 & A-01 & Propuestas y detalle. Complementos, importes, estado del documento o motivo de bloqueo. & E08, E10 \\
+\addlinespace[2pt]
+F07 & P0 & A-07 & Consultas técnicas. Atributos de catálogo para equivalencias o complementos, sin datos de clientes. & E11, E13 \\
+F08 & A-07 & P0 & Propuestas de IA. Alternativas justificadas o candidatos a complemento según la consulta. & E12, E14 \\
+\addlinespace[2pt]
+F09 & P0 & A-08 & Consulta de tarifa. Código y categoría comercial aplicable. & E15 \\
+F10 & A-08 & P0 & Precio por categoría. Precio vigente de cada artículo o falta de tarifa. & E16 \\
+\addlinespace[2pt]
+F11 & P0 & A-08 & Datos de venta. Identificador y detalle de la venta para comunicación o comprobación de estado. & E17 \\
+F12 & A-08 & P0 & Estado contable. Confirmación del registro o resultado de la verificación externa. & E18 \\
+\addlinespace[2pt]
+F13 & P0 & A-09 & Documento imprimible. Comprobante de venta con respuesta contable favorable o proforma. & E19 \\
+\end{longtable}
+\endgroup
+
+\subsection{Descomposición del módulo}
+\label{subsec:dfd-nivel1}
+En la figura~\ref{fig:dfd1} descomponemos P0 en seis procesos. Leemos cada flecha como un intercambio de datos. El orden vertical facilita la lectura y no impone una secuencia. Por ejemplo, una venta puede comenzar con los artículos ya seleccionados y prescindir de la asesoría. Repetimos los símbolos de A-01, A-07, D-01 y D-02 para evitar cruces. Cada código identifica un único elemento.
+
+Distinguimos los flujos que cruzan el límite del módulo (E) de las transferencias internas (I). Los rectángulos representan actores, los recuadros redondeados representan procesos y las franjas abiertas a los lados corresponden a los almacenes.
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=.89\textheight,keepaspectratio]{figuras/dfd1.png}
+\caption{DFD de nivel 1. Los códigos repetidos designan al mismo actor o almacén.}\label{fig:dfd1}
+\end{figure}
+\FloatBarrier
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.212\linewidth}>{\raggedright\arraybackslash}p{0.161\linewidth}>{\raggedright\arraybackslash}p{0.111\linewidth}>{\raggedright\arraybackslash}p{0.458\linewidth}@{}}
+\caption{Procesos y fundamento funcional}\label{tab:dfd-procesos}\\
+\toprule \textbf{Proceso} & \textbf{RF y RU} & \textbf{Caso} & \textbf{Transformación de los datos} \\\midrule
+\endfirsthead
+\toprule \textbf{Proceso} & \textbf{RF y RU} & \textbf{Caso} & \textbf{Transformación de los datos} \\\midrule
+\endhead
+\bottomrule\endfoot
+P1. Buscar productos y registrar asesoría & RF-01, RF-02, RF-03, RF-04, RF-07, RF-09 & CU-01 & Buscamos por código, sección o término. Ante ambigüedad pedimos uso y ubicación. Registramos los seis datos de la bomba y mostramos ficha, saldo y unidad. \\
+P2. Evaluar opciones ante un agotado & RF-08, RU-07, RU-22 & CU-03 & Contrastamos alternativas con las fichas, consultamos la factibilidad y respetamos la decisión del vendedor. Ofrecemos pedir el original. \\
+\addlinespace[2pt]
+P3. Registrar pedido del artículo exacto & RF-05 & CU-03 & Validamos la cantidad y confirmamos el pedido del original a 24–48 horas. Registramos el anticipo opcional del 50 \,\% sin efectuar cobros. \\
+P4. Proponer complementos & RF-06, RU-22 & CU-02, CU-04 & Mostramos los complementos registrados. Si el vendedor pide apoyo, contrastamos las propuestas de la IA con EN-05. Enviamos a P5 solo su selección. \\
+\addlinespace[2pt]
+P5. Registrar venta o proforma & RF-09, RF-10, RF-11, RU-11, RU-17, RU-22 & CU-04, CU-05, CU-10 & Calculamos importes por categoría y guardamos las líneas. Solo la venta pasa a P6 y se comunica a A-08. Enviamos el documento a A-09. \\
+P6. Aplicar salida de inventario & RF-10 & CU-04 & Verificamos saldo y salida previa. Descontamos las cantidades de la venta una vez y devolvemos el resultado a P5. \\
+\end{longtable}
+\endgroup
+
+\textbf{Intervención del vendedor.} Cuando P5 comunica el artículo principal por I11, P4 consulta los vínculos de EN-05 por I10 y presenta los complementos por E08 (RF-06). Si el vendedor pide apoyo por E07, activamos CU-02 en el paso 2 de CU-04 y contrastamos la respuesta E14 con el catálogo. Solo enviamos a P5 por I12 los artículos aceptados (RU-22). Si el vendedor descarta la propuesta, el detalle conserva sus líneas.
+
+\textbf{Límites de la equivalencia.} P2 permite la consulta informativa y oculta sustitutos automáticos sin factibilidad confirmada. Excluimos propuestas sin justificación o ajenas al catálogo. Si falla A-07, I07 conserva la opción de pedido. La ERS no define qué atributos demuestran equivalencia por categoría. Por ello, RF-08 conserva la marca de verificabilidad N.
+
+\subsection{Almacenes y entidades del modelo de datos}
+\label{subsec:dfd-almacenes}
+Agrupamos las entidades de la sección~\ref{sec:modelo-datos} por la información que utiliza cada proceso. Una escritura en un almacén afecta solo a los datos que la operación puede modificar.
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.195\linewidth}>{\raggedright\arraybackslash}p{0.125\linewidth}>{\raggedright\arraybackslash}p{0.439\linewidth}@{}}
+\caption{Datos leídos y escritos en cada almacén}\label{tab:dfd-almacenes}\\
+\toprule \textbf{Almacén} & \textbf{Entidades} & \textbf{Lectura} & \textbf{Escritura y alcance} \\\midrule
+\endfirsthead
+\toprule \textbf{Almacén} & \textbf{Entidades} & \textbf{Lectura} & \textbf{Escritura y alcance} \\\midrule
+\endhead
+\bottomrule\endfoot
+D-01. Catálogo y saldo & EN-01, EN-02, EN-03, EN-04, EN-05 & P1, P4, P5, P6 & P6 actualiza exclusivamente el saldo de EN-02. CU-06 y CU-07 mantienen los demás datos desde la PVIA. \\
+D-02. Asesoría & EN-06, EN-07, EN-08 & P1, P2 & P1 guarda consulta y parámetros. P2 registra la decisión en EN-06 y solo consulta EN-08. \\
+\addlinespace[2pt]
+D-03. Pedidos & EN-09 & P3 & P3 conserva la solicitud aceptada y lee el resultado para su confirmación. No modifica existencias. \\
+D-04. Documentos & EN-12, EN-13 & P5 & P5 escribe cabecera, líneas y estado. Recupera la misma operación en reintentos e impresiones. \\
+\addlinespace[2pt]
+D-05. Salidas & EN-14 & P6 & P6 registra la salida por identificador de venta. La clave compartida impide duplicarla. \\
+\end{longtable}
+\endgroup
+
+La categoría comercial (EN-10) y la tarifa por producto (EN-11) intervienen en E15 y E16. En CU-10 consultamos el precio vigente a A-08. Guardamos la categoría aplicada en EN-12 y el precio de cada línea en EN-13. Crear un almacén local de tarifas atribuiría al módulo una responsabilidad de mantenimiento ajena a los casos de uso.
+
+\subsection{Intercambios del nivel 1}
+\label{subsec:dfd-intercambios}
+La tabla~\ref{tab:dfd-externos} identifica el flujo de contexto que contiene cada intercambio externo. La tabla~\ref{tab:dfd-internos} detalla las lecturas, escrituras y comunicaciones entre procesos.
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.065\linewidth}>{\raggedright\arraybackslash}p{0.088\linewidth}>{\raggedright\arraybackslash}p{0.095\linewidth}>{\raggedright\arraybackslash}p{0.59\linewidth}>{\raggedright\arraybackslash}p{0.084\linewidth}@{}}
+\caption{Nivel 1. Intercambios externos y flujo de contexto}\label{tab:dfd-externos}\\
+\toprule \textbf{ID} & \textbf{Origen} & \textbf{Destino} & \textbf{Flujo y contenido} & \textbf{Nivel 0} \\\midrule
+\endfirsthead
+\toprule \textbf{ID} & \textbf{Origen} & \textbf{Destino} & \textbf{Flujo y contenido} & \textbf{Nivel 0} \\\midrule
+\endhead
+\bottomrule\endfoot
+E01 & A-01 & P1 & Búsqueda y asesoría. Código, sección, término, uso y ubicación. Para bombas, los seis valores de RF-04. & F01 \\
+E02 & P1 & A-01 & Preguntas, ficha y saldo. Aclaración si hay ambigüedad, resultados, ficha y existencia con unidad. & F02 \\
+\addlinespace[2pt]
+E03 & A-01 & P2 & Consulta y decisión. Petición de equivalencias y decisión del vendedor sobre la sustitución. & F01 \\
+E04 & P2 & A-01 & Opciones y plazo. Propuestas justificadas o aviso de limitación y opción de pedir el original. & F02 \\
+\addlinespace[2pt]
+E05 & A-01 & P3 & Pedido y anticipo. Confirmación del pedido, código, cantidad y elección de anticipo. & F03 \\
+E06 & P3 & A-01 & Resultado del pedido. Confirmación de lo registrado o motivo del rechazo. & F04 \\
+\addlinespace[2pt]
+E07 & A-01 & P4 & Solicitud y aceptación. Petición de apoyo y aceptación o descarte de los complementos. & F05 \\
+E08 & P4 & A-01 & Complementos. Productos registrados para el principal y contrastados con la selección. & F06 \\
+\addlinespace[2pt]
+E09 & A-01 & P5 & Selección y registro. Códigos, cantidades, categoría, venta o proforma, referencia si corresponde y confirmación. & F05 \\
+E10 & P5 & A-01 & Detalle y estado. Importes, resultado del registro o impedimento por saldo o tarifa. & F06 \\
+\addlinespace[2pt]
+E11 & P2 & A-07 & Ficha del agotado. Atributos técnicos del producto exacto sin datos del cliente. & F07 \\
+E12 & A-07 & P2 & Alternativas justificadas. Candidatos y justificación para contrastar con el catálogo. & F08 \\
+\addlinespace[2pt]
+E13 & P4 & A-07 & Datos del principal. Datos técnicos del producto principal cuando se solicita apoyo. & F07 \\
+E14 & A-07 & P4 & Candidatos de IA. Propuestas que se contrastan con los vínculos de EN-05. & F08 \\
+\addlinespace[2pt]
+E15 & P5 & A-08 & Código y categoría. Datos para consultar la tarifa de cada línea. & F09 \\
+E16 & A-08 & P5 & Tarifa vigente. Precio por artículo y categoría o indicación de tarifa ausente. & F10 \\
+\addlinespace[2pt]
+E17 & P5 & A-08 & Venta identificada. Operación con sus líneas o el mismo identificador durante el reintento. & F11 \\
+E18 & A-08 & P5 & Estado contable. Resultado externo para consolidar o resolver la comunicación. & F12 \\
+\addlinespace[2pt]
+E19 & P5 & A-09 & Documento a imprimir. Documento dirigido a la impresora de oficina. & F13 \\
+\end{longtable}
+\endgroup
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.073\linewidth}>{\raggedright\arraybackslash}p{0.093\linewidth}>{\raggedright\arraybackslash}p{0.108\linewidth}>{\raggedright\arraybackslash}p{0.663\linewidth}@{}}
+\caption{Nivel 1. Flujos entre procesos y almacenes}\label{tab:dfd-internos}\\
+\toprule \textbf{ID} & \textbf{Origen} & \textbf{Destino} & \textbf{Flujo y contenido} \\\midrule
+\endfirsthead
+\toprule \textbf{ID} & \textbf{Origen} & \textbf{Destino} & \textbf{Flujo y contenido} \\\midrule
+\endhead
+\bottomrule\endfoot
+I01 & D-01 & P1 & Catálogo y existencias. Códigos, categorías, términos, asociaciones, ficha, cantidad y unidad. \\
+I02 & P1 & D-02 & Consulta y parámetros. Término, uso, ubicación, código identificado y valores de la asesoría. \\
+\addlinespace[2pt]
+I03 & D-02 & P1 & Datos de la consulta. Contexto y valores de la bomba recuperados en la misma atención. \\
+I04 & P1 & P2 & Agotado y fichas. Código sin saldo y datos de catálogo para contrastar alternativas. \\
+\addlinespace[2pt]
+I05 & D-02 & P2 & Consulta y factibilidad. Artículo consultado y evaluación registrada, si existe. \\
+I06 & P2 & D-02 & Decisión de cambio. Decisión de no sustituir, si se registra en CU-03. \\
+\addlinespace[2pt]
+I07 & P2 & P3 & Original sin saldo. Artículo original y plazo ofrecido, incluso si falla la IA. \\
+I08 & P3 & D-03 & Solicitud validada. Código, cantidad positiva, plazo y valores opcionales del anticipo. \\
+\addlinespace[2pt]
+I09 & D-03 & P3 & Pedido registrado. Datos guardados que respaldan la confirmación del pedido. \\
+I10 & D-01 & P4 & Vínculos del principal. Artículo principal y complementos registrados en EN-05. \\
+\addlinespace[2pt]
+I11 & P5 & P4 & Artículo principal. Producto de la venta en curso para consultar sus complementos. \\
+I12 & P4 & P5 & Selección aceptada. Solo productos expresamente aceptados por el vendedor. \\
+\addlinespace[2pt]
+I13 & D-01 & P5 & Ficha, unidad y saldo. Datos para revisar productos, cantidades y disponibilidad. \\
+I14 & P5 & D-04 & Cabecera y líneas. Identificador, tipo, estado, categoría y líneas con precios aplicados. \\
+\addlinespace[2pt]
+I15 & D-04 & P5 & Documento registrado. Detalle y estado conservados para recuperar, reintentar o reimprimir. \\
+I16 & P5 & P6 & Venta y líneas. Identificador, artículos, unidades y cantidades al confirmar. En E4, estado externo comprobado para una eventual reversión. \\
+\addlinespace[2pt]
+I17 & P6 & P5 & Resultado de salida. Aplicación única, registro previo, saldo insuficiente o restitución justificada. \\
+I18 & D-01 & P6 & Saldo disponible. Existencia al confirmar la venta. \\
+\addlinespace[2pt]
+I19 & P6 & D-01 & Saldo actualizado. Saldo tras la salida o tras la restitución única admitida por E4. \\
+I20 & D-05 & P6 & Salida previa. Presencia de una salida vinculada al mismo documento. \\
+\addlinespace[2pt]
+I21 & P6 & D-05 & Salida de venta. Identificador de venta y momento del descuento único. \\
+\end{longtable}
+\endgroup
+
+\subsection{Balanceo y controles transversales}
+\label{subsec:dfd-balanceo}
+Al sustituir cada proceso interno por P0 y reagrupar los intercambios E según la tabla~\ref{tab:dfd-contexto}, recuperamos los trece flujos de contexto. Contrastamos el actor, el sentido y los datos transportados en cada caso.
+
+\begin{itemize}
+\item Con A-01, F01 y F02 se reparten entre búsqueda y equivalencias (P1 y P2). F03 y F04 conservan el pedido y su respuesta en P3. En F05 y F06 distinguimos las decisiones sobre complementos (P4) de la selección, el tipo y el resultado del documento (P5).
+\item Con A-07, F07 se divide en E11 y E13 según se consulte el agotado o el artículo principal. Las respuestas E12 y E14 recuperan F08. P2 y P4 excluyen de ambas solicitudes el nombre, la identificación, el contacto y el historial de compras del cliente (RNF-05).
+\item Con A-08, F09 a F12 mantienen correspondencia individual con E15 a E18 en P5. La consulta de tarifa se usa en ventas y proformas. Solo la venta se comunica al sistema contable. A-09 recibe F13 mediante E19.
+\end{itemize}
+
+Los seis flujos de entrada de P0 se descomponen en nueve entradas externas. Los siete de salida se descomponen en diez salidas externas. Cada uno de los 19 intercambios E pertenece a un solo flujo F. Los 21 flujos I permanecen dentro del módulo. Todos los procesos reciben y producen datos. Los cinco almacenes tienen lectura y escritura.
+
+\textbf{Confirmación y reintentos.} Si falta la tarifa, P5 impide el cierre. Al confirmar una venta, vinculamos en una misma operación el registro local, la salida y el nuevo saldo. Una proforma no activa I16. Si falta el acuse contable, conservamos el identificador y retenemos el comprobante. Ante la excepción E4 de CU-04, solo restituimos existencias una vez si se comprueba que la venta no se registró externamente y procede cancelarla. Reimprimir un comprobante recupera el documento sin repetir el descuento.
+
+\textbf{Calidad.} Aplicamos RNF-01 a las tareas de búsqueda, ficha y venta en P1 y P5. Medimos RNF-02 desde el envío del código hasta la presentación del resultado en P1. RNF-03 cubre los pasos de consulta y venta que opera el vendedor por teclado. RNF-04 condiciona el acceso al módulo completo. La sección~\ref{sec:ers-rnf} establece los criterios de prueba. La presencia de los flujos en el diagrama permite localizar las pruebas, pero no demuestra que se cumplan los umbrales.

@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram name="PVIA · DFD nivel 0" id="pvia-dfd-0">
+    <mxGraphModel dx="1220" dy="920" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1220" pageHeight="920" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="PVIA   /   Contexto del módulo" vertex="1" parent="1" style="html=0;fontFamily=Arial;whiteSpace=wrap;align=center;verticalAlign=middle;text;strokeColor=none;fillColor=none;align=left;fontSize=31;fontColor=#162F4C;fontStyle=1;">
+          <mxGeometry x="16" y="5" width="870" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="level" value="DFD    /    NIVEL  0" vertex="1" parent="1" style="html=0;fontFamily=Arial;whiteSpace=wrap;align=center;verticalAlign=middle;text;strokeColor=none;fillColor=none;align=right;fontSize=23;fontColor=#086966;fontStyle=1;">
+          <mxGeometry x="900" y="5" width="300" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="A-01 agrupa a la cajera-vendedora y al vendedor nuevo. Las flechas indican el sentido de los datos." vertex="1" parent="1" style="html=0;fontFamily=Arial;whiteSpace=wrap;align=center;verticalAlign=middle;text;strokeColor=none;fillColor=none;align=left;fontSize=20;fontColor=#455D73;fontStyle=0;">
+          <mxGeometry x="16" y="52" width="1190" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="P0" value="P0&#10;PVIA&#10;&#10;Asesorar y vender&#10;en mostrador" vertex="1" parent="1" style="html=0;fontFamily=Arial;whiteSpace=wrap;align=center;verticalAlign=middle;rounded=1;absoluteArcSize=1;arcSize=42;strokeColor=#005F60;fillColor=#086966;fontColor=#FFFFFF;fontSize=30;fontStyle=1;strokeWidth=2;">
+          <mxGeometry x="465" y="123" width="290" height="684" as="geometry" />
+        </mxCell>
+        <mxCell id="A-01" value="A-01&#10;Personal de&#10;mostrador" vertex="1" parent="1" style="html=0;fontFamily=Arial;whiteSpace=wrap;align=center;verticalAlign=middle;rounded=0;strokeColor=#344F70;fillColor=#F0F5FB;fontColor=#1D3957;fontSize=20;fontStyle=1;strokeWidth=2;">
+          <mxGeometry x="15" y="123" width="189" height="684" as="geometry" />
+        </mxCell>
+        <mxCell id="F01" value="F01  Consultas y asesoría" style="edgeStyle=none;rounded=0;exitX=1;exitY=0.0935672514619883;entryX=0;entryY=0.0935672514619883;exitPerimeter=0;entryPerimeter=0;html=0;strokeColor=#344F70;strokeWidth=2;endArrow=block;endFill=1;endSize=9;fontColor=#344F70;fontSize=19;fontFamily=Arial;labelBackgroundColor=#ffffff;" parent="1" source="A-01" target="P0" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F02" value="F02  Resultados y opciones" style="edgeStyle=none;rounded=0;exitX=0;exitY=0.25292397660818716;entryX=1;entryY=0.25292397660818716;exitPerimeter=0;entryPerimeter=0;html=0;strokeColor=#344F70;strokeWidth=2;endArrow=block;endFill=1;endSize=9;fontColor=#344F70;fontSize=19;fontFamily=Arial;labelBackgroundColor=#ffffff;" parent="1" source="P0" target="A-01" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F03" value="F03  Solicitud de pedido" style="edgeStyle=none;rounded=0;exitX=1;exitY=0.41228070175438597;entryX=0;entryY=0.41228070175438597;exitPerimeter=0;entryPerimeter=0;html=0;strokeColor=#344F70;strokeWidth=2;endArrow=block;endFill=1;endSize=9;fontColor=#344F70;fontSize=19;fontFamily=Arial;labelBackgroundColor=#ffffff;" parent="1" source="A-01" target="P0" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F04" value="F04  Resultado del pedido" style="edgeStyle=none;rounded=0;exitX=0;exitY=0.5716374269005848;entryX=1;entryY=0.5716374269005848;exitPerimeter=0;entryPerimeter=0;html=0;strokeColor=#344F70;strokeWidth=2;endArrow=block;endFill=1;endSize=9;fontColor=#344F70;fontSize=19;fontFamily=Arial;labelBackgroundColor=#ffffff;" parent="1" source="P0" target="A-01" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F05" value="F05  Selección y decisiones" style="edgeStyle=none;rounded=0;exitX=1;exitY=0.7309941520467836;entryX=0;entryY=0.7309941520467836;exitPerimeter=0;entryPerimeter=0;html=0;strokeColor=#344F70;strokeWidth=2;endArrow=block;endFill=1;endSize=9;fontColor=#344F70;fontSize=19;fontFamily=Arial;labelBackgroundColor=#ffffff;" parent="1" source="A-01" target="P0" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F06" value="F06  Propuestas y detalle" style="edgeStyle=none;rounded=0;exitX=0;exitY=0.8903508771929824;entryX=1;entryY=0.8903508771929824;exitPerimeter=0;entryPerimeter=0;html=0;strokeColor=#344F70;strokeWidth=2;endArrow=block;endFill=1;endSize=9;fontColor=#344F70;fontSize=19;fontFamily=Arial;labelBackgroundColor=#ffffff;" parent="1" source="P0" target="A-01" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="A-07" value="A-07&#10;Servicio de IA" vertex="1" parent="1" style="html=0;fontFamily=Arial;whiteSpace=wrap;align=center;verticalAlign=middle;rounded=0;strokeColor=#344F70;fillColor=#F0F5FB;fontColor=#1D3957;fontSize=20;fontStyle=1;strokeWidth=2;">
+          <mxGeometry x="1040" y="123" width="165" height="177" as="geometry" />
+        </mxCell>
+        <mxCell id="A-08" value="A-08&#10;Sistema contable" vertex="1" parent="1" style="html=0;fontFamily=Arial;whiteSpace=wrap;align=center;verticalAlign=middle;rounded=0;strokeColor=#344F70;fillColor=#F0F5FB;fontColor=#1D3957;fontSize=20;fontStyle=1;strokeWidth=2;">
+          <mxGeometry x="1040" y="326" width="165" height="328" as="geometry" />
+        </mxCell>
+        <mxCell id="A-09" value="A-09&#10;Impresora" vertex="1" parent="1" style="html=0;fontFamily=Arial;whiteSpace=wrap;align=center;verticalAlign=middle;rounded=0;strokeColor=#344F70;fillColor=#F0F5FB;fontColor=#1D3957;fontSize=20;fontStyle=1;strokeWidth=2;">
+          <mxGeometry x="1040" y="680" width="165" height="127" as="geometry" />
+        </mxCell>
+        <mxCell id="F07" value="F07  Consultas técnicas" style="edgeStyle=none;rounded=0;exitX=1;exitY=0.08333333333333333;entryX=0;entryY=0.3220338983050847;exitPerimeter=0;entryPerimeter=0;html=0;strokeColor=#344F70;strokeWidth=2;endArrow=block;endFill=1;endSize=9;fontColor=#344F70;fontSize=19;fontFamily=Arial;labelBackgroundColor=#ffffff;" parent="1" source="P0" target="A-07" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F08" value="F08  Propuestas de IA" style="edgeStyle=none;rounded=0;exitX=0;exitY=0.7344632768361582;entryX=1;entryY=0.19005847953216373;exitPerimeter=0;entryPerimeter=0;html=0;strokeColor=#344F70;strokeWidth=2;endArrow=block;endFill=1;endSize=9;fontColor=#344F70;fontSize=19;fontFamily=Arial;labelBackgroundColor=#ffffff;" parent="1" source="A-07" target="P0" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F09" value="F09  Consulta de tarifa" style="edgeStyle=none;rounded=0;exitX=1;exitY=0.3830409356725146;entryX=0;entryY=0.1798780487804878;exitPerimeter=0;entryPerimeter=0;html=0;strokeColor=#344F70;strokeWidth=2;endArrow=block;endFill=1;endSize=9;fontColor=#344F70;fontSize=19;fontFamily=Arial;labelBackgroundColor=#ffffff;" parent="1" source="P0" target="A-08" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F10" value="F10  Precio por categoría" style="edgeStyle=none;rounded=0;exitX=0;exitY=0.39939024390243905;entryX=1;entryY=0.48830409356725146;exitPerimeter=0;entryPerimeter=0;html=0;strokeColor=#344F70;strokeWidth=2;endArrow=block;endFill=1;endSize=9;fontColor=#344F70;fontSize=19;fontFamily=Arial;labelBackgroundColor=#ffffff;" parent="1" source="A-08" target="P0" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F11" value="F11  Datos de venta" style="edgeStyle=none;rounded=0;exitX=1;exitY=0.5935672514619883;entryX=0;entryY=0.6189024390243902;exitPerimeter=0;entryPerimeter=0;html=0;strokeColor=#344F70;strokeWidth=2;endArrow=block;endFill=1;endSize=9;fontColor=#344F70;fontSize=19;fontFamily=Arial;labelBackgroundColor=#ffffff;" parent="1" source="P0" target="A-08" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F12" value="F12  Estado contable" style="edgeStyle=none;rounded=0;exitX=0;exitY=0.8384146341463414;entryX=1;entryY=0.6988304093567251;exitPerimeter=0;entryPerimeter=0;html=0;strokeColor=#344F70;strokeWidth=2;endArrow=block;endFill=1;endSize=9;fontColor=#344F70;fontSize=19;fontFamily=Arial;labelBackgroundColor=#ffffff;" parent="1" source="A-08" target="P0" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F13" value="F13  Documento imprimible" style="edgeStyle=none;rounded=0;exitX=1;exitY=0.9181286549707602;entryX=0;entryY=0.5590551181102362;exitPerimeter=0;entryPerimeter=0;html=0;strokeColor=#344F70;strokeWidth=2;endArrow=block;endFill=1;endSize=9;fontColor=#344F70;fontSize=19;fontFamily=Arial;labelBackgroundColor=#ffffff;" parent="1" source="P0" target="A-09" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="foot" value="F01–F13   /   Intercambios con el entorno del módulo" vertex="1" parent="1" style="html=0;fontFamily=Arial;whiteSpace=wrap;align=center;verticalAlign=middle;text;strokeColor=none;fillColor=none;align=left;fontSize=20;fontColor=#455D73;fontStyle=0;">
+          <mxGeometry x="14" y="838" width="1160" height="35" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
