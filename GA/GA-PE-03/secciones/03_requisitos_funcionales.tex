@@ -1,86 +1,107 @@
 \section{Requisitos funcionales}
 \label{sec:ers-rf}
-Este capítulo especifica el comportamiento del módulo de asesoría y venta en mostrador. Los 19 requisitos RF proceden de 15 de los 20 requisitos seleccionados: once funcionales, dos restricciones (RU-07 y RU-11) y dos reglas de dominio (RU-17 y RU-22), que se manifiestan como comportamientos observables. Los cinco restantes (RU-03, RU-10, RU-12, RU-23 y RU-26) son condiciones de calidad y se desarrollan como RNF-01 a RNF-05.
+Documentamos en este capítulo los once requisitos funcionales seleccionados para el módulo de asesoría y venta en mostrador de la PVIA, que comprende la localización y consulta de productos, la asesoría técnica, la atención de artículos agotados y el registro de ventas, proformas y salidas de inventario. Los presentamos en tres grupos funcionales.
 
-Empleamos los patrones EARS universal y dependiente de estado~\cite{mavin2009}. La numeración RF es propia de esta ERS y no coincide con la del SRS parcial. Las fuentes CAJ-01, CAJ-02 y ADM-01 abrevian las actas de elicitación ACTA-ELI. La prioridad y el estado de cada requisito constan en el anexo~\ref{anx:atributos}; un estado «Pendiente» indica que el enunciado contiene una decisión que el establecimiento aún debe validar.
+Cada enunciado sigue la sintaxis EARS~\cite{mavin2009}. En el patrón universal, «El sistema deberá», la respuesta no depende de una precondición; en el dependiente de estado, «Mientras \ldots, el sistema deberá», se aplica solo mientras se mantiene la condición indicada. Las restricciones y reglas de dominio seleccionadas (RU-07, RU-11, RU-17 y RU-22) no reciben identificador RF y se describen en la subsección~\ref{subsec:ers-restricciones}.
+
+\textbf{Convención de identificadores.} Asignamos RF-01 a RF-11 en forma consecutiva, según el orden de \texttt{id\_base} de los requisitos seleccionados de tipo funcional. La columna de fuente conserva el requisito de origen RU. Los grupos ordenan la presentación y no modifican esa secuencia. Esta numeración es propia de la ERS y no coincide con la del SRS parcial.
 
 \subsection{Localización y consulta de productos}
 \label{subsec:rf-localizar}
 \begingroup\small\setlength{\tabcolsep}{3pt}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.74\linewidth}@{}}
-\caption{Requisitos de localización y consulta de productos}\label{tab:rf-localizar}\\
-\toprule ID, origen y fuente & Enunciado EARS y criterio de verificación \\
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.51\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
+\caption{Requisitos funcionales: localización y consulta de productos}\label{tab:rf-localizar}\\
+\toprule ID & Enunciado EARS & MoSCoW & Fuente \\
 \midrule\endfirsthead
-\toprule ID, origen y fuente & Enunciado EARS y criterio de verificación \\
+\toprule ID & Enunciado EARS & MoSCoW & Fuente \\
 \midrule\endhead
 \bottomrule\endfoot
-\textbf{RF-01}\newline RU-01\newline RC-001; CAJ-01 & El sistema deberá mostrar la ficha del producto cuyo código coincida con el código tecleado por el vendedor, o el mensaje «Código no encontrado» si no existe coincidencia.\par\smallskip\textit{Verificación:} Probar un código existente y uno inexistente. \\
+RF-01 & El sistema deberá mostrar el producto cuyo código coincida con el código tecleado por el vendedor. & Must & RU-01; RC-001 (ACTA-ELI-CAJ-01, búsqueda por código) \\
 \addlinespace
-\textbf{RF-02}\newline RU-02\newline RC-002; CAJ-01 & Mientras el vendedor tenga seleccionada una sección o categoría del catálogo, el sistema deberá mostrar únicamente los productos registrados en ella.\par\smallskip\textit{Verificación:} Seleccionar cada sección y contrastar la lista con el catálogo de prueba. \\
+RF-02 & Mientras el vendedor tenga seleccionada una sección o categoría del catálogo, el sistema deberá mostrar únicamente los productos registrados en ella. & Must & RU-02; RC-002 (ACTA-ELI-CAJ-01, ubicación física) \\
 \addlinespace
-\textbf{RF-03}\newline RU-04\newline RC-004; CAJ-01 & Mientras la consulta contenga un término registrado como asociado a más de un artículo, el sistema deberá solicitar el uso previsto y la ubicación del equipo antes de presentar las opciones asociadas.\par\smallskip\textit{Verificación:} Consultar «automático» con dos o más artículos asociados. \\
+RF-03 & Mientras la consulta contenga un término registrado como asociado a más de un artículo, el sistema deberá solicitar el uso previsto y la ubicación del equipo antes de presentar las opciones asociadas. & Must & RU-04; RC-004 (ACTA-ELI-CAJ-01, nombres coloquiales) \\
 \addlinespace
-\textbf{RF-04}\newline RU-05\newline RC-005; CAJ-01 & Mientras una asesoría sobre bombas esté abierta, el sistema deberá solicitar fuente de succión, altura, distribución, consumo, volumen de agua y potencia en HP.\par\smallskip\textit{Verificación:} Abrir una asesoría y comprobar los seis campos. \\
+RF-07 & Mientras la ficha de un producto esté abierta, el sistema deberá mostrar sus datos de catálogo: modelo, potencia en HP, dimensiones y especificaciones registradas. & Must & RU-13; RC-013 (ACTA-ELI-CAJ-02, catálogos); RC-014 (ACTA-ELI-CAJ-02, información en pantalla) \\
 \addlinespace
-\textbf{RF-05}\newline RU-05\newline RC-005; CAJ-01 & Mientras una asesoría sobre bombas esté abierta, el sistema deberá conservar en el registro de la consulta los valores de parámetros ingresados por el vendedor.\par\smallskip\textit{Verificación:} Ingresar los seis valores y recuperarlos sin cambios. \\
-\addlinespace
-\textbf{RF-06}\newline RU-13\newline RC-013, RC-014; CAJ-02 & Mientras la ficha de un producto esté abierta, el sistema deberá mostrar el modelo, la potencia en HP, las dimensiones y las especificaciones registradas en el catálogo para ese producto, indicando «No registrado» en el atributo sin dato.\par\smallskip\textit{Verificación:} Comparar la ficha con un producto completo y otro incompleto. \\
-\addlinespace
-\textbf{RF-07}\newline RU-15\newline RC-017, RC-019; ADM-01; BRAIN-03 & El sistema deberá mostrar la existencia disponible del producto consultado, expresada en su unidad de despacho establecida.\par\smallskip\textit{Verificación:} Contrastar cantidad y unidad con datos de prueba. \\
+RF-09 & El sistema deberá mostrar la existencia disponible del producto consultado, expresada en su unidad de despacho establecida. & Must & RU-15; RC-017 (ACTA-ELI-ADM-01, rotación y stock); RC-018 (ACTA-ELI-ADM-01, ciclos de demanda); RC-019 (ACTA-ELI-ADM-01, unidades de despacho); RC-038 (BRAIN-03) \\
 \addlinespace
 \end{longtable}
 \endgroup
 
-\subsection{Asesoría, sustitutos, pedidos y complementos}
+\subsection{Asesoría y atención de artículos agotados}
 \label{subsec:rf-asesorar}
 \begingroup\small\setlength{\tabcolsep}{3pt}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.74\linewidth}@{}}
-\caption{Requisitos de asesoría, sustitutos, pedidos y complementos}\label{tab:rf-asesorar}\\
-\toprule ID, origen y fuente & Enunciado EARS y criterio de verificación \\
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.51\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
+\caption{Requisitos funcionales: asesoría y atención de artículos agotados}\label{tab:rf-asesorar}\\
+\toprule ID & Enunciado EARS & MoSCoW & Fuente \\
 \midrule\endfirsthead
-\toprule ID, origen y fuente & Enunciado EARS y criterio de verificación \\
+\toprule ID & Enunciado EARS & MoSCoW & Fuente \\
 \midrule\endhead
 \bottomrule\endfoot
-\textbf{RF-08}\newline RU-14\newline RC-015; CAJ-02 & Mientras la existencia del artículo solicitado sea cero, el sistema deberá permitir al vendedor consultar los productos disponibles que coincidan en los atributos de equivalencia definidos para su categoría, identificándolos como información sin certificación de compatibilidad.\par\smallskip\textit{Verificación:} No ejecutable hasta definir los atributos de equivalencia por categoría. \\
+RF-04 & Mientras una asesoría sobre bombas esté abierta, el sistema deberá registrar los valores solicitados al vendedor sobre fuente de succión, altura, distribución, consumo, volumen de agua y potencia en HP. & Should & RU-05; RC-005 (ACTA-ELI-CAJ-01, datos para asesorar) \\
 \addlinespace
-\textbf{RF-09}\newline RU-07\newline RC-007; CAJ-01 & Mientras no exista una confirmación registrada de que es factible adaptar o instalar el sistema, el sistema deberá mantener ocultas las sugerencias automáticas de productos sustitutos.\par\smallskip\textit{Verificación:} Sin confirmación, comprobar que no aparece ningún sustituto no solicitado. \\
+RF-05 & Mientras la existencia del producto exacto sea cero, el sistema deberá permitir registrar su pedido con una entrega estimada de 24 a 48 horas y con la opción de anticipo del 50~\% si el cliente lo solicita. & Must & RU-08; RC-008 (ACTA-ELI-CAJ-01, pedido de producto exacto); RC-034 (CJ01, Q-CJ11) \\
 \addlinespace
-\textbf{RF-10}\newline RU-08\newline RC-008; CAJ-01 & Mientras la existencia del producto exacto sea cero, el sistema deberá permitir registrar su pedido con una entrega estimada de entre 24 y 48 horas.\par\smallskip\textit{Verificación:} Registrar el pedido de un producto agotado y revisar el plazo. \\
+RF-06 & Mientras una venta esté en registro, el sistema deberá sugerir los productos complementarios registrados como necesarios para el funcionamiento y la durabilidad del artículo principal. & Should & RU-09; RC-009 (ACTA-ELI-CAJ-01, complementos); RC-016 (ACTA-ELI-CAJ-02, momento de la sugerencia) \\
 \addlinespace
-\textbf{RF-11}\newline RU-08\newline RC-034; Q-CJ11 & Mientras un pedido tenga seleccionada la opción de anticipo solicitada por el cliente, el sistema deberá registrar en el pedido un anticipo igual al 50\,\% de su importe.\par\smallskip\textit{Verificación:} Pedido de USD 100,00 con anticipo: debe registrar USD 50,00. \\
-\addlinespace
-\textbf{RF-12}\newline RU-09\newline RC-009, RC-016; CAJ-01, CAJ-02 & Mientras una venta esté en registro, el sistema deberá permitir al vendedor consultar los productos registrados como complementos del artículo principal seleccionado.\par\smallskip\textit{Verificación:} Consultar complementos de un artículo con relaciones conocidas. \\
-\addlinespace
-\textbf{RF-13}\newline RU-22\newline RC-027; ADM-01 & Mientras una sugerencia del módulo de IA no haya sido aceptada expresamente por el vendedor, el sistema deberá mantener sin cambios el detalle de la venta.\par\smallskip\textit{Verificación:} Mostrar, ignorar y descartar sugerencias; el detalle no cambia. \\
+RF-08 & Mientras el artículo solicitado no esté disponible, el sistema deberá permitir consultar productos con características técnicas equivalentes. & Should & RU-14; RC-015 (ACTA-ELI-CAJ-02, alternativas) \\
 \addlinespace
 \end{longtable}
 \endgroup
 
-\subsection{Precios, ventas, proformas e inventario}
+\subsection{Venta, proforma e inventario}
 \label{subsec:rf-registrar}
 \begingroup\small\setlength{\tabcolsep}{3pt}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.74\linewidth}@{}}
-\caption{Requisitos de precios, ventas, proformas e inventario}\label{tab:rf-registrar}\\
-\toprule ID, origen y fuente & Enunciado EARS y criterio de verificación \\
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.51\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
+\caption{Requisitos funcionales: venta, proforma e inventario}\label{tab:rf-registrar}\\
+\toprule ID & Enunciado EARS & MoSCoW & Fuente \\
 \midrule\endfirsthead
-\toprule ID, origen y fuente & Enunciado EARS y criterio de verificación \\
+\toprule ID & Enunciado EARS & MoSCoW & Fuente \\
 \midrule\endhead
 \bottomrule\endfoot
-\textbf{RF-14}\newline RU-17\newline RC-021; ADM-01 & Mientras una venta o proforma tenga asignada la categoría cliente final, integrador o cliente especial, el sistema deberá calcular los importes con el precio de esa categoría.\par\smallskip\textit{Verificación:} Calcular el mismo detalle en las tres categorías. \\
+RF-10 & Mientras una venta esté confirmada, el sistema deberá mantener registrada la salida de inventario de los productos vendidos, asociada a esa venta. & Must & RU-16; RC-020 (ACTA-ELI-ADM-01, registro de inventario); RC-022 (ACTA-ELI-ADM-01, facturación y datos) \\
 \addlinespace
-\textbf{RF-15}\newline RU-17\newline RC-035; Q-CJ12 & El sistema deberá aplicar en ventas y proformas los precios sugeridos registrados, sin modificar su valor.\par\smallskip\textit{Verificación:} Comparar precios aplicados y registrados. \\
-\addlinespace
-\textbf{RF-16}\newline RU-25\newline RC-039; BRAIN-09 & Mientras el vendedor tenga una venta abierta, el sistema deberá permitir registrar en ella el cliente, los productos y sus cantidades.\par\smallskip\textit{Verificación:} Registrar una venta con dos productos y recuperar sus datos. \\
-\addlinespace
-\textbf{RF-17}\newline RU-25\newline RC-039; BRAIN-09 & Mientras una operación esté marcada como proforma, el sistema deberá generar el documento con artículos, cantidades e importes sin modificar las existencias.\par\smallskip\textit{Verificación:} Generar una proforma y comparar existencias antes y después. \\
-\addlinespace
-\textbf{RF-18}\newline RU-16\newline RC-022; ADM-01 & Mientras una venta esté confirmada, el sistema deberá conservar una única salida de inventario asociada con el identificador de venta, el código, la cantidad, la unidad de despacho, la fecha y la hora.\par\smallskip\textit{Verificación:} Confirmar dos veces la misma venta: existe una sola salida con los seis datos. \\
-\addlinespace
-\textbf{RF-19}\newline RU-11\newline RC-011; CAJ-01 & El sistema deberá imprimir comprobantes y proformas en la impresora de oficina instalada en el local.\par\smallskip\textit{Verificación:} Imprimir un documento de cada tipo en el equipo del local. \\
+RF-11 & Mientras el vendedor tenga productos y cantidades seleccionados, el sistema deberá permitir registrarlos como venta o como proforma. & Must & RU-25; RC-030 (ACTA-ELI-ADM-01, flexibilidad del software); RC-039 (BRAIN-09); RC-041 (BRAIN-13) \\
 \addlinespace
 \end{longtable}
 \endgroup
 
-\subsection{Condiciones abiertas}
+\subsection{Criterios de verificación y condiciones abiertas}
 \label{subsec:rf-pendientes}
-RU-25 pedía además configurabilidad y compatibilidad con el sistema contable actual. No formulamos esas dos capacidades como RF porque las fuentes no indican qué se configura ni qué datos, formato o protocolo se intercambian (zona gris ZG-02). Quedan registradas como pendientes, junto con los atributos de equivalencia de RF-08; mientras no se resuelvan, no consideramos completo el conjunto de requisitos~\cite[cl.~5.2.6]{iso29148}.
+La tabla~\ref{tab:rf-pruebas} indica la prueba prevista para cada requisito; ninguna se ha ejecutado todavía.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.87\linewidth}@{}}
+\caption{Pruebas previstas para los requisitos funcionales}\label{tab:rf-pruebas}\\
+\toprule ID & Prueba prevista \\
+\midrule\endfirsthead
+\toprule ID & Prueba prevista \\
+\midrule\endhead
+\bottomrule\endfoot
+RF-01 & Teclear un código registrado y comprobar que aparece el producto que le corresponde. \\
+\addlinespace
+RF-02 & Seleccionar cada sección y contrastar la lista con el catálogo de prueba. \\
+\addlinespace
+RF-03 & Consultar «automático», asociado a dos o más artículos, y observar que pide ambos datos antes de las opciones. \\
+\addlinespace
+RF-04 & Comprobar que se piden los seis valores e ingresarlos; deben recuperarse sin cambios. \\
+\addlinespace
+RF-05 & Registrar dos pedidos de un producto agotado, con y sin anticipo, y revisar el plazo y la opción guardados. \\
+\addlinespace
+RF-06 & Con complementos registrados para un artículo, agregarlo a una venta y contrastar las sugerencias. \\
+\addlinespace
+RF-07 & Abrir la ficha de un producto de prueba y contrastar cada dato con el catálogo. \\
+\addlinespace
+RF-08 & Sin prueba definible: falta establecer qué atributos hacen equivalentes a dos productos. \\
+\addlinespace
+RF-09 & Consultar productos con distinta unidad y contrastar cantidad y unidad con los datos de prueba. \\
+\addlinespace
+RF-10 & Confirmar una venta y comprobar que la salida registrada corresponde a sus productos y a esa venta. \\
+\addlinespace
+RF-11 & Con la misma selección, registrar una venta y una proforma y recuperar productos y cantidades. \\
+\addlinespace
+\end{longtable}
+\endgroup
+
+RF-08 queda como no verificable mientras no se definan los atributos de equivalencia. De RU-25 no especificamos la configurabilidad ni la compatibilidad con el sistema contable, porque las fuentes no indican qué se configura ni qué datos se intercambian. También falta acordar las unidades de los parámetros de RF-04 y la base del anticipo de RF-05.
