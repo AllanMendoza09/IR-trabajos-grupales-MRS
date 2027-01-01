@@ -1,2 +1,36 @@
 \section{Requisitos con ocho atributos}
 \label{sec:ocho}
+
+A partir del borrador de Nube (secci\'on~8), las reglas del negocio y las dem\'as secciones del caso, reescribimos tres requisitos funcionales. Los datos no confirmados se indican entre corchetes con su pregunta.
+
+\begin{table}[htbp]
+\centering
+\caption{Tres requisitos del caso \textit{Agroinsumos La Guaba} con ocho atributos.}
+\label{tab:ocho-atributos}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.12\textwidth}*{3}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+\textbf{Atributo} & \textbf{Requisito 1} & \textbf{Requisito 2} & \textbf{Requisito 3} \\
+\midrule
+\textbf{Identificador} & RF-01 & RF-02 & RF-03 \\
+\textbf{Origen} & P-02, R1, R2, sec.~2, Marcos (sec.~4). & P-06, R3, R4, secs.~3, 4 y 10. & P-07, R5, secs.~3 y 7. \\
+\addlinespace[2pt]
+\textbf{Nombre} & Registro de ingreso de mercader\'ia por proveedor. & Control FEFO y alertas de vencimiento por lote. & Registro y seguimiento de traslados entre locales. \\
+\addlinespace[2pt]
+\textbf{Descripci\'on} & El sistema debe permitir registrar el ingreso contra la gu\'ia de remisi\'on. Para semillas y agroqu\'imicos exigir\'a lote y vencimiento (R2); para herramientas y fertilizantes omitir\'a esos campos. Si la cantidad difiere de la gu\'ia, registrar\'a la diferencia y notificar\'a a la propietaria. & El sistema debe priorizar la salida del lote que vence antes (R3), alertar los lotes a 90 d\'ias o menos de vencer para ofrecerlos con descuento y bloquear su venta a 30 d\'ias o menos (R4). & El sistema debe registrar la salida del origen cuando el chofer recoge el traslado y la entrada en destino cuando se recibe y cuenta. En camino, las unidades no podr\'an venderse en ninguno de los dos locales (R5). \\
+\addlinespace[2pt]
+\textbf{Actor} & Bodeguero (Marcos) en Quevedo. [?`Qui\'en registra ingresos directos en Mocache y Valencia, si los hay?] & Sistema (alertas y bloqueo), vendedores, bodeguero y propietaria (Elvia). & Bodeguero (origen), vendedor receptor (destino) y chofer (transporte). \\
+\addlinespace[2pt]
+\textbf{Entradas y salidas} & \textbf{E:} c\'odigo de producto, cantidad, n\'umero de gu\'ia, lote y vencimiento (solo R2). \textbf{S:} existencias actualizadas en Quevedo y aviso de discrepancia a Elvia. & \textbf{E:} inventario por lote, fechas de vencimiento y fecha actual. \textbf{S:} alerta de descuento ($\le 90$ d\'ias), alerta de retiro ($\le 30$ d\'ias) y lote sugerido (FEFO). & \textbf{E:} origen, destino, producto, lote (si aplica), cantidades enviada y recibida. \textbf{S:} estado \textit{en camino}, existencias actualizadas y alerta si las cantidades difieren. \\
+\addlinespace[2pt]
+\textbf{Pre y postcondiciones} & \textbf{Pre:} producto registrado con los datos de R1. \textbf{Post:} existencias incrementadas; toda diferencia queda registrada y notificada. & \textbf{Pre:} lote con fecha de vencimiento v\'alida (R2). \textbf{Post:} el lote que vence antes se asigna primero; los lotes a 30 d\'ias o menos quedan bloqueados. & \textbf{Pre:} existencias disponibles en origen, no comprometidas en otro traslado. \textbf{Post:} unidades descontadas en origen, bloqueadas en tr\'ansito y sumadas en destino tras el conteo. \\
+\addlinespace[2pt]
+\textbf{Prioridad} & \textbf{Alta:} reduce errores en las existencias y agiliza la recepci\'on que describe Marcos. & \textbf{Alta:} en 2025 vencieron 312 envases (USD~2\,184). & \textbf{Alta:} en 2025 se perdieron 19 de 208 traslados; en la \'ultima siembra, se enviaron 30 envases y se recibieron 27. \\
+\addlinespace[2pt]
+\textbf{Criterio de verificaci\'on} & Registrar una semilla sin lote (se rechaza) y con lote (se acepta), una herramienta sin lote (se acepta) y una entrega distinta de la gu\'ia (queda registro y aviso a la propietaria). & Con lotes a 120, 60 y 20 d\'ias: sugiere el de 60, alerta su descuento y bloquea el de 20. L\'imites: a 91 d\'ias no hay alerta de descuento y a 90 s\'i; a 31 se puede vender y a 30 no. [?`Qu\'e porcentaje de descuento se aplica?] [?`A qu\'e hora y por qu\'e canal se alerta?] & Enviar 30 envases de Quevedo a Valencia: quedan \textit{en camino}, no vendibles. Al recibir 27, se registran 27 en destino y el mismo d\'ia (Elvia, sec.~7) se alerta por 3 faltantes. [?`Qui\'en recibe la alerta y qui\'en debe actuar?] \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Discrepancia (RF-02):} para Nube \textit{el m\'as viejo} es el lote que lleg\'o primero; para Marcos, el que vence primero (sec.~10). Proponemos usar la fecha de vencimiento, conforme a R3, sujeto a confirmaci\'on de la organizaci\'on.
