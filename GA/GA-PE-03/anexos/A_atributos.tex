@@ -1,54 +1,46 @@
 \section{Atributos de los requisitos}
 \label{anx:atributos}
-La tabla~\ref{tab:atributos} reúne los atributos de los 24 requisitos derivados de los 20 RU seleccionados. La prioridad MoSCoW se hereda del RU de origen.
+La tabla~\ref{tab:atributos} reúne los atributos de los 20 RU seleccionados. Los once funcionales reciben identificador RF y los cinco no funcionales, RNF; las restricciones y reglas de dominio conservan su código RU.
 
-\textbf{Tipo:} F, funcional; NF, no funcional; R, restricción; D, regla de dominio (se conserva la clasificación de la base). \textbf{Estabilidad:} Alta, respaldada por una entrevista y sin detalles abiertos; Media, comportamiento respaldado con un detalle por precisar o procedente en parte de una propuesta; Baja, depende de un valor propuesto, de una definición ausente o de evidencia única. \textbf{Estado:} ningún requisito se declara aprobado mientras no lo valide el establecimiento. \textbf{Verificable:} S si el enunciado permite una prueba objetiva tal como está escrito, aunque su valor esté pendiente de validación; N en caso contrario.
+\textbf{Tipo:} FR, funcional; NF, no funcional; R, restricción; D, regla de dominio. \textbf{Estabilidad:} Alta, respaldada y sin detalles abiertos; Media, con un detalle por precisar; Baja, con una definición ausente, un valor propuesto o respaldo principalmente interno. \textbf{Estado:} ningún requisito se declara aprobado mientras no lo valide el establecimiento. \textbf{Ver.:} S si existe una prueba concreta; N en caso contrario.
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}c>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}c@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}c>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}c@{}}
 \caption{Tabla de atributos de requisitos}\label{tab:atributos}\\
 \toprule ID & Descripción & Tipo & MoSCoW & Fuente & Estab. & Estado & Ver. \\
 \midrule\endfirsthead
 \toprule ID & Descripción & Tipo & MoSCoW & Fuente & Estab. & Estado & Ver. \\
 \midrule\endhead
 \bottomrule\endfoot
-RF-01\newline RU-01 & Búsqueda por código & F & Must & RC-001; CAJ-01 & Alta & Propuesto & S \\
+RF-01\newline RU-01 & Búsqueda por código & FR & Must & RC-001 (ACTA-ELI-CAJ-01, búsqueda por código) & Alta & Propuesto & S \\
 \addlinespace
-RF-02\newline RU-02 & Filtro por sección o categoría & F & Must & RC-002; CAJ-01 & Alta & Propuesto & S \\
+RF-02\newline RU-02 & Filtro por sección & FR & Must & RC-002 (ACTA-ELI-CAJ-01, ubicación física) & Alta & Propuesto & S \\
 \addlinespace
-RF-03\newline RU-04 & Precisión de términos coloquiales & F & Must & RC-004; CAJ-01 & Alta & Propuesto & S \\
+RF-03\newline RU-04 & Precisión de términos & FR & Must & RC-004 (ACTA-ELI-CAJ-01, nombres coloquiales) & Alta & Propuesto & S \\
 \addlinespace
-RF-04\newline RU-05 & Solicitud de parámetros de bombas & F & Should & RC-005; CAJ-01 & Media & Pendiente: unidades & S \\
+RF-04\newline RU-05 & Parámetros de bombas & FR & Should & RC-005 (ACTA-ELI-CAJ-01, datos para asesorar) & Media & Pendiente de validación & S \\
 \addlinespace
-RF-05\newline RU-05 & Registro de parámetros de bombas & F & Should & RC-005; CAJ-01 & Media & Propuesto & S \\
+RF-05\newline RU-08 & Pedido de producto agotado & FR & Must & RC-008 (ACTA-ELI-CAJ-01, pedido de producto exacto); RC-034 (CJ01, Q-CJ11) & Media & Pendiente de validación & S \\
 \addlinespace
-RF-06\newline RU-13 & Atributos técnicos en pantalla & F & Must & RC-013, RC-014; CAJ-02 & Alta & Propuesto & S \\
+RF-06\newline RU-09 & Sugerencia de complementos & FR & Should & RC-009 (ACTA-ELI-CAJ-01, complementos); RC-016 (ACTA-ELI-CAJ-02, momento de la sugerencia) & Media & Pendiente de validación & S \\
 \addlinespace
-RF-07\newline RU-15 & Existencia por unidad de despacho & F & Must & RC-017, RC-019; ADM-01; BRAIN-03 & Alta & Propuesto & S \\
+RF-07\newline RU-13 & Datos de catálogo & FR & Must & RC-013 (ACTA-ELI-CAJ-02, catálogos); RC-014 (ACTA-ELI-CAJ-02, información en pantalla) & Media & Pendiente de validación & S \\
 \addlinespace
-RF-08\newline RU-14 & Consulta de equivalencias & F & Should & RC-015; CAJ-02 & Baja & Pendiente: atributos & N \\
+RF-08\newline RU-14 & Consulta de equivalencias & FR & Should & RC-015 (ACTA-ELI-CAJ-02, alternativas) & Baja & Pendiente de validación & N \\
 \addlinespace
-RF-09\newline RU-07 & Bloqueo de sustitutos automáticos & R & Must & RC-007; CAJ-01 & Media & Pendiente: quién confirma & S \\
+RF-09\newline RU-15 & Existencia disponible & FR & Must & RC-017 (ACTA-ELI-ADM-01, rotación y stock); RC-018 (ACTA-ELI-ADM-01, ciclos de demanda); RC-019 (ACTA-ELI-ADM-01, unidades de despacho); RC-038 (BRAIN-03) & Media & Propuesto & S \\
 \addlinespace
-RF-10\newline RU-08 & Pedido de producto agotado & F & Must & RC-008; CAJ-01 & Alta & Propuesto & S \\
+RF-10\newline RU-16 & Salida por venta & FR & Must & RC-020 (ACTA-ELI-ADM-01, registro de inventario); RC-022 (ACTA-ELI-ADM-01, facturación y datos) & Media & Pendiente de validación & S \\
 \addlinespace
-RF-11\newline RU-08 & Anticipo opcional del 50\,\% & F & Must & RC-034; Q-CJ11 & Baja & Pendiente: base de cálculo & S \\
+RF-11\newline RU-25 & Venta o proforma & FR & Must & RC-030 (ACTA-ELI-ADM-01, flexibilidad del software); RC-039 (BRAIN-09); RC-041 (BRAIN-13) & Baja & Pendiente de validación & S \\
 \addlinespace
-RF-12\newline RU-09 & Consulta de complementos & F & Should & RC-009, RC-016; CAJ-01, CAJ-02 & Media & Propuesto & S \\
+RU-07 & Sustitutos automáticos & R & Must & RC-007 (ACTA-ELI-CAJ-01, producto agotado) & Media & Pendiente de validación & S \\
 \addlinespace
-RF-13\newline RU-22 & Decisión final del vendedor & D & Must & RC-027; ADM-01 & Alta & Propuesto & S \\
+RU-11 & Impresora existente & R & Must & RC-011 (ACTA-ELI-CAJ-01, impresión) & Media & Pendiente de validación & S \\
 \addlinespace
-RF-14\newline RU-17 & Precio según categoría & D & Must & RC-021; ADM-01 & Alta & Propuesto & S \\
+RU-17 & Precios por categoría y sugeridos & D & Must & RC-021 (ACTA-ELI-ADM-01, precios por categoría); RC-035 (CJ01, Q-CJ12) & Media & Pendiente de validación & S \\
 \addlinespace
-RF-15\newline RU-17 & Precios sugeridos sin cambios & D & Must & RC-035; Q-CJ12 & Media & Pendiente: excepciones & S \\
-\addlinespace
-RF-16\newline RU-25 & Registro de venta & F & Must & RC-039; BRAIN-09 & Media & Propuesto & S \\
-\addlinespace
-RF-17\newline RU-25 & Emisión de proformas & F & Must & RC-039; BRAIN-09 & Media & Propuesto & S \\
-\addlinespace
-RF-18\newline RU-16 & Salida de inventario por venta & F & Must & RC-022; ADM-01 & Media & Pendiente: datos asociados & S \\
-\addlinespace
-RF-19\newline RU-11 & Impresión en equipo existente & R & Must & RC-011; CAJ-01 & Media & Pendiente: modelo & S \\
+RU-22 & Decisión del vendedor & D & Must & RC-027 (ACTA-ELI-ADM-01, límites de la IA) & Alta & Propuesto & S \\
 \addlinespace
 RNF-01\newline RU-03 & Claridad de la interfaz & NF & Should & RC-003; CAJ-01 & Baja & Pendiente: umbral & S \\
 \addlinespace
@@ -63,8 +55,27 @@ RNF-05\newline RU-26 & Datos personales fuera de la IA & NF & Must & RC-040; BRA
 \end{longtable}
 \endgroup
 
-\subsection{Enunciados no funcionales propuestos}
-La tabla~\ref{tab:rnf-ears} fija la redacción en EARS de los requisitos no funcionales. Los valores de 80\,\%, 15 minutos, 2 segundos, 95\,\% y 100 consultas son propuestas nuestras para hacer medible cada condición; no proceden de las entrevistas.
+\subsection{Enunciados no incluidos en el capítulo de requisitos funcionales}
+Las tablas~\ref{tab:otros-ears} y~\ref{tab:rnf-ears} fijan la redacción EARS de las restricciones, reglas de dominio y requisitos no funcionales. Los valores de 80\,\%, 15 minutos, 2 segundos, 95\,\% y 100 consultas son propuestas nuestras para hacer medible cada condición; no proceden de las entrevistas.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.84\linewidth}@{}}
+\caption{Restricciones y reglas de dominio en EARS}\label{tab:otros-ears}\\
+\toprule Origen & Enunciado \\
+\midrule\endfirsthead
+\toprule Origen & Enunciado \\
+\midrule\endhead
+\bottomrule\endfoot
+RU-07 & Mientras no exista una confirmación registrada de que es factible adaptar o instalar el sistema, el sistema deberá mantener ocultas las sugerencias automáticas de productos sustitutos. \\
+\addlinespace
+RU-11 & El sistema deberá imprimir comprobantes y proformas en la impresora de oficina instalada en el local. \\
+\addlinespace
+RU-17 & Mientras una venta o proforma tenga asignada la categoría cliente final, integrador o cliente especial, el sistema deberá calcular los importes con el precio de esa categoría.\par\smallskip El sistema deberá aplicar en ventas y proformas los precios sugeridos registrados, sin modificar su valor. \\
+\addlinespace
+RU-22 & Mientras una sugerencia del módulo de IA no haya sido aceptada expresamente por el vendedor, el sistema deberá mantener sin cambios el detalle de la venta. \\
+\addlinespace
+\end{longtable}
+\endgroup
 
 \begingroup\small\setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.79\linewidth}@{}}
