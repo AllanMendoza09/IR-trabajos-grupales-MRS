@@ -1,1 +1,78 @@
 \section{Requisitos no funcionales}
+\label{sec:ers-rnf}
+Este capítulo especifica las condiciones de calidad que debe cumplir el módulo de asesoría y venta en mostrador. Son cinco requisitos, RNF-01 a RNF-05, que proceden de los cinco requisitos seleccionados con tipo NFR en la base: RU-03, RU-10, RU-12, RU-23 y RU-26. La numeración es consecutiva y sigue el orden de \texttt{id\_base}, la misma convención de los requisitos funcionales. Regulan cuatro aspectos de la atención: que el personal pueda usar la plataforma sin ayuda, que la búsqueda no detenga la conversación con el cliente, que se pueda trabajar con el teclado y que las funciones y los datos personales queden protegidos.
+
+Los agrupamos según las características de ISO/IEC 25010:2023~\cite{iso25010}. La base clasificaba RU-03 y RU-12 como «Usabilidad», nombre que la edición de 2023 sustituye por \emph{capacidad de interacción}; por eso cambia la categoría, pero no la intención del requisito. La sección~\ref{sec:ers-calidad} explica cada atributo y cómo se comprueba.
+
+\subsection{Interpretación de los enunciados}
+\label{subsec:rnf-ears}
+Usamos los mismos dos patrones EARS que en los requisitos funcionales~\cite{mavin2009}. RNF-01 sigue el patrón universal, porque la condición de claridad se exige siempre. Los otros cuatro son dependientes de estado: lo que sigue a «Mientras» indica cuándo se exige la respuesta. En RNF-04, por ejemplo, el sistema deniega el acceso durante todo el tiempo en que no haya una sesión con un rol habilitado, y no solo al iniciar.
+
+Los enunciados coinciden con los del anexo~\ref{anx:atributos}, donde también constan la estabilidad y el estado. La prioridad se hereda del RU de origen, que encabeza la columna de fuente. Las cifras de RNF-01 y RNF-02 son propuestas del equipo para que las condiciones puedan medirse: ninguna persona entrevistada las mencionó y el establecimiento todavía debe aceptarlas.
+
+\subsection{Capacidad de interacción}
+\label{subsec:rnf-interaccion}
+RNF-01 responde a la cajera, que considera poco amigable el sistema actual y pide una interfaz más clara. Como «comprensible e intuitiva» depende de quien la juzgue, medimos si el personal completa sin ayuda las tres tareas centrales del módulo: buscar, consultar la ficha y registrar una venta. RNF-03 procede del vendedor nuevo, que trabaja más rápido sin tocar el ratón. Quitamos el adjetivo «ágil» del enunciado original y conservamos la parte que se puede comprobar. La tabla~\ref{tab:rnf-interaccion} recoge la redacción completa.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.51\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
+\caption{Requisitos no funcionales: capacidad de interacción}\label{tab:rnf-interaccion}\\
+\toprule ID & Enunciado EARS & MoSCoW & Fuente \\
+\midrule\endfirsthead
+\toprule ID & Enunciado EARS & MoSCoW & Fuente \\
+\midrule\endhead
+\bottomrule\endfoot
+RNF-01 & El sistema deberá permitir que al menos el 80\,\% de las tareas de búsqueda, consulta de ficha y registro de venta de una prueba con personal de mostrador se completen sin ayuda, después de una inducción máxima de 15 minutos. & Should & RU-03; RC-003 (ACTA-ELI-CAJ-01, interfaz actual) \\
+\addlinespace
+RNF-03 & Mientras el personal de mostrador realice una consulta o una venta, el sistema deberá permitir completar todos sus pasos usando únicamente el teclado. & Should & RU-12; RC-012 (ACTA-ELI-CAJ-02, operación del mostrador) \\
+\addlinespace
+\end{longtable}
+\endgroup
+
+\subsection{Eficiencia de desempeño}
+\label{subsec:rnf-desempeno}
+La cajera pide una búsqueda «inmediata» y el vendedor nuevo la describe como «instantánea», lo que coincide con la restricción RE-05. Ninguno señala un tiempo. El límite de 2 segundos solo tiene sentido junto con las condiciones de medición, por lo que el enunciado fija también la muestra y la proporción de consultas que deben cumplirlo. Se refiere a la búsqueda por código; no extendemos el valor a la consulta de equivalencias o complementos, que depende de un servicio externo. La tabla~\ref{tab:rnf-desempeno} recoge la redacción completa.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.51\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
+\caption{Requisito no funcional: eficiencia de desempeño}\label{tab:rnf-desempeno}\\
+\toprule ID & Enunciado EARS & MoSCoW & Fuente \\
+\midrule\endfirsthead
+\toprule ID & Enunciado EARS & MoSCoW & Fuente \\
+\midrule\endhead
+\bottomrule\endfoot
+RNF-02 & Mientras el catálogo de prueba acordado esté cargado, el sistema deberá mostrar el resultado de una búsqueda por código en un máximo de 2 segundos en al menos el 95\,\% de 100 consultas. & Must & RU-10; RC-010 (ACTA-ELI-CAJ-01, velocidad de búsqueda) \\
+\addlinespace
+\end{longtable}
+\endgroup
+
+\subsection{Seguridad}
+\label{subsec:rnf-seguridad}
+En RNF-04 los roles proceden del propietario: caja, facturación y ventas necesitan la información y los técnicos de campo no acceden al sistema. RNF-05 tiene un origen distinto. RU-26 nació de una propuesta interna (BRAIN-12) y no de una petición de los entrevistados, aunque RE-03 exige cumplir la Ley Orgánica de Protección de Datos Personales y EXT-01 establece que la consulta al servicio de IA no lleve datos de clientes. RNF-05 cubre ese intercambio, no todas las obligaciones de la ley. La tabla~\ref{tab:rnf-seguridad} recoge la redacción completa.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.51\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
+\caption{Requisitos no funcionales: seguridad}\label{tab:rnf-seguridad}\\
+\toprule ID & Enunciado EARS & MoSCoW & Fuente \\
+\midrule\endfirsthead
+\toprule ID & Enunciado EARS & MoSCoW & Fuente \\
+\midrule\endhead
+\bottomrule\endfoot
+RNF-04 & Mientras la sesión no corresponda a un usuario autenticado con rol de caja, facturación o ventas, el sistema deberá denegar el acceso a las funciones del módulo de asesoría y venta en mostrador. & Must & RU-23; RC-028 (ACTA-ELI-ADM-01, acceso por función) \\
+\addlinespace
+RNF-05 & Mientras prepare una solicitud al servicio de IA, el sistema deberá excluir de ella el nombre, la identificación, el contacto y el historial de compras del cliente. & Must & RU-26; RC-040 (BRAIN-12) \\
+\addlinespace
+\end{longtable}
+\endgroup
+
+\subsection{Restricciones y condiciones abiertas}
+\label{subsec:rnf-abiertas}
+No tratamos como RNF las restricciones RU-07 y RU-11 ni las reglas de dominio RU-17 y RU-22. Limitan qué puede hacer el sistema o con qué equipo, pero no expresan un grado de calidad, y su cumplimiento se observa en un comportamiento concreto: ocultar sustitutos, imprimir en el equipo existente, aplicar un precio o esperar la aceptación del vendedor. Por eso conservan su código RU, se describen en la subsección~\ref{subsec:ers-restricciones} y su redacción EARS consta en la tabla~\ref{tab:otros-ears}.
+
+Quedan cuatro aspectos por confirmar:
+\begin{itemize}
+\item los valores de RNF-01 (80\,\% y 15 minutos) y de RNF-02 (2 segundos, 95\,\% y 100 consultas);
+\item el tamaño y el contenido del catálogo de prueba de RNF-02, así como el equipo en que se medirá, que según RE-04 debería ser la computadora del local;
+\item la denominación de los roles de RNF-04, porque el SRS parcial los reúne en un único rol de mostrador;
+\item los demás controles que exige la protección de datos personales, como los relativos al almacenamiento y la conservación.
+\end{itemize}

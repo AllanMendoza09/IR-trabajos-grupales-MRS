@@ -1,1 +1,85 @@
 \section{Atributos de calidad}
+\label{sec:ers-calidad}
+En este capítulo relacionamos los requisitos no funcionales con el modelo de calidad del producto de ISO/IEC 25010:2023~\cite{iso25010} y explicamos qué significa cada atributo en el mostrador de un local eléctrico. El modelo tiene nueve características, pero no todas son exigencias de este módulo. Distinguimos tres situaciones: atributos establecidos en un RNF, atributos que se derivan de otros requisitos y aspectos que aún no pueden especificarse.
+
+\subsection{Atributos establecidos en los requisitos}
+\label{subsec:calidad-establecidos}
+La tabla~\ref{tab:calidad-correspondencia} asigna a cada RNF una sola subcaracterística principal, la que mejor describe lo que se mide. La última columna indica los requisitos funcionales sobre los que actúa la condición.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}@{}}
+\caption{Correspondencia entre ISO/IEC 25010:2023 y los requisitos}\label{tab:calidad-correspondencia}\\
+\toprule Característica & Subcaracterística & RNF & RF relacionados \\
+\midrule\endfirsthead
+\toprule Característica & Subcaracterística & RNF & RF relacionados \\
+\midrule\endhead
+\bottomrule\endfoot
+Capacidad de interacción & Capacidad de aprendizaje (cl.~3.4.2) & RNF-01 & RF-01, RF-07 y RF-11: las tres tareas de la prueba. \\
+\addlinespace
+Capacidad de interacción & Operabilidad (cl.~3.4.3) & RNF-03 & RF-01, RF-02, RF-03, RF-07 y RF-09 en la consulta; RF-11 en la venta. \\
+\addlinespace
+Eficiencia de desempeño & Comportamiento temporal (cl.~3.2.1) & RNF-02 & RF-01: búsqueda por código. \\
+\addlinespace
+Seguridad & Confidencialidad (cl.~3.6.1) & RNF-04 & RF-01 a RF-11: todas las funciones del módulo. \\
+\addlinespace
+Seguridad & Confidencialidad (cl.~3.6.1) & RNF-05 & RF-06 y RF-08, cuando los complementos o las equivalencias se solicitan al servicio de IA. \\
+\end{longtable}
+\endgroup
+
+\subsubsection{Capacidad de aprendizaje}
+La norma relaciona esta subcaracterística con que determinados usuarios aprendan a usar unas funciones dentro de un tiempo establecido~\cite[cl.~3.4.2]{iso25010}. Es justo lo que plantea RNF-01: tras una inducción de 15 minutos como máximo, el personal debe completar las tareas sin ayuda. En la PVIA interesa sobre todo por el vendedor nuevo, que todavía no domina el catálogo ni los términos locales. Si además tuviera que preguntar cómo se usa la pantalla, la plataforma añadiría una dificultad en lugar de quitarla. La cajera con experiencia conoce los productos, pero también necesita una interfaz más clara que la actual.
+
+\subsubsection{Operabilidad}
+La operabilidad trata de que el producto sea fácil de operar y controlar~\cite[cl.~3.4.3]{iso25010}. En el mostrador se concreta en el teclado: el vendedor escribe el código, revisa la ficha, indica la cantidad y registra la venta mientras atiende a una persona que está delante. RNF-03 exige que ningún paso de ese recorrido obligue a usar el ratón. No prohíbe usarlo ni fija una velocidad de trabajo.
+
+\subsubsection{Comportamiento temporal}
+Esta subcaracterística compara los tiempos de respuesta con lo requerido en unas condiciones determinadas~\cite[cl.~3.2.1]{iso25010}. Entre las 11:00 y las 15:00 la cajera atiende filas de dos a tres personas, de modo que una búsqueda lenta retrasa también a quienes esperan. RNF-02 mide solo el tiempo del sistema, desde que se envía el código hasta que aparece el resultado. No mide la duración de la atención, en la que influyen la explicación del cliente y la asesoría.
+
+\subsubsection{Confidencialidad}
+La confidencialidad implica que los datos solo sean accesibles para quien está autorizado~\cite[cl.~3.6.1]{iso25010}. En el módulo aparece en dos lugares. Dentro del local, RNF-04 reserva las funciones de mostrador a los roles de caja, facturación y ventas. Hacia fuera, RNF-05 impide que la consulta a la IA incluya el nombre, la identificación, el contacto o el historial de compras del cliente. El servicio necesita saber qué bomba se agotó y cuáles son sus atributos; no necesita saber quién la compra. En la misma línea, el modelo de datos de la sección~\ref{sec:modelo-datos} solo guarda una referencia del cliente, sin su nombre ni su contacto.
+
+\subsection{Atributos derivados}
+\label{subsec:calidad-derivados}
+Los siguientes atributos no tienen un RNF propio. Los deducimos de requisitos o restricciones existentes y no añaden obligaciones nuevas:
+\begin{itemize}
+\item \textbf{Autenticidad} (cl.~3.6.5). RNF-04 habla de un «usuario autenticado», por lo que supone comprobar que la persona es quien dice ser. No se especifica el mecanismo.
+\item \textbf{Integridad} (cl.~3.6.2). Al denegar las funciones a los roles no habilitados, RNF-04 evita también que registren o cambien ventas.
+\item \textbf{Autodescriptividad} (cl.~3.4.8). Completar las tareas sin ayuda, como pide RNF-01, requiere que la pantalla ofrezca la información necesaria para continuar.
+\item \textbf{Protección} (\emph{safety}, cl.~3.9). La norma incluye en esta característica evitar estados que pongan en peligro a las personas o los bienes. La cajera no ofrece sustitutos cuando desconoce la capacidad técnica de quien instala. Interpretamos que un equivalente mal elegido o instalado puede causar daños, y que RU-07 y RU-22 reducen ese riesgo: la primera mantiene ocultos los sustitutos sin factibilidad confirmada y la segunda deja la decisión en el vendedor.
+\end{itemize}
+
+\subsection{Aspectos que requieren definición}
+\label{subsec:calidad-abiertos}
+Tres aspectos aparecen en la documentación, pero sin información suficiente para formular un requisito verificable:
+\begin{itemize}
+\item \textbf{Interoperabilidad} (cl.~3.3.2). RU-25 pide compatibilidad con el sistema contable actual. Falta decidir el mecanismo y los datos que se intercambian (ZG-02).
+\item \textbf{Flexibilidad} (cl.~3.8). RU-25 menciona configurabilidad para adaptarse al negocio, sin indicar qué debe poder configurarse. Hasta saberlo tampoco podemos asignarle una subcaracterística.
+\item \textbf{Recuperabilidad} (cl.~3.5.4). Corresponde al respaldo de RU-21, que es \emph{Must} para la plataforma y queda fuera de este módulo.
+\end{itemize}
+No atribuimos al módulo exigencias de mantenibilidad ni de otras subcaracterísticas porque ningún requisito seleccionado las respalda.
+
+\subsection{Verificación de los atributos}
+\label{subsec:calidad-verificacion}
+La tabla~\ref{tab:calidad-verificacion} describe cómo se comprobará cada requisito y qué evidencia debe conservarse. Son pruebas previstas: el módulo todavía no está construido y no disponemos de resultados.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.51\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
+\caption{Procedimiento y evidencia de verificación}\label{tab:calidad-verificacion}\\
+\toprule RNF & Procedimiento y criterio & Evidencia necesaria \\
+\midrule\endfirsthead
+\toprule RNF & Procedimiento y criterio & Evidencia necesaria \\
+\midrule\endhead
+\bottomrule\endfoot
+RNF-01 & Dar una inducción de hasta 15 minutos y pedir a cada participante que busque un producto, consulte su ficha y registre una venta. Se cumple si al menos el 80\,\% de las tareas se completa sin ayuda. & Duración de la inducción y registro por participante y tarea: completada o no, y ayuda solicitada. \\
+\addlinespace
+RNF-02 & Cargar el catálogo de prueba y ejecutar 100 búsquedas por código. Se cumple si al menos 95 muestran el resultado en 2 segundos o menos. & Los 100 tiempos medidos, el tamaño del catálogo y la descripción del equipo. \\
+\addlinespace
+RNF-03 & Desconectar el ratón y recorrer una consulta (CU-01) y una venta (CU-04) completas. Se cumple si ningún paso queda bloqueado. & Lista de pasos con la tecla utilizada y su resultado. \\
+\addlinespace
+RNF-04 & Intentar acceder a las funciones sin sesión, con cada rol habilitado y con un rol no habilitado. Se cumple si solo acceden los roles de caja, facturación y ventas. & Matriz de roles y funciones con el resultado de cada intento. \\
+\addlinespace
+RNF-05 & Atender una venta de un cliente ficticio con datos reconocibles, solicitar equivalencias y complementos, y revisar las solicitudes enviadas. Se cumple si no contienen ninguno de los cuatro tipos de datos. & Copia de las solicitudes enviadas al servicio, obtenida con datos ficticios. \\
+\end{longtable}
+\endgroup
+
+El resultado de RNF-01 debe leerse con cuidado. Si participan solo los dos perfiles entrevistados, habrá seis tareas y será necesario completar cinco, porque cuatro equivalen al 67\,\%. Una muestra tan pequeña sirve para decidir sobre este establecimiento, no para generalizar a otros locales de Quevedo.
