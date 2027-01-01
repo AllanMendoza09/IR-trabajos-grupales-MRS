@@ -1,0 +1,45 @@
+\documentclass[10pt,onecolumn]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={GA-TL-04 | Taller de atributos y estructura del ERS según IEEE 29148},
+  pdfauthor={Equipo MRS},
+  pdfsubject={Caso Agroinsumos La Guaba}
+}
+
+\begin{document}
+\thispagestyle{empty}
+{\centering
+  {\large\bfseries GA-TL-04 --- Taller de atributos y estructura del ERS según IEEE 29148\par}
+  \vspace{3pt}
+  {\small\textbf{Caso Agroinsumos La Guaba} \quad UTEQ \textperiodcentered{} ISR-401 \textperiodcentered{} 4.º nivel, paralelo B \quad Entrega 2 de enero de 2027\par}
+  {\small\textbf{Equipo MRS} \quad Mendoza Palma Allan Jeremy, Rochina Rochina Freddy David y Sánchez Centeno Roselyn Andreina\par}
+  {\footnotesize Estructura del ERS~\cite{iso29148} \quad Modelo de calidad del producto~\cite{iso25010}\par}
+}
+
+\IfFileExists{secciones/01_secciones_ers.tex}
+  {\input{secciones/01_secciones_ers}}{}
+\IfFileExists{secciones/02_requisitos_ocho_atributos.tex}
+  {\input{secciones/02_requisitos_ocho_atributos}}{}
+\IfFileExists{secciones/03_rnf_iso25010.tex}
+  {\input{secciones/03_rnf_iso25010}}{}
+\IfFileExists{secciones/04_requisitos_ears.tex}
+  {\input{secciones/04_requisitos_ears}}{}
+\IfFileExists{secciones/05_por_confirmar_conflictos.tex}
+  {\input{secciones/05_por_confirmar_conflictos}}{}
+\IfFileExists{secciones/06_declaracion_ia.tex}
+  {\input{secciones/06_declaracion_ia}}{}
+
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+\end{document}
