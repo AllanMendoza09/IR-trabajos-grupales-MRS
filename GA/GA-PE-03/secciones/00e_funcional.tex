@@ -1,2 +1,34 @@
-\subsection{Modelado funcional}
+\subsection{Modelado funcional: DFD, balanceo y diagramas de actividades}
 \label{sec:funcional}
+
+Para representar de forma estructurada y complementaria cómo se transforman los datos y cómo fluyen las operaciones del sistema, se adoptan los fundamentos de los Diagramas de Flujo de Datos (DFD), sus reglas de balanceo y los diagramas de actividades de UML~\cite{aguila2022fundamentos}.
+
+\subsubsection{Diagramas de Flujo de Datos (DFD)}
+De acuerdo con del Águila Cano~\cite{aguila2022fundamentos}, un DFD es un diagrama en forma de red que muestra cómo fluyen los datos a través de la secuencia de pasos de procesamiento y las transformaciones que se aplican desde la entrada hasta la salida, además de describir las conexiones con el entorno. El modelo se construye de forma descendente (\textit{top-down}):
+\begin{itemize}
+    \item \textbf{Diagrama de contexto (nivel 0):} delimita la frontera entre el sistema y el mundo exterior, definiendo sus interfaces mediante un único proceso (caja negra) y las entidades externas que representan la procedencia y el destino de los datos.
+    \item \textbf{Diagrama de conjunto:} descompone el sistema en sus funciones principales mediante procesos conceptualmente independientes entre sí.
+    \item \textbf{Niveles de detalle:} se descomponen sucesivamente en forma de árbol (por lo general al menos tres niveles) para facilitar la comprensión y el mantenimiento.
+\end{itemize}
+
+Los cuatro elementos básicos de la notación DFD son:
+\begin{enumerate}
+    \item \textbf{Flujos de datos:} flechas (preferentemente horizontales) con un nombre significativo y conciso que indican la dirección en que viaja la información; no crean ni destruyen datos.
+    \item \textbf{Procesos:} transformaciones de datos de entrada en salida (cálculo/transformación, verificación/filtro o distribución). Se nombran con un verbo activo seguido de un objeto y un número de referencia ligado a su nivel.
+    \item \textbf{Entidades externas:} origen o destino de la información fuera de los límites del sistema (en singular). No se comunican directamente entre sí dentro del diagrama.
+    \item \textbf{Almacenes de datos:} información en reposo que no puede crear, destruir ni transformar datos por sí misma, ni conectarse directamente con otro almacén o entidad externa.
+\end{enumerate}
+
+\subsubsection{Estructura de niveles y balanceo}
+Siguiendo el enfoque \textit{top-down}~\cite{aguila2022fundamentos}, el proceso del diagrama de contexto corresponde al proceso 0, y su descomposición da origen al diagrama de conjunto (diagrama 0) con procesos numerados $1, 2, 3, \dots$; los diagramas hijos de nivel 1 se numeran de forma continua respecto al proceso origen (por ejemplo, $3.1, 3.2, 3.3$), y así sucesivamente ($m.n.p$). Para mantener la claridad visual sin generar demasiados niveles, se recomienda mantener $7 \pm 2$ procesos por página.
+
+La regla fundamental de \textbf{balanceo} establece que un proceso padre y su diagrama hijo deben mantener exactamente las mismas entradas y salidas, admitiendo únicamente excepciones documentadas en el diccionario de datos (DD), tales como flujos de error/excepción o descomposiciones paralelas~\cite{aguila2022fundamentos}.
+
+\subsubsection{Diagramas de actividades}
+En UML, un diagrama de actividades se emplea para modelar el flujo de trabajo desde un punto de inicio hasta un punto final, detallando las secuencias de ejecución, las rutas de decisión y las posibles ejecuciones en paralelo~\cite{aguila2022fundamentos}. Su notación básica comprende:
+\begin{itemize}
+    \item \textbf{Nodos de inicio y fin:} marcan el comienzo y la terminación del flujo de trabajo, junto con el \textit{control de flujo} (flechas) que enlaza cada acción.
+    \item \textbf{Acciones y nodos de objeto:} representan las actividades ejecutadas y los objetos intercambiados durante el proceso, apoyados opcionalmente por notas aclaratorias.
+    \item \textbf{\textit{Decision} y \textit{Merge}:} el rombo de \textit{decisión} bifurca el flujo hacia rutas alternativas según condiciones, mientras que \textit{merge} reúne flujos alternativos en uno solo.
+    \item \textbf{\textit{Fork} y \textit{Join}:} las barras de sincronización permiten dividir (\textit{fork}) una ruta en ejecuciones paralelas y volver a sincronizarlas (\textit{join}) antes de continuar.
+\end{itemize}
