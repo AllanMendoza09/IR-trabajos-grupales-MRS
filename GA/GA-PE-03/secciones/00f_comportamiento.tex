@@ -1,2 +1,15 @@
 \subsection{Modelado del comportamiento}
 \label{sec:comportamiento}
+Los modelos de datos y de funciones indican qué información conserva la PVIA y cómo la transforma, pero no en qué orden ocurre ni cuándo deja de ser válida una operación. En el mostrador ese orden importa: una venta no debe confirmarse sin existencias suficientes ni descontarse dos veces. Por eso describimos el registro de la venta desde tres puntos de vista complementarios.
+
+\subsubsection{Diagrama de actividades}
+El diagrama de actividades representa el flujo de trabajo: acciones, decisiones, caminos concurrentes y objetos que pasan de una acción a otra. Las particiones asignan cada acción a su responsable, y los nodos de bifurcación y unión señalan las acciones que no dependen entre sí. Lo usamos para integrar en una sola vista el flujo principal, los alternos y las excepciones de CU-04.
+
+\subsubsection{Máquina de estados}
+Una máquina de estados describe las situaciones por las que pasa un objeto y los eventos que lo llevan de una a otra. Escribimos cada transición como \emph{evento [condición] / acción}: el evento la dispara, la condición la permite y la acción es la respuesta asociada. La aplicamos a \emph{Documento}, cuyo atributo \emph{estado} distingue el avance de la operación.
+
+\subsubsection{Estados compuestos}
+Harel propuso los \emph{statecharts} como una extensión de los diagramas de estados convencionales que incorpora jerarquía, concurrencia y comunicación~\cite{harel1987}. La jerarquía permite agrupar varios estados dentro de otro, de modo que una transición que sale del estado contenedor vale para todos sus subestados. En nuestro modelo, \emph{En preparación} reúne la captura, la valoración y la revisión del detalle, y una sola transición expresa que la atención puede cancelarse desde cualquiera de ellas.
+
+\subsubsection{Diagrama de secuencia}
+El diagrama de secuencia ordena en el tiempo los mensajes que intercambian los participantes de un escenario. Los fragmentos combinados expresan alternativas (\emph{alt}) y repeticiones (\emph{loop}). Lo usamos para mostrar qué pide la PVIA al sistema contable y a la impresora durante una venta, y en qué momento lo hace.
