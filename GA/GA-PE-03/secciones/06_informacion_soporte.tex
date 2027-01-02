@@ -1,1 +1,23 @@
 \section{Información de soporte}
+\label{sec:informacion-soporte}
+
+El numeral 9.6.20 de ISO/IEC/IEEE 29148:2018 contempla como información de soporte, entre otros elementos, formatos de entrada y salida de ejemplo y antecedentes que ayuden a quienes leen la especificación, y pide declarar de forma explícita si esa información forma parte de los requisitos~\cite[cl.~9.6.20]{iso29148}. En este capítulo identificamos el material de apoyo de nuestra ERS y precisamos su carácter.
+
+\subsection{Anexos}
+\label{subsec:soporte-anexos}
+\begin{itemize}
+\item El anexo~\ref{anx:atributos} reúne los atributos de los 20 requisitos seleccionados y la redacción EARS de las restricciones, las reglas de dominio y los requisitos no funcionales.
+\item El anexo~\ref{anx:defectos} documenta la revisión de calidad de los requisitos y las correcciones propuestas.
+\item El anexo~\ref{anx:diagramas} se destina a los diagramas y al alcance de sus vistas.
+\item El último anexo registra las referencias de trabajo y la declaración de uso de inteligencia artificial.
+\end{itemize}
+
+\subsection{Archivos de datos y modelos}
+\label{subsec:soporte-archivos}
+En la carpeta \texttt{datos/} conservamos la selección de requisitos (\texttt{requisitos\_base.csv}), los requisitos funcionales y no funcionales en EARS (\texttt{requisitos\_ers.csv}), el diccionario y los vínculos del modelo de datos (\texttt{entidades.csv} y \texttt{relaciones.csv}), la correspondencia de los requisitos con entidades y procesos (\texttt{coherencia.csv}) y el registro de inconsistencias resueltas o abiertas (\texttt{inconsistencias.csv}).
+
+En \texttt{modelos/} se encuentran las fuentes editables del modelo entidad--relación y de los diagramas de flujo de datos (\texttt{er.drawio}, \texttt{dfd0.drawio} y \texttt{dfd1.drawio}), elaboradas en draw.io, y la del diagrama de clases (\texttt{clases.mdj}), en StarUML. Sus exportaciones se guardan en \texttt{figuras/}.
+
+\subsection{Relación con los requisitos}
+\label{subsec:soporte-caracter}
+Forma parte de los requisitos la redacción EARS de las restricciones y reglas de dominio incluida en el anexo~\ref{anx:atributos}, porque no se repite como requisito en los capítulos de requisitos funcionales y no funcionales. El enunciado de los requisitos funcionales es el del capítulo~\ref{sec:ers-rf} y el de los no funcionales, el de la sección~\ref{sec:ers-rnf}. Los demás anexos, archivos, modelos y figuras son material de apoyo y no añaden obligaciones al sistema. Ante una discrepancia, revisamos la fuente del requisito y corregimos el material afectado.
