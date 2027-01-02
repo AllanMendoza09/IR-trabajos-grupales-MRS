@@ -1,1 +1,133 @@
 \section{Modelo de comportamiento}
+Modelamos el registro de la venta en mostrador (CU-04), porque reúne la verificación de existencias, la consulta de precios (CU-10), la comunicación contable y la emisión del comprobante. Los códigos RF, RNF y RU remiten a esta ERS; los pasos, alternativas (A) y excepciones (E), a la especificación de CU-04 de FORM-TL-03.
+
+\subsection{Diagrama de actividades}
+\subsubsection*{Descripción y propósito}
+El diagrama de la figura~\ref{fig:actividades} recorre CU-04 desde el inicio del registro hasta el cierre de la atención. Su propósito es mostrar quién realiza cada acción y qué condiciones impiden confirmar una venta.
+
+\subsubsection*{Elementos principales}
+Distinguimos cuatro particiones: personal de mostrador, PVIA, sistema contable y de facturación, e impresora. La recuperación de los datos de catálogo y la verificación de existencias se bifurcan y se unen antes de continuar; modelarlas en paralelo es una decisión nuestra, ya que CU-04 las reúne en un mismo paso sin fijar un orden. El objeto \emph{Documento} cambia de estado a medida que avanza el flujo, y el comprobante pasa de la PVIA a la impresora. Para evitar cruces, usamos conectores identificados con letras: el flujo continúa en el conector que lleva la misma letra. La tabla~\ref{tab:actividades} indica el origen de cada elemento.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.62\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
+\caption{Elementos del diagrama de actividades y su origen}\label{tab:actividades}\\
+\toprule Acción o decisión & Origen \\
+\midrule\endfirsthead
+\toprule Acción o decisión & Origen \\
+\midrule\endhead
+\bottomrule\endfoot
+Iniciar registro e indicar categoría de precio & CU-04, paso 1; RU-17; RNF-04 \\
+Incorporar artículos y cantidades & CU-04, paso 2; RF-11 \\
+¿Solicita complementos? Sugerir y aceptar o descartar & A1; RF-06; RU-22 \\
+Recuperar datos de catálogo y verificar existencias & Paso 3; RF-09 \\
+¿Existencias suficientes? Informar disponibilidad & E1; RF-09 \\
+Consultar y entregar precio vigente (CU-10) & Paso 4; RU-17 \\
+¿Precio disponible? Informar, reintentar o corregir categoría & E2, E3; RU-17 \\
+Calcular subtotal y total & Paso 5 \\
+Revisar detalle; corregir categoría, cantidad o artículo & Paso 6; A2, A3 \\
+Confirmar registro & Paso 7; RF-11 \\
+¿Operación repetida o existencias insuficientes al confirmar? & E1, E7 \\
+Registrar venta y descontar existencias una sola vez & Paso 8; RF-10 \\
+Comunicar venta y confirmar recepción & Paso 9 \\
+Conservar pendiente, reintentar, verificar estado, conciliar o anular & E4 \\
+Generar comprobante e imprimir & Paso 10; RU-11 \\
+Conservar para reimpresión o reintentar & E5 \\
+Entregar comprobante o acordar su entrega & Paso 11; A4 \\
+Cancelar y descartar el detalle & E6 \\
+\end{longtable}
+\endgroup
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figuras/actividades.png}
+\caption{Diagrama de actividades de CU-04, Registrar venta en mostrador}
+\label{fig:actividades}
+\end{figure}
+
+\subsection{Máquina de estados}
+\subsubsection*{Descripción y propósito}
+La figura~\ref{fig:estados} presenta el ciclo de vida de \emph{Documento}. La elegimos porque, entre \emph{Documento}, \emph{Pedido}, \emph{Consulta} y \emph{ConfirmacionFactibilidad}, es la única con un atributo de estado en el modelo de datos. El modelo precisa qué operaciones admite un documento en cada momento.
+
+\subsubsection*{Elementos principales}
+El estado compuesto \emph{En preparación} tiene tres subestados: \emph{Capturando detalle}, \emph{Valorando} y \emph{En revisión}. Los demás estados son \emph{Pendiente de comunicación}, \emph{Consolidada}, \emph{Impresión pendiente}, \emph{Comprobante emitido}, \emph{Anulada} y \emph{Proforma registrada}. Los nombres de los estados son decisiones de modelado derivadas de los flujos de CU-04. Para la proforma solo representamos su registro, respaldado por RF-11, porque no contamos con la especificación detallada de CU-05.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.05\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.54\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}@{}}
+\caption{Transiciones de la máquina de estados de Documento}\label{tab:estados}\\
+\toprule N.º & Origen y destino & Evento [condición] / acción & Sustento \\
+\midrule\endfirsthead
+\toprule N.º & Origen y destino & Evento [condición] / acción & Sustento \\
+\midrule\endhead
+\bottomrule\endfoot
+T1 & Inicial a En preparación & iniciarRegistro [sesión con permiso de venta] / crear documento & Paso 1; RNF-04 \\
+T2 & Inicial interno a Capturando detalle & entrada al estado compuesto & Paso 2 \\
+T3 & Capturando detalle a Valorando & solicitarValoración [hay líneas con cantidad positiva] / verificar existencias y consultar precios & Pasos 3 y 4 \\
+T4 & Valorando a Capturando detalle & valoraciónFallida [sin existencias, sin precio o sin respuesta] / informar causa & E1, E2, E3 \\
+T5 & Valorando a En revisión & valoraciónCompleta [existencias y precios disponibles] / calcular importes & Paso 5; RU-17 \\
+T6 & En revisión a Capturando detalle & corregirDetalle [cantidad o artículo erróneo] / actualizar líneas & A3 \\
+T7 & En revisión a Valorando & cambiarCategoría [categoría errónea] / recalcular importes & A2 \\
+T8 & En preparación a Final & cancelar [sin confirmar] / descartar detalle & E6 \\
+T9 & En revisión a Capturando detalle & confirmar [tipo venta y existencias insuficientes] / informar disponibilidad & E1 \\
+T10 & En revisión a Pendiente de comunicación & confirmar [tipo venta, existencias suficientes y referencia de cliente] / registrar y descontar una vez & Paso 8; RF-10 \\
+T11 & En revisión a Proforma registrada & confirmar [tipo proforma] / registrar sin descontar existencias & RF-11; RF-10 \\
+T12 & Pendiente de comunicación, a sí mismo & reintentar [sin confirmación] / reenviar con el mismo identificador & E4 \\
+T13 & Pendiente de comunicación a Consolidada & comunicaciónConfirmada [venta registrada en contabilidad] / consolidar & Paso 9; E4 \\
+T14 & Pendiente de comunicación a Anulada & solicitarCancelación [verificado que no se registró] / revertir descuento una vez & E4 \\
+T15 & Consolidada a Comprobante emitido & generarComprobante [impresora disponible] / imprimir & Paso 10 \\
+T16 & Consolidada a Impresión pendiente & generarComprobante [impresora no disponible] / conservar comprobante & E5 \\
+T17 & Impresión pendiente a Comprobante emitido & reintentarImpresión [impresora disponible] / imprimir & E5 \\
+T18 & Impresión pendiente a Final & cerrarAtención [impresión no resuelta] / mantener impresión pendiente & E5 \\
+T19 & Comprobante emitido a Final & cerrarAtención [comprobante entregado o entrega acordada] / cerrar & Paso 11; A4 \\
+T20 & Anulada a Final & cerrarAtención [descuento revertido] / cerrar & E4 \\
+T21 & Proforma registrada a Final & cerrarAtención [proforma guardada] / cerrar & RF-11 \\
+\end{longtable}
+\endgroup
+
+Una confirmación repetida con el mismo identificador no genera otro registro ni otro descuento (E7). Si el resultado de la comunicación es incierto, el documento permanece en \emph{Pendiente de comunicación}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figuras/estados.png}
+\caption{Máquina de estados de la entidad Documento}
+\label{fig:estados}
+\end{figure}
+
+\subsection{Diagrama de secuencia}
+\subsubsection*{Descripción y propósito}
+La figura~\ref{fig:secuencia} muestra el escenario principal de CU-04, con precios disponibles y comunicación contable confirmada. Su propósito es precisar el orden de los intercambios entre la PVIA y su entorno.
+
+\subsubsection*{Elementos principales}
+Intervienen cuatro líneas de vida: personal de mostrador (A-01), PVIA, sistema contable (A-08) e impresora (A-09). Un fragmento \emph{loop} incorpora los artículos y otro consulta el precio de cada línea. El fragmento \emph{alt} separa la confirmación con existencias suficientes de la confirmación rechazada.
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.62\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}@{}}
+\caption{Mensajes del diagrama de secuencia}\label{tab:secuencia}\\
+\toprule N.º & Mensaje (emisor a receptor) & Sustento \\
+\midrule\endfirsthead
+\toprule N.º & Mensaje (emisor a receptor) & Sustento \\
+\midrule\endhead
+\bottomrule\endfoot
+1 & iniciarRegistro(categoría), personal a PVIA & Paso 1; RU-17 \\
+2 & \emph{loop} [quedan artículos]: incorporarArtículo(código, cantidad), personal a PVIA & Paso 2; RF-11 \\
+3 & verificarCatálogoYExistencias(), PVIA a sí misma & Paso 3; RF-09 \\
+4 & \emph{loop} [por cada línea]: consultarPrecio(código, categoría), PVIA a contable & Paso 4; CU-10 \\
+5 & precioVigente, contable a PVIA (dentro del mismo \emph{loop}) & Paso 4; RU-17 \\
+6 & detalle(subtotal, total), PVIA a personal & Pasos 5 y 6 \\
+7 & confirmarRegistro(), personal a PVIA & Paso 7 \\
+8 & \emph{alt} [existencias suficientes]: registrarVentaYDescontar(), PVIA a sí misma & Paso 8; RF-10 \\
+9 & comunicarVenta(identificador, datos), PVIA a contable & Paso 9 \\
+10 & comunicaciónConfirmada, contable a PVIA & Paso 9 \\
+11 & imprimirComprobante(), PVIA a impresora & Paso 10; RU-11 \\
+12 & comprobanteImpreso, impresora a PVIA & Paso 10 \\
+13 & ventaRegistrada(identificador), PVIA a personal & Pasos 8 a 10 \\
+14 & entregarComprobanteYCerrar(), personal a sí mismo & Paso 11 \\
+15 & \emph{alt} [else]: informarDisponibilidad(), PVIA a personal & E1 \\
+\end{longtable}
+\endgroup
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figuras/secuencia.png}
+\caption{Diagrama de secuencia del escenario principal de CU-04}
+\label{fig:secuencia}
+\end{figure}
