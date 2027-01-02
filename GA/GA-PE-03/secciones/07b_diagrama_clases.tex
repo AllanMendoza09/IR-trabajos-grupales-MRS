@@ -1,0 +1,129 @@
+\subsection{Diagrama de clases}
+\label{subsec:clases}
+El diagrama de clases describe la estructura y las responsabilidades del módulo de asesoría y venta en mostrador. Lo derivamos del modelo entidad--relación: cada entidad EN-01 a EN-14 da lugar a una clase, de modo que obtenemos catorce clases, diez ordinarias y cuatro de asociación. No duplicamos las entidades asociativas como clases adicionales. A los atributos del modelo de datos añadimos operaciones con sus parámetros y tipos de retorno. Los atributos son privados y las operaciones, públicas.
+
+\subsubsection{Clases, atributos y operaciones}
+En la tabla~\ref{tab:clases}, el signo de interrogación indica un atributo opcional. Entre corchetes anotamos el requisito, caso de uso, restricción o regla de dominio que respalda cada operación.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.51\linewidth}@{}}
+\caption{Clases del módulo y sus operaciones}\label{tab:clases}\\
+\toprule Clase & Atributos & Operaciones \\
+\midrule\endfirsthead
+\toprule Clase & Atributos & Operaciones \\
+\midrule\endhead
+\bottomrule\endfoot
+EN-01\newline\textbf{\-Categoria\allowbreak{}Producto} & $-$id\_\allowbreak{}categoria: Integer\newline $-$nombre: String & $+$filtrarProductos(): List\textless{}Producto\textgreater{} [RF-02]\newline $+$registrarCategoria(nombre: String): void [CU-06] \\
+\addlinespace
+EN-02\newline\textbf{\allowbreak{}Producto} & $-$codigo: String\newline $-$nombre: String\newline $-$marca: String ?\newline $-$percha: String ?\newline $-$modelo: String ?\newline $-$potencia\_\allowbreak{}hp: BigDecimal ?\newline $-$largo: BigDecimal ?\newline $-$ancho: BigDecimal ?\newline $-$alto: BigDecimal ?\newline $-$unidad\_\allowbreak{}dimension: String ?\newline $-$especificacion: String ?\newline $-$unidad\_\allowbreak{}despacho: String\newline $-$existencia: BigDecimal & $+$coincideCodigo(codigo: String): Boolean [RF-01]\newline $+$obtenerDatosCatalogo(): String [RF-07]\newline $+$consultarExistencia(): BigDecimal [RF-09] \\
+\addlinespace
+EN-03\newline\textbf{TerminoLocal} & $-$id\_\allowbreak{}termino: Integer\newline $-$expresion: String & $+$esAmbiguo(): Boolean [RF-03]\newline $+$obtenerProductosAsociados(): List\textless{}Producto\textgreater{} [RF-03] \\
+\addlinespace
+EN-04\newline\textbf{\allowbreak{}ProductoTermino} & Sin atributos propios & $+$registrarAsociacion(): void [CU-06]\newline $+$obtenerProducto(): Producto [RF-03] \\
+\addlinespace
+EN-05\newline\textbf{Complemento} & Sin atributos propios & $+$registrarComplemento(): void [CU-06]\newline $+$obtenerProductoComplemento(): Producto [RF-06] \\
+\addlinespace
+EN-06\newline\textbf{Consulta} & $-$id\_\allowbreak{}consulta: Long\newline $-$uso\_\allowbreak{}previsto: String ?\newline $-$ubicacion\_\allowbreak{}equipo: String ?\newline $-$no\_\allowbreak{}sustituir: Boolean ? & $+$requiereAclaracion(): Boolean [RF-03]\newline $+$registrarAclaracion(uso: String, ubicacion: String): void [RF-03]\newline $+$registrarNoSustitucion(): void [CU-03, paso 7] \\
+\addlinespace
+EN-07\newline\textbf{AsesoriaBomba} & $-$fuente\_\allowbreak{}succion: String ?\newline $-$altura: BigDecimal ?\newline $-$distribucion: String ?\newline $-$consumo: BigDecimal ?\newline $-$volumen\_\allowbreak{}agua: BigDecimal ?\newline $-$potencia\_\allowbreak{}hp: BigDecimal ? & $+$registrarParametros(fuente: String, altura: BigDecimal, distribucion: String, consumo: BigDecimal, volumen: BigDecimal, potencia: BigDecimal): void [RF-04]\newline $+$obtenerParametros(): AsesoriaBomba [RF-04] \\
+\addlinespace
+EN-08\newline\textbf{Confirmacion\-Factibilidad} & $-$id\_\allowbreak{}confirmacion: Long\newline $-$fecha\_\allowbreak{}hora: DateTime\newline $-$factible: Boolean & $+$registrarEvaluacion(factible: Boolean, fechaHora: DateTime): void [RU-07]\newline $+$permiteSugerencia(): Boolean [RU-07] \\
+\addlinespace
+EN-09\newline\textbf{Pedido} & $-$id\_\allowbreak{}pedido: Long\newline $-$cantidad: BigDecimal\newline $-$plazo\_\allowbreak{}horas: BigDecimal\newline $-$importe\_\allowbreak{}base: BigDecimal ?\newline $-$anticipo: BigDecimal ? & $+$registrarSolicitud(cantidad: BigDecimal, plazoHoras: BigDecimal): void [RF-05]\newline $+$registrarAnticipo(importeBase: BigDecimal): void [RF-05] \\
+\addlinespace
+EN-10\newline\textbf{\-CategoriaCliente} & $-$id\_\allowbreak{}categoria\_\allowbreak{}cliente: Integer\newline $-$nombre: String & $+$consultarPrecios(codigo: String): BigDecimal [CU-10]\newline $+$esCategoriaValida(): Boolean [RU-17] \\
+\addlinespace
+EN-11\newline\textbf{Precio\-Categoria} & $-$precio\_\allowbreak{}vigente: BigDecimal & $+$obtenerPrecioVigente(): BigDecimal [CU-10]\newline $+$tienePrecioVigente(): Boolean [CU-04, excepción E2] \\
+\addlinespace
+EN-12\newline\textbf{\-Documento} & $-$id\_\allowbreak{}documento: Long\newline $-$tipo: String\newline $-$fecha\_\allowbreak{}hora: DateTime\newline $-$ref\_\allowbreak{}cliente: String ?\newline $-$estado: String & $+$asignarCategoria(categoria: CategoriaCliente): void [CU-04, paso 1]\newline $+$agregarLinea(producto: Producto, cantidad: BigDecimal): DetalleDocumento [CU-04, paso 2]\newline $+$calcularTotal(): BigDecimal [CU-04, paso 5]\newline $+$confirmarVenta(): Boolean [CU-04, pasos 7 y 8; RF-10] \\
+\addlinespace
+EN-13\newline\textbf{Detalle\-Documento} & $-$numero\_\allowbreak{}linea: Integer\newline $-$cantidad: BigDecimal\newline $-$unidad\_\allowbreak{}aplicada: String\newline $-$precio\_\allowbreak{}aplicado: BigDecimal ? & $+$calcularSubtotal(): BigDecimal [CU-04, paso 5]\newline $+$modificarCantidad(cantidad: BigDecimal): void [CU-04, alternativo A3] \\
+\addlinespace
+EN-14\newline\textbf{Salida\-Inventario} & $-$fecha\_\allowbreak{}hora: DateTime & $+$registrar(fechaHora: DateTime): void [RF-10]\newline $+$obtenerProductosDescontados(): List\textless{}DetalleDocumento\textgreater{} [RF-10] \\
+\addlinespace
+\end{longtable}
+\endgroup
+
+Las operaciones respaldadas solo por CU-06 (registrar categorías, asociaciones de términos y complementos) corresponden al mantenimiento del catálogo, externo a la atención de mostrador. CU-06 figura en FORM-TL-03 sin especificación detallada, por lo que este respaldo debe precisarse, especialmente para los complementos. Las operaciones derivadas de RU-07 y RU-17 expresan una restricción y una regla de dominio, no requisitos funcionales.
+
+\subsubsection{Clases de asociación}
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.62\linewidth}@{}}
+\caption{Resolución UML de las relaciones muchos a muchos}\label{tab:clases-asoc}\\
+\toprule Relación & Clase de asociación & Extremos y multiplicidades \\
+\midrule\endfirsthead
+\toprule Relación & Clase de asociación & Extremos y multiplicidades \\
+\midrule\endhead
+\bottomrule\endfoot
+MN-01 & Producto\-Termino & TerminoLocal (0..*) y Producto (0..*) \\
+\addlinespace
+MN-02 & Complemento & Producto (0..*) y Producto (0..*) \\
+\addlinespace
+MN-03 & Precio\-Categoria & Producto (0..*) y CategoriaCliente (0..*) \\
+\addlinespace
+MN-04 & Detalle\-Documento & Documento (0..*) y Producto (0..*) \\
+\addlinespace
+\end{longtable}
+\endgroup
+
+En MN-02 los dos extremos son Producto, con los roles principal y complemento. En MN-04 el extremo Producto no es único, porque un mismo artículo puede figurar en varias líneas de un documento; cada línea se distingue con su número. Un documento en edición puede no tener líneas, pero al emitirlo o confirmarlo exigimos al menos una.
+
+\subsubsection{Correspondencia con el modelo entidad--relación}
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}@{}}
+\caption{Entidades, clases y vínculos representados}\label{tab:clases-er}\\
+\toprule Entidad & Clase & Tipo de clase & Relaciones \\
+\midrule\endfirsthead
+\toprule Entidad & Clase & Tipo de clase & Relaciones \\
+\midrule\endhead
+\bottomrule\endfoot
+EN-01 & CategoriaProducto & Ordinaria & R-01 \\
+\addlinespace
+EN-02 & Producto & Ordinaria & R-01, R-07, R-10 \\
+\addlinespace
+EN-03 & TerminoLocal & Ordinaria & R-06 \\
+\addlinespace
+EN-04 & ProductoTermino & De asociación & MN-01 \\
+\addlinespace
+EN-05 & Complemento & De asociación & MN-02 \\
+\addlinespace
+EN-06 & Consulta & Ordinaria & R-06, R-07, R-08, R-09 \\
+\addlinespace
+EN-07 & AsesoriaBomba & Ordinaria & R-08 \\
+\addlinespace
+EN-08 & ConfirmacionFactibilidad & Ordinaria & R-09 \\
+\addlinespace
+EN-09 & Pedido & Ordinaria & R-10 \\
+\addlinespace
+EN-10 & CategoriaCliente & Ordinaria & R-13 \\
+\addlinespace
+EN-11 & PrecioCategoria & De asociación & MN-03 \\
+\addlinespace
+EN-12 & Documento & Ordinaria & R-13, R-16 \\
+\addlinespace
+EN-13 & DetalleDocumento & De asociación & MN-04 \\
+\addlinespace
+EN-14 & SalidaInventario & Ordinaria & R-16 \\
+\addlinespace
+\end{longtable}
+\endgroup
+
+Las relaciones R-02 y R-03 forman la asociación MN-01; R-04 y R-05, MN-02; R-11 y R-12, MN-03; y R-14 y R-15, MN-04. Las demás relaciones se representan como asociaciones directas.
+
+La representación cambia en los siguientes aspectos:
+\begin{itemize}
+\item Las claves foráneas desaparecen como atributos, porque las asociaciones ya expresan el vínculo. Las claves primarias propias se marcan como identificadores; las claves compartidas de AsesoriaBomba y SalidaInventario quedan representadas por su asociación.
+\item Los tipos INTEGER, BIGINT, TEXT, NUMERIC, BOOLEAN y TIMESTAMP pasan a Integer, Long, String, BigDecimal, Boolean y DateTime.
+\item Un atributo que admite nulo se representa con multiplicidad 0..1.
+\item Usamos composición solo en Consulta--AsesoriaBomba y Documento--SalidaInventario, que son relaciones identificadoras cuya parte depende del todo. Las demás se mantienen como asociaciones.
+\end{itemize}
+
+La figura~\ref{fig:clases} presenta el diagrama completo.
+
+\begin{figure}[!p]
+\centering
+\includegraphics[angle=90,width=\linewidth,height=.9\textheight,keepaspectratio]{figuras/clases.png}
+\caption{Diagrama de clases del módulo de asesoría y venta en mostrador. Elaboración del equipo MRS a partir del modelo entidad--relación.}
+\label{fig:clases}
+\end{figure}
+\FloatBarrier
