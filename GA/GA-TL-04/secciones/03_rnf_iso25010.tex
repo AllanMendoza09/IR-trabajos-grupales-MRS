@@ -1,2 +1,18 @@
 \section{Requisitos no funcionales según ISO/IEC 25010}
 \label{sec:rnf}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.07}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.078\linewidth}>{\raggedright\arraybackslash}p{.246\linewidth}>{\raggedright\arraybackslash}p{.144\linewidth}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.102\linewidth}@{}}
+\toprule
+ID & Requisito & Característica~\cite{iso25010} & Métrica & Criterio de verificación & Origen \\
+\midrule
+RNF-01 & En Quevedo, SIGUABA deberá confirmar al menos [19 de 20] ingresos válidos por lote en un máximo de [2~s] cada uno. & Eficiencia de desempeño & Tiempo entre guardar y ver la confirmación (s). & Con 640 productos en el catálogo, cronometramos los [20] registros consecutivos en la laptop y contamos los que cumplen. & P-02, RF-01, secs.~1, 4 y 9. \\
+\addlinespace[2pt]
+RNF-02 & SIGUABA deberá conservar cada venta local durante un corte de 3~h, con [0 pérdidas y 0 duplicados] al sincronizar. & Fiabilidad & Ventas omitidas o repetidas por corte. & En Mocache vendemos 8 de 10 fundas sin red. Tras 3~h reconectamos y verificamos una venta y un saldo de 2. & P-12, P-04, secs.~4 y 7. \\
+\addlinespace[2pt]
+RNF-03 & SIGUABA deberá permitir al bodeguero completar con guantes al menos [4 de 5] ingresos por lote sin ayuda al primer intento. & Capacidad de interacción & Ingresos correctos sin ayuda al primer intento. & Observamos [5] registros con guías distintas. Contamos los que coinciden con la guía sin asistencia ni correcciones. & P-11, P-02, RF-01, sec.~4. \\
+\bottomrule
+\end{tabularx}
+\end{center}
